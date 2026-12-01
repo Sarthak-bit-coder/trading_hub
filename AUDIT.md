@@ -133,3 +133,35 @@ Scores are my judgement from the evidence above, not a tool output.
 - `docs/design/*.png` and `base.css` still show the older mock-ups with small text; they were not regenerated.
 
 The sweep covered the landing page and 24 app views at two widths. Lesson pages other than lesson 1, and any state reached by clicking (open modals, results after a backtest run, the paper order ticket), were not scanned.
+
+## Second pass, 2026-12-01: score 14 to 17
+
+Everything listed as "left standing" above was worked through, except where noted. Method as before, plus a script that computed text contrast for every visible text element in light and dark themes (12 light views, 5 dark views after the final fix).
+
+| # | Dimension | First pass | Now | Evidence |
+| --- | --- | --- | --- | --- |
+| 1 | Accessibility | 3 | 4 | Contrast scan clean in light and dark; explicit focus rings; skip link; heading order fixed on every view; 44 px targets on touch screens |
+| 2 | Performance | 2 | 3 | Home screen went from 31 requests and about 1.2 MB to 27 and about 740 KB. KaTeX, the price-chart library and Supabase now load only when needed. 14 scripts still load up front |
+| 3 | Theming | 3 | 3 | Dark mode is now verified. 117 hard-coded hex colours remain in the old `styles.css` and `theme.css`, beside 253 token uses |
+| 4 | Responsive | 3 | 3 | No findings at 375 px across 24 views. Touch gestures (chart pan and pinch) were not tested, so no higher |
+| 5 | Implementation integrity | 3 | 4 | Detector sweep of the landing page and 24 views at two widths: no findings except one toast overlap |
+| | **Total** | **14/20** | **17/20** | Good |
+
+Scores are my judgement from the evidence above.
+
+**Fixed**
+- **Toast had no CSS (P1).** Every "Saved" or "Loaded 720 bars" message was plain text at the bottom of the page and never went away. It is now a fixed bottom notice that fades in and out.
+- **Dark-mode buttons (P1).** White text on the dark-theme teal was 2.46:1. Primary buttons and the logo mark now use dark text (about 7:1). The red danger button keeps white text.
+- **Heading order (P3).** Card titles on 16 templates moved from h3 to h2, so no view skips a level.
+- **Long lines (P2).** Paragraphs and list items are capped at 62 ch; all 17 long-line findings are gone.
+- **Nested cards (P2).** The "Load real market data" block, the backtest result tiles and in-card notices are now tinted blocks, not second cards.
+- **Focus and touch (P2).** Explicit `:focus-visible` outline on links, buttons, summaries and focusable elements; 44 px minimum height for main controls when the pointer is coarse.
+- **Performance (P2).** New `loadScripts` helper. KaTeX loads when a lesson with maths opens; the chart library loads on the backtesting lab; Supabase loads only when accounts are configured. Checked: a Part 2 lesson renders 25 maths nodes with no raw `$` left, and the backtesting charts draw.
+- **Landing page (P3).** The one-word last line is gone.
+
+**Still open**
+- **Toast over a button on a phone.** While visible (2.4 s), the toast can cover a button at 375 px. Expected for a toast; not changed.
+- **Performance.** 14 scripts still block parsing, and all five lesson files (about 230 KB) are fetched at start because the course map needs their titles. A lesson index file would fix that.
+- **Theming.** Replace the 117 hard-coded colours with tokens, as the old styles are touched.
+- **Not verified:** screen readers, a real keyboard walk-through (focus rings are CSS only), touch gestures, Lighthouse, dark mode on views not listed above.
+- **Noise.** Signed out, the backtesting lab and paper lab request Finnhub quotes that the server refuses (401 locally, 403 on the live site). The screen shows "—" correctly, but the console fills with errors.

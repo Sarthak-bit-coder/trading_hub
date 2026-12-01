@@ -163,7 +163,9 @@
   A.ready = (async () => {
     try {
       const cfg = await (await baseFetch('/api/config', { cache: 'no-store' })).json();
-      if (!cfg.auth || !window.supabase?.createClient) return;
+      if (!cfg.auth) return;
+      await loadScripts('vendor/supabase/supabase.js');
+      if (!window.supabase?.createClient) return;
       A.enabled = true;
       A.client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       A.client.auth.onAuthStateChange((event, session) => {
