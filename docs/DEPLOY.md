@@ -47,6 +47,7 @@ See `.env.example` for the full list. For local use, copy it to `.env` (git-igno
 - `/api/config` returns `auth: true` and only the URL and publishable key.
 - Sign up, confirm the email, sign in, change a lesson's progress, then sign in on another browser and sync.
 - While signed out, the backtest lab's Alpha Vantage source answers "Sign in to load this data source". Signed in with a non-listed account, it answers "limited to the site owner".
+- Without Supabase configured, keyed sources (Alpha Vantage, Tiingo, Finnhub, CoinGecko) answer 403 "limited to the site owner" on the deployed site, even when their keys are set. Only the local server (`node app/server.js`) opens them without accounts.
 - Response headers include `Content-Security-Policy`, `Strict-Transport-Security` and `X-Frame-Options: DENY`.
 
 ## 5. Keep in mind

@@ -55,8 +55,8 @@ async function guard(req, res, url, options = {}) {
   const keyed = KEYED.has(url.pathname);
   let who = `ip:${clientIp(req)}`;
   const authOn = !!(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY);
-  // On the public deployment, keyed (personal-use) sources stay closed until accounts can restrict them to the owner.
-  if (keyed && !authOn && env.VERCEL) return deny(res, 403, 'This data source is limited to the site owner'), false;
+  // Fail closed: without accounts, keyed (personal-use) sources open only on the local server (options.local), never on a public deployment.
+  if (keyed && !authOn && !options.local) return deny(res, 403, 'This data source is limited to the site owner'), false;
   if (keyed && authOn) {
     const token = String(req.headers.authorization || '').match(/^Bearer\s+([A-Za-z0-9._-]{20,4096})$/)?.[1];
     if (!token) return deny(res, 401, 'Sign in to load this data source'), false;

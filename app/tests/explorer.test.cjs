@@ -37,6 +37,8 @@ test('missing weekdays are listed, weekends are not', () => {
 test('daily data older than four days is stale', () => {
   assert.equal(isStale(day('2026-11-20'), day('2026-11-23')), false);
   assert.equal(isStale(day('2026-11-20'), day('2026-11-25')), true);
+  // A past range is not stale when its last bar is close to the requested end date.
+  assert.equal(isStale(day('2022-12-30'), day('2023-01-02')), false);
 });
 
 test('identical inputs give identical outputs', () => {

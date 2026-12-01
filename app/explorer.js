@@ -52,7 +52,8 @@ if (typeof window !== 'undefined') {
   function explorer() {
     const d = exData, a = d && Explorer.analyze(d.bars), pct = x => `${(x * 100).toFixed(2)}%`;
     const day = t => new Date(t).toISOString().slice(0, 10);
-    const stale = d && !d.synthetic && (d.stale || Explorer.isStale(d.bars.at(-1).time, Date.now()));
+    // Stale means old relative to what was asked for (end date or fetch time), not old relative to today.
+    const stale = d && (d.stale || (d.staleRef != null && Explorer.isStale(d.bars.at(-1).time, d.staleRef)));
     const f = exForm || { source: 'adj', symbol: 'SPY', start: day(Date.now() - 365 * 864e5), end: day(Date.now()) };
     const opt = (v, label, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${label}</option>`;
     app.innerHTML = `<div class="page-head"><div class="eyebrow">Research · data</div><h1>Historical data explorer</h1><p>Daily prices, returns and drawdowns for learning. No signals, no forecasts, no advice.</p></div>
@@ -84,13 +85,13 @@ if (typeof window !== 'undefined') {
     try {
       if (source === 'lab') {
         if (!btBars.length) throw new Error('No dataset is loaded in the backtesting lab.');
-        exData = { synthetic: btSynthetic, provider: btSynthetic ? 'SYNTHETIC generated bars' : btLive ? btLive.provider : (btMeta?.provider || 'User CSV'), symbol: btMeta?.symbol || 'unknown', fetchedAt: btSynthetic ? 'generated in this browser' : btLive?.fetchedAt || btMeta?.retrievedAt, cached: !!btLive?.cached, stale: !!btLive?.stale, adjustedLabel: btSynthetic ? 'Synthetic (no corporate actions)' : `User-stated: ${btMeta?.adjustment || 'unknown'}`, bars: btBars };
+        exData = { staleRef: btLive?.fetchedAt ? Date.parse(btLive.fetchedAt) : null, provider: btSynthetic ? 'SYNTHETIC generated bars' : btLive ? btLive.provider : (btMeta?.provider || 'User CSV'), symbol: btMeta?.symbol || 'unknown', fetchedAt: btSynthetic ? 'generated in this browser' : btLive?.fetchedAt || btMeta?.retrievedAt, cached: !!btLive?.cached, stale: !!btLive?.stale, adjustedLabel: btSynthetic ? 'Synthetic (no corporate actions)' : `User-stated: ${btMeta?.adjustment || 'unknown'}`, bars: btBars };
       } else {
         $('#exStatus').textContent = 'Loading…';
         const r = await fetch(`/api/market/tiingo?symbol=${encodeURIComponent(symbol)}&start=${start}&end=${end}${source === 'adj' ? '&adjusted=1' : ''}`);
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !Array.isArray(j.bars)) throw new Error(j.error || `Request failed (${r.status}).`);
-        exData = { ...j, adjustedLabel: j.adjusted ? 'Adjusted for splits and dividends' : 'Raw (not adjusted)' };
+        exData = { ...j, staleRef: Math.min(Date.parse(end) || Infinity, Date.parse(j.fetchedAt) || Infinity), adjustedLabel: j.adjusted ? 'Adjusted for splits and dividends' : 'Raw (not adjusted)' };
       }
       Explorer.analyze(exData.bars); // throws on any unusable close before anything is drawn
     } catch (e) { exData = null; exError = e.message; }

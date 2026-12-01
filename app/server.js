@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   if (pathname.includes('\0')) return deny(res, 400, 'Bad request');
   if (pathname.startsWith('/api/market')) {
     if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
-    return void guard(req, res, url).then(ok => ok && handleMarket(req, res, url));
+    return void guard(req, res, url, { local: true }).then(ok => ok && handleMarket(req, res, url));
   }
   if (pathname === '/api/config') return send(res, 200, publicConfig());
   // Same routes as vercel.json: landing page at /, the app at /app.
