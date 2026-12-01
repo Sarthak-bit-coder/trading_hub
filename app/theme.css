@@ -59,7 +59,7 @@ label{text-transform:none;letter-spacing:0}
 .first-step.is-done{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
 .first-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .step-number{font:500 12px var(--font-mono);color:var(--muted)}
-.first-step h3{margin:0;font-size:15px}.first-step p{margin:0}
+.first-step h2,.first-step h3{margin:0;font-size:15px}.first-step p{margin:0}
 .text-button{background:none;border:0;padding:0;color:var(--green);font:600 13px var(--font-sans);cursor:pointer;text-align:left}
 .text-button:hover{text-decoration:underline}
 .status{display:inline-block;font:500 12px var(--font-mono);padding:3px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
@@ -123,6 +123,20 @@ button.watch-row:hover b{color:var(--green)}
 .notice{border:1px solid color-mix(in srgb,var(--gold) 70%,var(--line));border-radius:var(--radius)} /* full border instead of a coloured side stripe */
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
-.page-head p,.notice,.card>p{max-width:75ch}
+.page-head p,.notice,.card>p{max-width:62ch}
 .skip-link{position:absolute;left:8px;top:-48px;z-index:100;padding:8px 12px;background:var(--ink);color:var(--paper);border-radius:6px}.skip-link:focus{top:8px}
 .result-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))} /* fixed 3-5 columns let bold figures overflow their cells */
+/* Toast: had no styles, so messages stayed as plain text at the bottom of the page. */
+#toast{position:fixed;left:50%;bottom:24px;z-index:50;max-width:min(90vw,420px);padding:10px 16px;border-radius:var(--radius);background:var(--ink);color:var(--paper);font-size:14px;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s,visibility .2s}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* Keep reading text to a comfortable measure on wide screens. */
+#app :is(p,li,dd){max-width:62ch}
+/* A tinted block inside a card (not a second card). */
+.tile{background:var(--bg);border:0;border-radius:var(--radius);padding:13px}
+.tile.live-data{margin-top:14px}
+.card .notice{border:0;background:color-mix(in srgb,var(--gold) 14%,var(--paper))} /* tint only inside a card */
+/* Visible keyboard focus on every control, in both themes. */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+/* Touch screens: 44px minimum targets for the main controls. */
+@media (pointer:coarse){.button,.icon-button,#navigation a,.seg-control button,summary.side-label{min-height:44px}}
+[data-theme=dark] .button:not(.secondary):not(.danger),[data-theme=dark] .brand-mark{color:#0b1f1e} /* white on the dark-theme teal was 2.46:1 */
