@@ -59,24 +59,28 @@ async function handleMarket(req, res, url, options = {}) {
   if (p === '/api/market/verify') return verify(res, q.get('symbol'), options);
 
   let provider, symbol, interval, endpoint, headers = {}, ttl, attribution, cacheParams;
-  let transform;
+  let transform, adjusted = null; // adjusted: true/false for stocks, null where it does not apply (crypto)
   if (p === '/api/market/stocks') {
     symbol = q.get('symbol');
     if (!valid(symbol, /^[A-Z][A-Z0-9.\-]{0,9}$/)) return fail(res, 400, 'Invalid stock symbol');
     if (!keys.alpha) return fail(res, 503, 'Alpha Vantage not configured');
-    provider = 'Alpha Vantage'; interval = '1d'; ttl = 86400000; attribution = 'Data provided by Alpha Vantage';
+    provider = 'Alpha Vantage'; interval = '1d'; adjusted = false; ttl = 86400000; attribution = 'Data provided by Alpha Vantage';
     endpoint = `https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=${encodeURIComponent(symbol)}&outputsize=compact&apikey=${encodeURIComponent(keys.alpha)}`;
     cacheParams = { symbol };
     transform = body => Object.entries(body['Time Series (Daily)'] || {}).map(([day, row]) => bar(Date.parse(`${day}T00:00:00Z`), row['1. open'], row['2. high'], row['3. low'], row['4. close'], row['5. volume'])).sort((a, b) => a.time - b.time);
   } else if (p === '/api/market/tiingo') {
     symbol = q.get('symbol');
     if (!valid(symbol, /^[A-Z][A-Z0-9.-]{0,9}$/)) return fail(res, 400, 'Invalid stock symbol');
+    const start = q.get('start') || new Date(now() - 400 * 86400000).toISOString().slice(0, 10), end = q.get('end');
+    if (!validDate(start) || (end !== null && (!validDate(end) || end < start))) return fail(res, 400, 'Invalid date range');
+    // Raw by default so /verify compares like with like; adjusted=1 uses Tiingo's split- and dividend-adjusted fields.
+    adjusted = q.get('adjusted') === '1';
     if (!keys.tiingo) return fail(res, 503, 'Tiingo not configured');
     provider = 'Tiingo'; interval = '1d'; ttl = 86400000; attribution = 'Data provided by Tiingo'; headers.Authorization = `Token ${keys.tiingo}`;
-    const start = new Date(now() - 400 * 86400000).toISOString().slice(0, 10);
-    cacheParams = { symbol };
-    endpoint = `https://api.tiingo.com/tiingo/daily/${encodeURIComponent(symbol.toLowerCase())}/prices?startDate=${start}`;
-    transform = body => Array.isArray(body) ? body.map(row => bar(Date.parse(row.date), row.open, row.high, row.low, row.close, row.volume)) : [];
+    cacheParams = { symbol, start: q.get('start'), end, adjusted }; // default start moves daily; keep its key stable for the stale fallback
+    endpoint = `https://api.tiingo.com/tiingo/daily/${encodeURIComponent(symbol.toLowerCase())}/prices?startDate=${start}${end ? `&endDate=${end}` : ''}`;
+    const k = adjusted ? ['adjOpen', 'adjHigh', 'adjLow', 'adjClose', 'adjVolume'] : ['open', 'high', 'low', 'close', 'volume'];
+    transform = body => Array.isArray(body) ? body.map(row => bar(Date.parse(row.date), ...k.map(f => row[f]))) : [];
   } else if (p === '/api/market/finnhub') {
     symbol = q.get('symbol');
     if (!valid(symbol, /^[A-Z][A-Z0-9.-]{0,9}$/)) return fail(res, 400, 'Invalid stock symbol');
@@ -145,8 +149,8 @@ async function handleMarket(req, res, url, options = {}) {
       store(key, file, data, now(), cache); return send(res, 200, data);
     }
     const bars = value;
-    if (!bars.length || bars.some(b => !Number.isFinite(b.time) || [b.o, b.h, b.l, b.c].some(n => !Number.isFinite(n)))) throw Object.assign(new Error('Provider returned no usable bars'), { status: 502 });
-    const data = { provider, symbol, interval, source: provider, terms: terms[provider.toLowerCase().replace(' ', '')], attribution, fetchedAt: new Date(now()).toISOString(), cached: false, bars };
+    if (!bars.length || bars.some(b => !Number.isFinite(b.time) || [b.o, b.h, b.l, b.c].some(n => !Number.isFinite(n) || n <= 0))) throw Object.assign(new Error('Provider returned no usable bars'), { status: 502 });
+    const data = { provider, symbol, interval, source: provider, terms: terms[provider.toLowerCase().replace(' ', '')], attribution, adjusted, fetchedAt: new Date(now()).toISOString(), cached: false, bars };
     store(key, file, data, now(), cache); return send(res, 200, data);
   } catch (error) {
     if (stale) return send(res, 200, { ...stale.data, cached: true, stale: true });

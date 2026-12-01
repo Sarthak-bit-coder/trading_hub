@@ -75,6 +75,26 @@ test('maps Tiingo daily prices and sends the key in a header, not the URL', asyn
   const result = await call('/api/market/tiingo?symbol=SPY', null, { fetch });
   assert.equal(result.status, 200); assert.equal(result.data.provider, 'Tiingo'); assert.equal(result.data.bars[0].c, 2);
   assert.ok(!seen.u.includes('test-tiingo-key')); assert.equal(seen.init.headers.Authorization, 'Token test-tiingo-key');
+  assert.equal(result.data.adjusted, false);
+});
+
+test('Tiingo adjusted=1 maps adjusted fields, passes the date range, and labels the response', async () => {
+  let seen;
+  const row = { date: '2026-11-17T00:00:00.000Z', open: 200, high: 210, low: 190, close: 200, volume: 5, adjOpen: 100, adjHigh: 105, adjLow: 95, adjClose: 100, adjVolume: 10 };
+  const fetch = async u => { seen = u; return { ok: true, json: async () => [row] }; };
+  const result = await call('/api/market/tiingo?symbol=SPY&adjusted=1&start=2026-01-02&end=2026-11-17', null, { fetch });
+  assert.equal(result.data.adjusted, true); assert.equal(result.data.bars[0].c, 100); assert.equal(result.data.bars[0].v, 10);
+  assert.ok(seen.includes('startDate=2026-01-02') && seen.includes('endDate=2026-11-17'));
+  assert.equal((await call('/api/market/tiingo?symbol=SPY&start=2026-11-17&end=2026-01-02')).status, 400);
+});
+
+test('a zero, missing or failed price never becomes a bar', async () => {
+  const zero = await call('/api/market/tiingo?symbol=ZERO', [{ date: '2026-11-17T00:00:00.000Z', open: 0, high: 0, low: 0, close: 0, volume: 0 }]);
+  assert.equal(zero.status, 502); assert.equal(zero.data.bars, undefined);
+  const nulls = await call('/api/market/tiingo?symbol=NULL', [{ date: '2026-11-17T00:00:00.000Z', open: null, high: null, low: null, close: null }]);
+  assert.equal(nulls.status, 502);
+  const down = await call('/api/market/tiingo?symbol=DOWN', null, { fetch: async () => { throw new Error('network down'); } });
+  assert.equal(down.status, 502); assert.equal(down.data.bars, undefined);
 });
 
 test('Finnhub quote maps fields and treats an all-zero answer as no data', async () => {
