@@ -54,6 +54,13 @@ test('without Supabase config (local use) keyed routes are allowed', async () =>
   assert.equal(await guard(req(), res(), url('/api/market/stocks'), { env: {} }), true);
 });
 
+test('on Vercel without Supabase config keyed routes are closed, keyless stay open', async () => {
+  _reset(); const r = res();
+  assert.equal(await guard(req(), r, url('/api/market/tiingo'), { env: { VERCEL: '1' } }), false);
+  assert.equal(r.status, 403);
+  assert.equal(await guard(req(), res(), url('/api/market/crypto/kraken'), { env: { VERCEL: '1' } }), true);
+});
+
 test('public config exposes only a valid Supabase URL and publishable key', () => {
   assert.deepEqual(publicConfig({}), { auth: false });
   assert.deepEqual(publicConfig({ SUPABASE_URL: 'http://evil.example', SUPABASE_PUBLISHABLE_KEY: 'x'.repeat(30) }), { auth: false });
