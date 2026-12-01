@@ -4,7 +4,7 @@
 @font-face{font-family:'JetBrains Mono';src:url(vendor/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 
 :root{--font-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
-  --bg:#f7f6f3;--paper:#fff;--ink:#1c1a17;--muted:#77716a;--line:#e4e1da;--green:#0d6e6e;--green-soft:#e3f0ef;--gold:#e9c98f;--red:#b4372f;--up:#1f7a4d;
+  --bg:#f7f6f3;--paper:#fff;--ink:#1c1a17;--muted:#6b655e;--line:#e4e1da;--green:#0d6e6e;--green-soft:#e3f0ef;--gold:#e9c98f;--red:#b4372f;--up:#1f7a4d;
   --shadow:none;--radius:10px}
 [data-theme=dark]{--bg:#121413;--paper:#1a1d1c;--ink:#eceae5;--muted:#a19c94;--line:#2c302e;--green:#5fb3ad;--green-soft:#163331;--gold:#a7823f;--red:#ec8b82;--up:#6fcf9b}
 body{font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -27,7 +27,7 @@ h1{font:700 28px/1.2 var(--font-sans);letter-spacing:-.02em;margin:0 0 8px}
 .card{border-radius:var(--radius);box-shadow:none;padding:20px}
 .button{border-radius:8px;background:var(--green);font-size:14px;padding:8px 14px}
 .button.secondary{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
-.pill{font:500 11px var(--font-mono);letter-spacing:0;text-transform:none;border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.pill{font:500 12px var(--font-mono);letter-spacing:0;text-transform:none;border:1px solid var(--line);border-radius:4px;padding:3px 8px}
 .synthetic-badge{background:#fdf3e1;color:#7a4b00;border-color:#e9c98f}
 [data-theme=dark] .synthetic-badge{background:#3a2c12;color:#f1d59c;border-color:#7a5a20}
 .notice{font-size:14px;border-radius:0 6px 6px 0}
@@ -62,7 +62,7 @@ label{text-transform:none;letter-spacing:0}
 .first-step h3{margin:0;font-size:15px}.first-step p{margin:0}
 .text-button{background:none;border:0;padding:0;color:var(--green);font:600 13px var(--font-sans);cursor:pointer;text-align:left}
 .text-button:hover{text-decoration:underline}
-.status{display:inline-block;font:500 11px var(--font-mono);padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.status{display:inline-block;font:500 12px var(--font-mono);padding:3px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
 /* Old styles forced uppercase on these; the design uses sentence case. */
 .eyebrow,.hero-card small,.lesson-body .hypo,.pill,.risklens-card .metric-label{text-transform:none;letter-spacing:0}
 .hero-card small,.hero-card .eyebrow{font:500 13px var(--font-sans);color:var(--muted)}
@@ -116,3 +116,13 @@ button.watch-row{width:100%;background:none;border:0;padding:6px 0;font:inherit;
 button.watch-row:hover b{color:var(--green)}
 .strategy-card p{margin:8px 0}
 @media (max-width:520px){#accountSlot .button:not(.secondary){display:none}}
+
+/* Audit fixes 2026-12-01 */
+.hero-card span{color:var(--muted)} /* was #c6d0c3 on the light green card: 1.4:1 */
+.lesson-body .hypo{color:var(--muted)} /* gold text on a light page was unreadable */
+.notice{border:1px solid color-mix(in srgb,var(--gold) 70%,var(--line));border-radius:var(--radius)} /* full border instead of a coloured side stripe */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.page-head p,.notice,.card>p{max-width:75ch}
+.skip-link{position:absolute;left:8px;top:-48px;z-index:100;padding:8px 12px;background:var(--ink);color:var(--paper);border-radius:6px}.skip-link:focus{top:8px}
+.result-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))} /* fixed 3-5 columns let bold figures overflow their cells */

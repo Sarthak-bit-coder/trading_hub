@@ -70,7 +70,7 @@ When Supabase is configured, they do email/password and Google/GitHub sign-in, a
 | Journal, passport, strategy worksheet, research inbox | Not verified | `app/app.js`, `app/views.js` | — |
 | Curated resources | Not verified | `app/data/research-resources.json` | — |
 | Supabase auth + sync | Not verified | `app/auth.js`, `supabase/` | Off on live; RLS tests never run (`docs/DEPLOY.md`) |
-| Landing page at `/` | **Broken on live** | `vercel.json`, `app/home.html` | See fix #2 |
+| Landing page at `/` | Fixed in code, verified locally; live check pending the Vercel preview | `vercel.json`, `app/home.html`, `app/app.html` | `app/tests/routes.test.cjs`; opened locally |
 
 ## Mobile and accessibility (heuristic only)
 
@@ -79,7 +79,7 @@ At 375 px, `#home`, `#course`, `#login`, `#backtest` and `#paper` have no horizo
 ## Top 10 fixes, ranked by impact
 
 1. **Keyed market routes open to the public when auth is off.** `server/guard.js:57` checks the owner allowlist only if both Supabase vars are set. The live site has none set. If the owner adds an Alpha Vantage or Tiingo key in Vercel now, every visitor can spend that quota and see data that the providers' free terms make personal-use only. Fix: on Vercel (`process.env.VERCEL`), refuse keyed routes unless Supabase is configured. Add a test.
-2. **`/` serves the app, not the landing page.** Live `/`, `/app` and `/index.html` return identical bytes; `/home.html` differs. Vercel serves the static `app/index.html` before the `/ → /home.html` rewrite, so the landing page is reachable only at `/home.html`. Local `app/server.js` does the opposite, so local and live disagree. Fix: rename `index.html` (for example to `app.html`) and update both routers.
+2. **`/` served the app, not the landing page.** *Fixed in code 2026-12-01, verified locally only; confirm on the Vercel preview.* Vercel serves a static `app/index.html` before the `/ → /home.html` rewrite. The app page is now `app/app.html`, so the rewrite applies. `/index.html` redirects to `/app`. `app/tests/routes.test.cjs` fails if an `app/index.html` comes back. The cause (static file beats rewrite) is inferred from the live responses, not proven.
 3. **Raw vs adjusted prices are not labelled.** Alpha Vantage uses `TIME_SERIES_DAILY` and Tiingo maps `close` (`server/market.js:68,79`); both are unadjusted. The UI shows provider and fetch time but never raw/adjusted. A split will look like a crash in returns and backtests. Fix in Phase 2.
 4. **Parts 2–5 are live, unreviewed, and not labelled DRAFT.** They were written by agents. Some topics (RAPM, memecoin rotation, Cornish-Fisher VaR) are far above a complete beginner. Some lines cite the internal file `resources-notes.md` instead of a primary source (for example `part-5-discipline.md:141,231`). Lines 139 and 217 of Part 5 disagree on whether "RN 26-10" or SR-FINRA-2025-017 is the controlling source. Fix: show a DRAFT banner on Parts 2–5 until you review them, and replace internal citations.
 5. **Backtest lab copy promises data the live site cannot load.** It says it loads Alpha Vantage, Tiingo and CoinGecko data and that keys "stay in .env". On live, none is configured; the user only learns this from an error. Fix: drive the source list from `/api/market/status` and hide or label unconfigured sources.
@@ -90,3 +90,46 @@ At 375 px, `#home`, `#course`, `#login`, `#backtest` and `#paper` have no horizo
 10. **CSV importer gaps (prior audit B13).** There is no delimiter choice, no Adj Close mapping, and no ragged-row message. Yahoo-style CSVs silently use unadjusted `Close`. Fix alongside #3.
 
 Known shortcut (documented, not ranked): rate limits in `server/guard.js` are in memory per instance, so they are best-effort on Vercel.
+
+## Update 2026-12-01: frontend and design audit
+
+Scope: `app/home.html` (landing), `app/app.html` (app shell), `app/styles.css`, `app/theme.css`, and the views they render. Tools: the Impeccable detector on source files, and on the rendered landing page plus 24 app views (every `data-view` and the login and signup pages) at 1280 px and 375 px, plus checks in the browser pane. Not covered: Lighthouse, screen readers, real touch gestures, rendered dark mode, keyboard focus rings (the pane does not show them for scripted focus; CSS review only found no `outline:none` on links or buttons).
+
+| # | Dimension | Before | After | Key finding |
+| --- | --- | --- | --- | --- |
+| 1 | Accessibility | 2 | 3 | Landing button text was invisible; text under 12 px; muted text 4.46:1; no skip link |
+| 2 | Performance | 2 | 2 | Not changed. 31 requests, 19 blocking scripts, about 1.2 MB before compression |
+| 3 | Theming | 3 | 3 | Token system and dark theme exist; a few hard-coded colours broke contrast |
+| 4 | Responsive | 3 | 3 | App fits at 375 px; landing nav and footer overflowed (fixed) |
+| 5 | Implementation integrity | 3 | 3 | Coherent system; Inter is a documented project choice; skipped headings and nested cards remain |
+| | **Total** | **13/20** | **14/20** | |
+
+Scores are my judgement from the evidence above, not a tool output.
+
+**Fixed in this PR**
+- **Invisible landing button (P1).** "Create a free account" in the dark call-to-action panel inherited light text on a white button, 1.1:1. Also pinned that panel to a fixed dark colour, because `--ink` flips light in dark mode.
+- **Hero card text (P1).** `.hero-card span` was `#c6d0c3` on the light green card, 1.4:1. Now uses `--muted`.
+- **Hypothetical label (P2).** Gold text on a light page. Now `--muted`.
+- **Muted text (P2).** `--muted` darkened from `#77716a` to `#6b655e` (4.46:1 → 5.33:1 on the page background, 4.93:1 on the green card), in the app and the landing page. The "waiting" status text went from 3.79:1 to 5.48:1.
+- **Tiny text (P2).** Every 9, 10 and 11 px text declaration in `styles.css` and `theme.css` is now 12 px. This also cleared a cramped-padding finding.
+- **Side stripe (P3).** `.notice` used a 3 px coloured left border; now a full hairline border.
+- **Mobile landing (P2).** Brand text wrapped to three lines, "Open the app" clipped, and the footer touched both edges at 375 px. Fixed.
+- **Skip link (P2).** Added "Skip to content". It focuses the page content with a click handler instead of a `#app` link, because the app routes on the URL hash. The Course map headings no longer jump from h1 to h3.
+- **Overflowing figures (P2).** On the exposure view, bold dollar amounts overflowed their result cells (fixed 3–5 columns). The grid now fits as many 120 px cells as will fit.
+- **Landing hero text (P1 on mobile).** The hero paragraph touched both screen edges at 375 px; the hero now has side padding.
+- **Cramped badges (P3).** Pills, status tags and the nav counter had 6 px side padding around 12 px text; now 8 px.
+- **Old URL.** `/index.html` redirects to `/app` so bookmarks keep working.
+- **Wrapping (P3).** `text-wrap: balance` on headings and `pretty` on paragraphs to remove one-word last lines; notice and card text capped at 75 ch.
+
+**Left standing**
+- **Inter (suppressed).** The detector flags it as overused. `docs/design/RULES.md` specifies Inter, so I added a narrow ignore in `.impeccable/config.json` with that reason. It is a documented project choice, not something decided in this session. Say if you want a different face.
+- **Skipped heading levels (P3).** Six views go from h1 straight to h3: exposure, glossary, orders, settings, sizing and study. Cards use h3 under the page h1. Fix by moving card titles to h2 per view.
+- **Nested cards (P2).** A card inside a card on the backtesting lab, exposure and pre-trade views. A layout change, not a quick fix.
+- **Long lines (P2).** 17 paragraphs across the sweep run past 80 characters (91–134). I capped notices and card paragraphs at 75 ch, but some views still exceed it.
+- **Toast at the screen edge (P3).** The "Loaded 720 real bars" toast sits flush against the left edge. This was the "text bleeding to the viewport edge" finding on the backtesting lab.
+- **One-word last line on the landing page (P3).** "equity." sits alone at desktop width.
+- **Performance (P2).** All five lesson files (about 230 KB) are fetched at start, and KaTeX (270 KB), charts (194 KB) and Supabase (108 KB) load on every page. Lazy-load them.
+- **Keyboard focus, screen readers, dark-mode rendering, touch gestures: not verified.**
+- `docs/design/*.png` and `base.css` still show the older mock-ups with small text; they were not regenerated.
+
+The sweep covered the landing page and 24 app views at two widths. Lesson pages other than lesson 1, and any state reached by clicking (open modals, results after a backtest run, the paper order ticket), were not scanned.

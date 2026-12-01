@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/config') return send(res, 200, publicConfig());
   // Same routes as vercel.json: landing page at /, the app at /app.
   if (pathname === '/') pathname = '/home.html';
-  else if (pathname === '/app' || pathname === '/app/') pathname = '/index.html';
+  else if (pathname === '/app' || pathname === '/app/') pathname = '/app.html';
   const file = path.resolve(root, `.${pathname}`);
   if (file !== root && !file.startsWith(root + path.sep)) return deny(res, 403, 'Forbidden');
   fs.stat(file, (err, stat) => {

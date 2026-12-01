@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T19:22:09.406Z",
+        "reason": "docs/design/RULES.md (project design rules) specifies Inter for all UI text; documented project choice, not decided in this session"
+      }
+    ]
+  }
+}

@@ -3,9 +3,10 @@
   "buildCommand": "",
   "outputDirectory": "app",
   "cleanUrls": false,
+  "redirects": [{ "source": "/index.html", "destination": "/app", "permanent": true }],
   "rewrites": [
     { "source": "/", "destination": "/home.html" },
-    { "source": "/app", "destination": "/index.html" },
+    { "source": "/app", "destination": "/app.html" },
     { "source": "/api/market/:path*", "destination": "/api/market/[...path]" }
   ],
   "headers": [
