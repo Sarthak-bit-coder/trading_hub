@@ -25,3 +25,12 @@ The Stitch export reads as AI-made. Every revised screen must fix these problems
 - Do NOT edit base.css, sidebar.html or build.cjs (other agents share them). Put page-only styles in a <style> block in the page head.
 - Render with `node build.cjs <name>`, which writes `png/<name>.png`.
 - Use `src/home.html` as the reference for tone and density.
+
+## Accessibility floor (added 2026-12-01 after the frontend audit; applies to the app, not the old mock-ups)
+- No text under 12px. Body text 14px or more.
+- Text contrast at least 4.5:1 against the surface it sits on, in light and dark themes. The muted token is `#6b655e` in light mode. Do not use `--gold` for text.
+- A panel that stays dark in both themes uses fixed colours, not `--ink`/`--paper`, which swap in dark mode. Every button inside it sets its own text colour.
+- No coloured side stripe on notices or cards: use a full hairline border and a tint.
+- Check the landing page and app at 375px: no horizontal scroll, nothing clipped, tap targets at least 24px.
+- Headings go in order (h1, h2, h3) with none skipped. Keep the "Skip to content" link first in `app/app.html`.
+- Run the detector before merging UI changes: `impeccable detect --json <file or url>`. Inter is the documented font and is ignored in `.impeccable/config.json`.
