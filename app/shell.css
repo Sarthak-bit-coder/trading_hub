@@ -1,7 +1,7 @@
 /* Redesign layer, loaded last: warm tokens, rounded shapes, icon-rail sidebar, phone tab bar.
    One accent (--green keeps its old name so existing rules pick it up). Green/red appear only as --up / --red for gains and losses. */
 :root{--bg:#faf6ef;--paper:#fffdf9;--ink:#2a2622;--muted:#6b6258;--line:#e9e0d2;--green:#3b5ba9;--green-soft:#e8edf8;--gold:#d9a84a;--red:#b4372f;--up:#1f7a4d;
-  --radius:16px;--shadow:none;--side:248px;--rail:72px}
+  --radius:16px;--shadow:none;--side:248px;--rail:68px}
 [data-theme=dark]{--bg:#1c1916;--paper:#25211d;--ink:#f2ede5;--muted:#b4aa9d;--line:#39332c;--green:#9db4ee;--green-soft:#272d44;--gold:#c79a46;--red:#f0958c;--up:#72d09f;--shadow:none}
 @media(max-width:1000px){:root{--side:220px}}
 
@@ -23,8 +23,10 @@
 .hero-card small,.hero-card span{color:var(--muted)}
 
 /* Sidebar */
-.sidebar{width:var(--side);padding:16px 12px;overflow-x:hidden;transition:width .22s ease}
-.main{margin-left:var(--side);transition:margin-left .22s ease}
+.sidebar{width:var(--side);padding:16px 12px;overflow-x:hidden;transition:width .22s var(--ease-out),padding .22s var(--ease-out)}
+.main{margin-left:var(--side);transition:margin-left .22s var(--ease-out)}
+.brand>span:last-child,#navigation a span,.more-tools summary span{transition:opacity .15s ease}
+.nav-title{max-height:24px;transition:opacity .15s ease,max-height .22s var(--ease-out),padding .22s var(--ease-out)}
 .brand{padding:2px 8px 12px}
 #navigation{flex:1;display:flex;flex-direction:column;gap:0;min-height:0}
 .nav-section{display:flex;flex-direction:column;gap:2px;margin-top:12px}
@@ -38,16 +40,17 @@
 .more-tools[open]>summary{color:var(--ink)}
 .more-tools a{padding-left:44px;font-size:13px}
 
-/* Collapsed to an icon rail (desktop) */
+/* Collapsed to an icon rail (desktop). Icons keep their x position; labels fade out. */
 @media(min-width:701px){
   body.sidebar-collapsed .sidebar{transform:none;width:var(--rail);padding:16px 10px}
   body.sidebar-collapsed .main{margin-left:var(--rail)}
-  body.sidebar-collapsed .brand{justify-content:center;padding-left:0;padding-right:0}
-  body.sidebar-collapsed .brand>span:last-child,body.sidebar-collapsed .nav-title,body.sidebar-collapsed #navigation a span,body.sidebar-collapsed .more-tools summary span,body.sidebar-collapsed .more-tools a{display:none}
-  body.sidebar-collapsed #navigation a,body.sidebar-collapsed .more-tools summary{justify-content:center;padding:10px}
+  body.sidebar-collapsed .brand{padding-left:10px}
+  body.sidebar-collapsed .brand>span:last-child,body.sidebar-collapsed #navigation a span,body.sidebar-collapsed .more-tools summary span{opacity:0}
+  body.sidebar-collapsed .nav-title{opacity:0;max-height:0;padding-bottom:0}
+  body.sidebar-collapsed .more-tools a{display:none}
+  body.sidebar-collapsed #navigation a,body.sidebar-collapsed .more-tools summary{padding:10px 14px}
   body.sidebar-collapsed .nav-section{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
   body.sidebar-collapsed .nav-section:first-of-type{border-top:0}
-  body.sidebar-collapsed .more-tools[open]{display:block}
 }
 
 /* Phone: bottom tab bar; the full list slides over from the Menu tab */
@@ -89,3 +92,9 @@ h1,h2,h3{text-wrap:balance}
 .stage-main{flex:1;min-width:0}.stage-main b{display:block;font-weight:600}.stage-main small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .stage .progress-track{display:block;margin:8px 0 0}
 @media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
+
+/* Tabs: state changes ease, the panel fades in. Real tabs use role=tablist / tab / tabpanel. */
+.seg-control button,.asset-tabs button,[role=tab]{transition:background-color var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+[role=tabpanel]{animation:tra-fade .2s ease-out both}
+@media(prefers-reduced-motion:reduce){[role=tabpanel],.chart-reveal{animation:none}}
+.brand-mark{flex:none}

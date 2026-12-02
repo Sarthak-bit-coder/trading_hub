@@ -11,6 +11,7 @@
     }
 
     const ctx = canvas.getContext('2d');
+    globalThis.revealOnce?.(canvas);
     let bars = (options && options.bars) || [];
     let overlays = (options && options.overlays) || [];
     let markers = (options && options.markers) || [];

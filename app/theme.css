@@ -208,16 +208,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
    120 ms for colour and press feedback, about 280 ms ease-out for hover and transform changes,
    500-800 ms strong ease-out for entrances. Only opacity, transform and colour animate. */
 :root{--ease-out:cubic-bezier(.25,1,.5,1);--ease-enter:cubic-bezier(.32,.72,0,1);--t-fast:.12s;--t-base:.28s;--t-slow:.6s}
-@keyframes tra-fade-up{from{opacity:0;transform:translateY(12px)}}
+@keyframes tra-fade-up{from{opacity:0;transform:translateY(8px)}}
 @keyframes tra-fade{from{opacity:0}}
 @keyframes tra-grow{from{transform:scaleX(0)}}
 /* A page change: blocks arrive one after another. Re-renders from clicks do not replay this. */
 #app .card{animation:none}
-#app[data-enter]>*,#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>*{animation:tra-fade-up .6s var(--ease-enter) both}
-#app[data-enter]>:nth-child(2){animation-delay:.05s}#app[data-enter]>:nth-child(3){animation-delay:.1s}#app[data-enter]>:nth-child(4){animation-delay:.15s}#app[data-enter]>:nth-child(n+5){animation-delay:.2s}
-#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>:nth-child(2){animation-delay:.1s}
-#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>:nth-child(3){animation-delay:.16s}
-#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>:nth-child(n+4){animation-delay:.22s}
+#app[data-enter]>*,#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>*{animation:tra-fade-up .26s var(--ease-enter) both}
+#app[data-enter]>:nth-child(2){animation-delay:.03s}#app[data-enter]>:nth-child(3){animation-delay:.06s}#app[data-enter]>:nth-child(4){animation-delay:.09s}#app[data-enter]>:nth-child(n+5){animation-delay:.12s}
+#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>:nth-child(2){animation-delay:.04s}
+#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>:nth-child(3){animation-delay:.07s}
+#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>:nth-child(n+4){animation-delay:.1s}
 /* Controls respond fast. */
 .button{transition:transform var(--t-fast) var(--ease-out),background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast),filter var(--t-fast)}
 .button:hover{transform:translateY(-1px)}
@@ -228,8 +228,9 @@ input,select,textarea{transition:border-color var(--t-fast),box-shadow var(--t-b
 .first-step,.resource,.lesson-row{transition:transform var(--t-base) var(--ease-out),border-color var(--t-base),box-shadow var(--t-base)}
 .first-step:hover,.resource:hover,.lesson-row:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--green) 35%,var(--line));box-shadow:0 8px 24px rgb(0 0 0/.06)}
 /* Data draws in. */
-#app[data-enter] .progress-track span{transform-origin:left;animation:tra-grow 1s var(--ease-enter) .15s both}
-.academy-chart,.lwc-chart{animation:tra-fade .7s ease-out both}
+#app[data-enter] .progress-track span{transform-origin:left;animation:tra-grow .6s var(--ease-enter) .1s both}
+@keyframes tra-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.chart-reveal{animation:tra-wipe .7s var(--ease-enter) both}
 /* Switching theme fades colours instead of snapping. */
 .theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease!important}
-@media (prefers-reduced-motion:reduce){#app[data-enter]>*,#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>*,#app[data-enter] .progress-track span,.academy-chart,.lwc-chart{animation:none}.button:hover,.button:active,.first-step:hover,.resource:hover,.lesson-row:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){#app[data-enter]>*,#app[data-enter] :is(.grid,.grid-2,.grid-3,.first-session-steps,.result-grid,.lesson-list)>*,#app[data-enter] .progress-track span,.chart-reveal{animation:none}.button:hover,.button:active,.first-step:hover,.resource:hover,.lesson-row:hover{transform:none}}

@@ -10,6 +10,7 @@
       host.id = el.id; host.className = 'lwc-chart'; host.setAttribute('role', 'img'); host.setAttribute('aria-label', el.getAttribute('aria-label') || 'Price chart');
       el.replaceWith(host);
     }
+    root.revealOnce?.(host);
     const css = getComputedStyle(document.documentElement), v = (name, fb) => css.getPropertyValue(name).trim() || fb;
     const sec = t => Math.floor(t / 1000);
     const chart = L.createChart(host, {
