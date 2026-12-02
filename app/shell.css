@@ -106,3 +106,32 @@ h1,h2,h3{text-wrap:balance}
 .py-out.py-error{border-color:var(--gold)}
 .draft-banner{margin:0 0 16px}
 .lesson-body pre{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:13px/1.5 var(--font-mono);overflow:auto}
+
+/* Labs: watchlist left, chart centre, settings or ticket right, tabs under the chart */
+.lab{display:grid;grid-template-columns:200px minmax(0,1fr) 280px;grid-template-areas:"left center right";gap:16px;align-items:start}
+.lab-left{grid-area:left}.lab-center{grid-area:center;min-width:0;display:grid;gap:16px}.lab-right{grid-area:right}
+.lab-left,.lab-right{display:grid;gap:16px;align-content:start}
+.lab .lwc-chart,.lab .chart-empty{height:min(52vh,480px)}
+.lab-right .bt-toolbar{flex-direction:column;align-items:stretch;gap:12px;padding:20px}
+.lab-right .bt-toolbar input,.lab-right .bt-toolbar select{width:100%}
+.lab-right .bt-mode{margin-left:0}
+@media(max-width:1100px){.lab{grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"center right" "left right"}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"center" "right" "left"}}
+.tablist{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
+[role=tab]{border:0;border-bottom:2px solid transparent;background:none;padding:10px 14px;min-height:44px;font:500 14px var(--font-sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--green);border-bottom-color:var(--green);font-weight:600}
+[role=tabpanel]{display:grid;gap:16px}[role=tabpanel][hidden]{display:none}
+.range-bar{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap}
+.range-btn{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font:500 13px var(--font-sans)}
+.range-btn[aria-pressed=true]{background:var(--green-soft);color:var(--green);border-color:transparent;font-weight:600}
+.price-source{padding:10px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.stale{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--gold) 25%,transparent);border-radius:6px;padding:1px 6px}
+.not-proven ul{margin:6px 0 0;padding-left:18px}.not-proven li{margin:4px 0}
+.plain-result p{font-size:15px;line-height:1.6;margin:0}
+button.watch-row.is-selected b{color:var(--green)}
+@media(min-width:1101px){.lab{grid-template-columns:220px minmax(0,1fr) 300px}}
+.lab-right .form-grid{grid-template-columns:minmax(0,1fr)}
+.lab-right .input-with-button{flex-wrap:wrap}
+.lab-right .input-with-button input{min-width:120px}
+#btResultPanel{order:-1}
+.lab-center .chart-card{min-width:0;overflow:hidden}
