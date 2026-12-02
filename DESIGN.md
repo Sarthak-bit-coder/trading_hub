@@ -1,15 +1,15 @@
 ---
 name: Trading Research Academy
-description: A calm, evidence-first learning workspace: warm paper, deep teal, hairline borders, mono figures.
+description: A calm, family-friendly learning workspace: warm paper, one ink-blue accent, rounded shapes, mono figures.
 colors:
-  warm-paper: "#f7f6f3"
-  surface-white: "#ffffff"
-  ink: "#1c1a17"
-  muted-ink: "#6b655e"
-  hairline: "#e4e1da"
-  deep-teal: "#0d6e6e"
-  teal-wash: "#e3f0ef"
-  caution-sand: "#e9c98f"
+  warm-paper: "#faf6ef"
+  surface: "#fffdf9"
+  ink: "#2a2622"
+  muted-ink: "#6b6258"
+  hairline: "#e9e0d2"
+  ink-blue: "#3b5ba9"
+  blue-wash: "#e8edf8"
+  caution-amber: "#d9a84a"
   loss-red: "#b4372f"
   gain-green: "#1f7a4d"
 typography:
@@ -22,7 +22,7 @@ typography:
   title:
     fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
     fontSize: "15px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.4
   body:
     fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
@@ -31,7 +31,7 @@ typography:
     lineHeight: 1.55
   label:
     fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
     fontWeight: 600
     lineHeight: 1.4
   figure:
@@ -40,9 +40,10 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
 rounded:
-  sm: "4px"
-  md: "8px"
-  lg: "10px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  full: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -53,31 +54,41 @@ spacing:
   xxxl: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.deep-teal}"
-    textColor: "{colors.surface-white}"
+    backgroundColor: "{colors.ink-blue}"
+    textColor: "#ffffff"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
-    padding: "8px 14px"
+    padding: "10px 16px"
   button-secondary:
-    backgroundColor: "{colors.surface-white}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: "8px 14px"
+    padding: "10px 16px"
   card:
-    backgroundColor: "{colors.surface-white}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: "20px"
+  resume-panel:
+    backgroundColor: "{colors.blue-wash}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "20px"
+  stage-row:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "14px"
+    padding: "14px 16px"
   input:
-    backgroundColor: "{colors.surface-white}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "10px 11px"
   pill:
     backgroundColor: "{colors.warm-paper}"
     textColor: "{colors.muted-ink}"
-    rounded: "{rounded.sm}"
-    padding: "3px 8px"
+    rounded: "{rounded.full}"
+    padding: "3px 10px"
   notice:
     backgroundColor: "{colors.warm-paper}"
     textColor: "{colors.ink}"
@@ -89,50 +100,51 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Lab Notebook"**
+**Creative North Star: "The Study Desk"**
 
-The interface reads like a careful researcher's notebook: warm paper, ink-dark text, hairline rules, and numbers set in a monospaced face so they can be compared and checked. Nothing is decorative that is not data or structure. The mood is calm and trustworthy: unhurried, never salesy, reassuring to a beginner who is nervous about money and wary of hype.
+The interface reads like a tidy desk at a family kitchen table: warm paper, soft rounded shapes, plain words and numbers set in a monospaced face so they can be compared and checked. Nothing is decorative that is not data or structure. The mood is calm, friendly and unhurried: reassuring to a beginner (or a parent and child learning together) who is nervous about money and wary of hype.
 
-Density is moderate and consistent. Each page is a short stack of white panels on a warm neutral ground, one idea per panel, with generous gaps between groups and tight gaps inside them. Depth comes from borders and tone, not shadow. Motion is quiet feedback, not performance.
+Density is moderate and consistent. Each page is a short stack of panels on a warm ground, one idea per panel, with generous gaps between groups and tight gaps inside them. Depth comes from a hairline border and a tone step, not shadow. Motion is quiet feedback, not performance.
 
-A confirmed rejection from the project rules: no invented jargon, vanity metrics, fake people, badge on every element, or an uppercase micro-label on every card.
+A confirmed rejection from the project rules: no invented jargon, vanity metrics, fake people, streaks, XP, emoji, badge on every element, or an all-caps label.
 
 **Key Characteristics:**
-- Warm neutral ground with white panels and 1px hairline borders; flat at rest.
-- One accent, a deep teal, used for actions, selection and progress; red and green only for loss and gain.
-- Inter for all UI text, JetBrains Mono for numbers and code, right-aligned tabular figures.
-- A 4-to-48px spacing scale applied by rule, not by eye.
-- Light and dark themes with the same structure; contrast stays at or above 4.5:1 in both.
-- Motion only on opacity, transform and colour, and off under reduced motion.
+- Warm paper ground, off-white panels, 1px warm hairline borders; flat at rest.
+- One accent, an ink blue, used for actions, selection and progress. Green and red appear only for gain and loss, always with a + or − sign.
+- Rounded shapes everywhere: 16px panels, 12px controls, full pills.
+- Inter for all UI text, JetBrains Mono for numbers and code (tabular figures).
+- A collapsible sidebar (icon rail on desktop) and a bottom tab bar on phones.
+- Light and dark themes with the same structure; text contrast is at or above 4.5:1 in both (measured below).
+- Motion is a 260ms fade-and-rise on page open, smooth sidebar and tab changes, and charts that draw in once. All of it is off under reduced motion.
 
 ## Colors
 
-A restrained, warm-neutral palette with a single cool accent. Surfaces are paper-like; the teal is rare enough to mean "do this" or "you are here".
+A warm, restrained palette with a single cool accent. Surfaces are paper-like; the blue is rare enough to mean "do this" or "you are here". Contrast ratios below were computed from the hex values (WCAG relative luminance).
 
 ### Primary
-- **Deep Teal** (`#0d6e6e` light, `#5fb3ad` dark): primary buttons, links, the active navigation item, focus rings, progress bars. In dark mode its filled surfaces take near-black text (`#0b1f1e`) because white on the lighter teal fails contrast.
-- **Teal Wash** (`#e3f0ef` light, `#163331` dark): selected navigation row, the hero panel, "done" step cards, hover tints.
+- **Ink Blue** (`#3b5ba9` light, `#9db4ee` dark): primary buttons, links, the active navigation item, focus rings, progress bars, selected tabs. White on Ink Blue is 6.45:1. In dark mode its filled surfaces take near-black text (`#16182a`, 8.51:1).
+- **Blue Wash** (`#e8edf8` light, `#272d44` dark): the resume panel, the selected navigation row, the current stage, hover tints. Ink Blue on Blue Wash is 5.50:1 (light) and 6.60:1 (dark).
 
 ### Secondary
-- **Gain Green** (`#1f7a4d` light, `#6fcf9b` dark): profit only.
-- **Loss Red** (`#b4372f` light, `#ec8b82` dark): loss, destructive actions and error notices only.
+- **Gain Green** (`#1f7a4d` light, `#72d09f` dark): gains only. 5.23:1 on the panel colour in light, 8.55:1 in dark.
+- **Loss Red** (`#b4372f` light, `#f0958c` dark): losses and destructive actions only. 5.86:1 on the panel colour in light, 7.14:1 in dark.
 
 ### Tertiary
-- **Caution Sand** (`#e9c98f` light, `#a7823f` dark): notice borders and tints for "read this first" messages. It is a fill or border colour, never a text colour: on a light page it fails contrast.
+- **Caution Amber** (`#d9a84a` light, `#c79a46` dark): notice borders and tints for "read this first" messages, the stale-data marker and the DRAFT banner. It is a fill or border colour, never a text colour.
 
 ### Neutral
-- **Warm Paper** (`#f7f6f3` light, `#121413` dark): the page ground and the top-level background.
-- **Surface White** (`#ffffff` light, `#1a1d1c` dark): cards, panels, inputs, sidebar.
-- **Ink** (`#1c1a17` light, `#eceae5` dark): primary text.
-- **Muted Ink** (`#6b655e` light, `#a19c94` dark): secondary text, captions, placeholders. Measured 5.33:1 on Warm Paper and 4.93:1 on Teal Wash.
-- **Hairline** (`#e4e1da` light, `#2c302e` dark): every border and divider.
+- **Warm Paper** (`#faf6ef` light, `#1c1916` dark): the page ground.
+- **Surface** (`#fffdf9` light, `#25211d` dark): cards, panels, inputs, sidebar.
+- **Ink** (`#2a2622` light, `#f2ede5` dark): primary text. 14.78:1 on Surface in light, 13.71:1 in dark.
+- **Muted Ink** (`#6b6258` light, `#b4aa9d` dark): secondary text, captions, placeholders. 5.55:1 on Warm Paper in light, 7.65:1 in dark.
+- **Hairline** (`#e9e0d2` light, `#39332c` dark): every border and divider.
 
 ### Named Rules
-**The One Voice Rule.** Deep Teal marks the next action or the current place. If everything is teal, nothing is.
+**The One Voice Rule.** Ink Blue marks the next action or the current place. If everything is blue, nothing is.
 
-**The Red-Means-Loss Rule.** Red and green carry money meaning only. Never use them for decoration, status chips or brand colour.
+**The Red-Means-Loss Rule.** Red and green carry money meaning only, and always with a sign (+ or −). Never use them for decoration, status chips, errors that are not about money, or brand colour.
 
-**The Panel Ink Rule.** A panel that stays dark in both themes uses fixed colours, not Ink and Surface White, which swap in dark mode.
+**The Warm-Not-Cream Rule.** The ground is warm because the brief asked for a calm, family-friendly feel. It is paired with a real blue accent, not a second beige. The design hook flags cream grounds; this one is recorded as intended in `.impeccable/config.json`.
 
 ## Typography
 
@@ -142,11 +154,11 @@ A restrained, warm-neutral palette with a single cool accent. Surfaces are paper
 **Character:** a plain humanist sans for everything you read, paired with a mono for everything you compute. The pairing says "text explains, numbers are evidence".
 
 ### Hierarchy
-- **Display** (700, `clamp(27px, 3.4vw, 42px)`, 1.15, tight tracking): page titles only. The landing hero goes up to 60px.
-- **Title** (700, 15px, 1.4): card and panel headings, step titles.
-- **Body** (400, 14.5px, 1.55): lessons, descriptions, form text. Cap lines at 62ch; paragraphs and list items are capped to that measure in the app.
-- **Label** (600, 12px, 1.4): form labels, button text, chip text. Never uppercase, never letter-spaced.
-- **Figure** (500, 22px mono): headline metrics. Smaller figures in tables are 12px mono, right-aligned with tabular figures.
+- **Display** (700, `clamp(27px, 3.4vw, 42px)`, 1.15, tight tracking): page titles only. Headings use `text-wrap: balance`.
+- **Title** (600, 15px, 1.4): card and panel headings.
+- **Body** (400, 14.5px, 1.55): lessons, descriptions, form text. Cap lines at 62ch.
+- **Label** (600, 13px, 1.4): form labels, button text, tab text. Never uppercase, never letter-spaced. Group titles in the sidebar are 12px, 600, sentence case.
+- **Figure** (500, 22px mono): headline metrics. Smaller figures use the `.fig` class: mono with tabular numerals, right-aligned in tables.
 
 ### Named Rules
 **The Twelve-Pixel Floor Rule.** No text is smaller than 12px, anywhere, in either theme.
@@ -155,76 +167,83 @@ A restrained, warm-neutral palette with a single cool accent. Surfaces are paper
 
 ## Layout
 
-A fixed 252px sidebar (collapsing to an off-canvas menu under 700px) beside a single scrolling content column. Pages are a stack of white panels on the warm ground. Card grids reflow by the content column's width, not the window's: three across at about 760px of content, two with the odd third spanning the row at about 520px, one below that. A card is never left alone in a row. Stat trios stay three across down to 480px.
+A 248px sidebar (220px under 1000px) beside a single scrolling content column. The menu button collapses the sidebar to a 68px icon rail; the choice is remembered. Under 700px the sidebar becomes a slide-over opened from a bottom tab bar of five items (Dashboard, Course, Paper, Backtest, Menu). The sidebar has three groups (Learn, Practice, Research) with Settings pinned at the bottom and a quiet "More tools" disclosure for the rest.
 
-Spacing is a scale, not ad hoc: 4, 8, 12, 16, 24, 32, 48px. By rule: a label sits 6px above its control; controls in a form row and sibling cards are 16px apart; a button row sits 16px below the content it acts on; section titles open 32px above and sit 12px above their content; the page head sits 24px above the first panel. Tight inside groups, generous between them.
+Pages are a stack of panels on the warm ground. The dashboard is two columns (the resume panel and 10-stage path beside review, last paper trade and last backtest) and one column under 900px. The paper and backtest labs use three columns: watchlist (220px), a large chart with tabs below it, and the ticket or settings (300px). At 1100px the watchlist drops under the chart, and under 760px the labs stack: chart, ticket or settings, then watchlist.
 
-Tables keep numbers right-aligned. The app works at 375px wide without horizontal scroll, and touch targets reach 44px on coarse pointers.
+Spacing is a scale, not ad hoc: 4, 8, 12, 16, 24, 32, 48px. A label sits 6px above its control; sibling cards and form rows are 16px apart; section titles open generously above and sit tight on their content. Tables keep numbers right-aligned. The app works at 375px wide without horizontal scroll, and touch targets reach 44px on coarse pointers (40px minimum on small buttons).
 
 ## Elevation & Depth
 
-Flat by default. Depth is conveyed by a 1px hairline border and the step from Warm Paper to Surface White. Shadow appears only as a response to state.
+Flat by default. Depth is conveyed by a 1px warm hairline border and the step from Warm Paper to Surface. Shadow appears only as a response to state.
 
 ### Shadow Vocabulary
-- **Lift** (`box-shadow: 0 8px 24px rgb(0 0 0 / .06)`): hover on actionable cards (first steps, resources, lesson rows), together with a 2px rise and a teal-tinted border.
-- **Nav on scroll** (`box-shadow: 0 8px 24px -12px rgba(28, 26, 23, .18)`): the landing page's sticky bar once the page scrolls.
-- **Focus ring** (`outline: 2px solid` Deep Teal, 2px offset): every focusable control; inputs also get a soft 3px teal glow.
+- **Lift** (`box-shadow: 0 8px 24px rgb(0 0 0 / .06)`): hover on actionable cards (resources, lesson rows), together with a 2px rise.
+- **Focus ring** (`outline: 2px solid` Ink Blue, 2px offset): every focusable control, via `:focus-visible`.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Panels have no resting shadow. If you reach for a shadow to separate two things, use a border or a tone step instead.
+**The Flat-By-Default Rule.** Panels have no resting shadow (`--shadow: none`). If you reach for a shadow to separate two things, use a border or a tone step instead.
 
 ## Shapes
 
-Gently rounded and consistent: 10px on cards and panels, 8px on buttons and inputs, 4px on pills and status tags. Borders are always 1px Hairline. There are no pill-shaped buttons, no circular icon buttons beyond the theme toggle, and no clipped or angled shapes. Notices use a full hairline border and a tint, never a coloured stripe down one side.
+Rounded and consistent: 16px on panels and cards, 14px on stage rows, 12px on buttons, inputs and tab rows, 999px on pills and range buttons. Borders are always 1px Hairline. Inner blocks follow the concentric rule: a radius inside a panel is smaller than the panel's by roughly its padding step. Notices use a full hairline border and a tint, never a coloured stripe down one side. Icons are 20px line icons (stroke 1.8, round caps), never emoji.
 
 ## Components
 
 ### Buttons
-- **Shape:** softly rounded rectangle (8px), 14px label at 600 weight, no uppercase.
-- **Primary:** Deep Teal fill with white text, `8px 14px` padding (`5px 10px` at 13px for the small size). In dark mode: lighter teal fill with near-black text.
-- **Hover / Focus / Press:** rises 1px on hover, returns and compresses to 98% on press (120ms, ease-out), 2px teal focus ring.
-- **Secondary:** Surface White fill, Hairline border, Ink text. **Danger:** Loss Red fill with white text.
-- **Text button:** teal 13px label, no border, for low-weight actions such as "Mark complete when you finish".
+- **Shape:** rounded rectangle (12px), 13px label at 600 weight, no uppercase.
+- **Primary:** Ink Blue fill with white text, `10px 16px` padding (40px minimum height at the small size). In dark mode: light blue fill with near-black text.
+- **Hover / Focus / Press:** rises 1px on hover, returns and compresses to 98% on press (120ms, ease-out), 2px blue focus ring.
+- **Secondary:** Surface fill, Hairline border, Ink text. **Danger:** Loss Red fill with white text.
+
+### Panels and the resume panel
+- **Panel:** 16px radius, Surface fill, 1px Hairline, 20px padding. A tinted block inside a panel uses a tone fill and no second border.
+- **Resume panel:** Blue Wash fill, no border, the one place on the dashboard that says "continue here".
+
+### Stage rows
+The 10-stage path on the dashboard and course map: a numbered circle, the stage title, "x of y lessons mastered" in mono figures and a thin progress bar. The current stage has an Ink Blue border and Blue Wash fill; a stage with no lessons has a dashed border and says "No lessons yet".
+
+### Tabs and range buttons
+- **Tabs:** an underlined tablist (`role=tablist`), 44px tall targets, the selected tab in Ink Blue with a 2px underline; panels fade in over 200ms.
+- **Range buttons (1M, 3M, 6M, 1Y, All):** full pills, Blue Wash when pressed.
 
 ### Chips
-- **Pill and status tags:** 12px mono, Hairline border, 4px radius, Muted Ink text, `3px 8px` padding. Only these tags are allowed: SYNTHETIC (amber), REAL DATA (green), and a plain neutral tag for a single status.
-
-### Cards / Containers
-- **Corner Style:** 10px.
-- **Background:** Surface White on Warm Paper; Teal Wash for the hero and completed steps.
-- **Shadow Strategy:** none at rest; the Lift shadow only on actionable cards (see Elevation).
-- **Border:** 1px Hairline.
-- **Internal Padding:** 20px (16px on phones). A tinted block inside a card (result tiles, in-card notices) uses a tone fill and no border, never a second bordered card.
+- **Pill and status tags:** 12px, Hairline border, full radius, Muted Ink text. SYNTHETIC (amber) and REAL DATA (green) are the only coloured tags.
 
 ### Inputs / Fields
-- **Style:** Surface White, 1px Hairline, 8px radius, `10px 11px` padding. The label is 12px, 600, 6px above the control; all controls in a form row share one width.
-- **Focus:** border turns Deep Teal with a 3px teal glow (about 14% opacity).
-- **Error / Disabled:** errors use a Loss Red notice below the form, never red field borders alone.
+- **Style:** Surface, 1px Hairline, 12px radius, `10px 11px` padding. The label is 12px to 13px, 600, 6px above the control.
+- **Focus:** border turns Ink Blue with the focus ring.
+- **Error / Disabled:** errors use a notice below the form, never a coloured border alone.
 
 ### Navigation
-- **Style:** 14px Inter in the sidebar, 12px collapsible group labels. Hover fades in a tone (120ms). The active item takes a Teal Wash row with teal 600-weight text; a count badge in mono sits right-aligned.
-- **Mobile:** the sidebar becomes an off-canvas menu behind a top-bar button; the breadcrumb truncates with an ellipsis rather than wrapping.
+- **Sidebar:** 14px items with 20px line icons, 12px rounded rows, tooltips (the `title` attribute) when collapsed. The active item takes a Blue Wash row with Ink Blue 600-weight text.
+- **Bottom tab bar (phones):** icon over a 12px label, 48px tall targets, the active tab on a Blue Wash pill.
 
-### Step Cards
-The numbered "first session" cards: a small mono index, a 15px title and one line of body, then an action row. They rise 2px with a teal-tinted border on hover and take a Teal Wash fill when marked done.
+### Notices, the draft banner and the stale marker
+A tinted block with a Caution Amber border, 16px radius and `12px 14px` padding, filling its container. The DRAFT banner on unreviewed lessons uses this notice. A stale price or dataset shows an inline amber marker with a plain sentence.
 
-### Notices
-A tinted block with a Caution Sand border, 10px radius and `12px 14px` padding, filling the width of its container (not capped at the text measure). Warnings that carry loss or risk use Loss Red tint instead.
+### Honesty blocks
+- **In plain English:** a panel that restates a backtest result or an order preview in one short paragraph with the real figures.
+- **What this does not prove:** a panel with three or four plain bullets, on both labs.
+
+### Python exercise block
+An editable mono textarea, Run and Reset buttons, and an output block with a Hairline border (amber border on error).
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** put numbers in JetBrains Mono, right-aligned in tables, each with its source and time where it is data.
+- **Do** sign every gain and loss (+ or −) and colour it with Gain Green or Loss Red.
 - **Do** keep panels flat with a 1px Hairline; let hover, press and focus supply the only depth.
 - **Do** use the 4 / 8 / 12 / 16 / 24 / 32 / 48px spacing scale and the label-above-control rule.
 - **Do** keep every text at 12px or larger and at 4.5:1 contrast or better, in light and dark.
-- **Do** animate only opacity, transform and colour, with 120ms feedback, 280ms hover and 500 to 800ms entrances, and let entrances play on navigation only.
+- **Do** animate only opacity, transform, clip-path and colour: 120ms feedback, 200 to 300ms for page, sidebar and tab changes, 700ms for the one-time chart draw-in.
 - **Do** switch every animation off under `prefers-reduced-motion`.
 
 ### Don't:
 - **Don't** use a coloured side stripe on a notice or card; use a full border and a tint.
-- **Don't** use Caution Sand as a text colour.
-- **Don't** put a badge, pill or uppercase letter-spaced micro-label on every card.
+- **Don't** use Caution Amber as a text colour.
+- **Don't** put a badge, pill, all-caps label, emoji or eyebrow label on every card.
 - **Don't** invent metrics, streaks, XP, fake people or precision the data does not have.
 - **Don't** nest a bordered card inside a card.
 - **Don't** use red or green for anything that is not loss or gain.
