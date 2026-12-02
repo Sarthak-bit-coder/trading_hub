@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff"><title>Trading Research Academy</title>
-  <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="shell.css">
 </head>
 <body>
 <a class="skip-link" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Skip to content</a>
@@ -11,48 +11,25 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="/" title="Back to the home page"><span class="brand-mark">TR</span><span><b>Trading Research</b><small>Academy</small></span></a>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#home" data-view="home" data-nav-group="learn"><span>Start here</span></a>
-        <details class="nav-group" data-nav-group="learn" open>
-          <summary class="side-label">Learn <span aria-hidden="true">⌄</span></summary>
-          <a href="#course" data-view="course" data-nav-group="learn"><span>Course map</span><i>20</i></a>
-          <a href="#assessment" data-view="assessment" data-nav-group="learn"><span>Part 1 assessment</span></a>
-          <a href="#lesson/1" data-view="lesson" data-nav-group="learn"><span>Lesson reader</span></a>
-          <a href="#glossary" data-view="glossary" data-nav-group="learn"><span>Glossary & search</span></a>
-          <a href="#assistant" data-view="assistant" data-nav-group="learn"><span>Learning assist</span></a>
-          <a href="#misconceptions" data-view="misconceptions" data-nav-group="learn"><span>Review notebook</span></a>
-          <a href="#study" data-view="study" data-nav-group="learn"><span>Study planner</span></a>
-        </details>
-        <details class="nav-group" data-nav-group="practice">
-          <summary class="side-label">Practice <span aria-hidden="true">⌄</span></summary>
-          <a href="#exposure" data-view="exposure" data-nav-group="practice"><span>Exposure explorer</span></a>
-          <a href="#sizing" data-view="sizing" data-nav-group="practice"><span>Risk sizing</span></a>
-          <a href="#orders" data-view="orders" data-nav-group="practice"><span>Order practice</span></a>
-          <a href="#pretrade" data-view="pretrade" data-nav-group="practice"><span>Pre-trade checklist</span></a>
-          <a href="#paper" data-view="paper" data-nav-group="practice"><span>Paper trading lab</span></a>
-          <a href="#journal" data-view="journal" data-nav-group="practice"><span>Trading journal</span></a>
-          
-          <a href="#passport" data-view="passport" data-nav-group="practice"><span>Product passport</span></a>
-        </details>
-        <details class="nav-group" data-nav-group="research">
-          <summary class="side-label">Research <span aria-hidden="true">⌄</span></summary>
-          <a href="#testing" data-view="testing" data-nav-group="research"><span>Strategy workspace</span></a>
-          <a href="#backtest" data-view="backtest" data-nav-group="research"><span>Backtesting lab</span></a>
-          <a href="#explorer" data-view="explorer" data-nav-group="research"><span>Historical data explorer</span></a>
-          <a href="#friend" data-view="friend" data-nav-group="research"><span>Friend-strategy intake</span></a>
-          <a href="#inbox" data-view="inbox" data-nav-group="research"><span>Research inbox</span></a>
-          <a href="#research-journal" data-view="research-journal" data-nav-group="research"><span>Research journal</span></a>
-          <a href="#resources" data-view="resources" data-nav-group="research"><span>Resource library</span></a>
-          <a href="#settings" data-view="settings" data-nav-group="research"><span>Data & settings</span></a>
-        </details>
+        <div class="nav-section"><div class="nav-title">Learn</div><a href="#home" data-view="home" data-nav-group="learn" title="Dashboard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a><a href="#course" data-view="course" data-nav-group="learn" title="Course"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Course</span></a><a href="#glossary" data-view="glossary" data-nav-group="learn" title="Glossary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>Glossary</span></a><a href="#misconceptions" data-view="misconceptions" data-nav-group="learn" title="Review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg><span>Review</span></a><a href="#study" data-view="study" data-nav-group="learn" title="Study planner"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Study planner</span></a></div>
+        <div class="nav-section"><div class="nav-title">Practice</div><a href="#paper" data-view="paper" data-nav-group="practice" title="Paper trading"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg><span>Paper trading</span></a><a href="#orders" data-view="orders" data-nav-group="practice" title="Order practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg><span>Order practice</span></a><a href="#sizing" data-view="sizing" data-nav-group="practice" title="Risk calculators"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>Risk calculators</span></a><a href="#journal" data-view="journal" data-nav-group="practice" title="Journal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>Journal</span></a></div>
+        <div class="nav-section"><div class="nav-title">Research</div><a href="#backtest" data-view="backtest" data-nav-group="research" title="Backtest lab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4M11 3v6L5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1l-6-10V3"/></svg><span>Backtest lab</span></a><a href="#explorer" data-view="explorer" data-nav-group="research" title="Data explorer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Data explorer</span></a><a href="#testing" data-view="testing" data-nav-group="research" title="Strategy library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Strategy library</span></a><a href="#resources" data-view="resources" data-nav-group="research" title="Resources"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6l2 2h8v11H4z"/></svg><span>Resources</span></a></div>
+        <div class="nav-foot">
+          <details class="nav-group more-tools" data-nav-group="more">
+            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>More tools</span></summary>
+            <a href="#assessment" data-view="assessment" data-nav-group="more"><span>Part 1 assessment</span></a><a href="#lesson/1" data-view="lesson" data-nav-group="more"><span>Lesson reader</span></a><a href="#assistant" data-view="assistant" data-nav-group="more"><span>Learning assist</span></a><a href="#exposure" data-view="exposure" data-nav-group="more"><span>Exposure explorer</span></a><a href="#pretrade" data-view="pretrade" data-nav-group="more"><span>Pre-trade checklist</span></a><a href="#passport" data-view="passport" data-nav-group="more"><span>Product passport</span></a><a href="#friend" data-view="friend" data-nav-group="more"><span>Friend-strategy intake</span></a><a href="#inbox" data-view="inbox" data-nav-group="more"><span>Research inbox</span></a><a href="#research-journal" data-view="research-journal" data-nav-group="more"><span>Research journal</span></a>
+          </details>
+          <a href="#settings" data-view="settings" data-nav-group="" title="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg><span>Settings</span></a>
+        </div>
       </nav>
-      <div class="sidebar-note"><span class="dot"></span> Educational workspace <small>No broker connection</small></div>
     </aside>
     <main class="main">
-      <header class="topbar"><button id="menuButton" class="icon-button" aria-label="Show or hide the menu" aria-controls="sidebar" aria-expanded="true">☰</button><div class="crumb" id="crumb">Learn / Start here</div><div class="top-actions"><span id="accountSlot"><span class="local-label">Local only</span></span><button class="icon-button" id="themeButton" aria-label="Switch color theme">◐</button></div></header>
+      <header class="topbar"><button id="menuButton" class="icon-button" aria-label="Show or hide the menu" aria-controls="sidebar" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="crumb" id="crumb">Learn / Start here</div><div class="top-actions"><span id="accountSlot"><span class="local-label">Local only</span></span><button class="icon-button" id="themeButton" aria-label="Switch color theme">◐</button></div></header>
       <section id="app" tabindex="-1"></section>
       <footer><span>Trading Research Academy · Learning, not trading advice</span><span>Progress stays in this browser</span></footer>
     </main>
   </div>
+  <nav class="tabbar" aria-label="Quick navigation"><a href="#home" data-view="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a><a href="#course" data-view="course"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Course</span></a><a href="#paper" data-view="paper"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg><span>Paper</span></a><a href="#backtest" data-view="backtest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4M11 3v6L5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1l-6-10V3"/></svg><span>Backtest</span></a><button type="button" id="tabMenu" aria-label="Open the full menu" onclick="document.getElementById('menuButton').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></nav>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="math.js"></script><script src="charts/chart.js"></script><script src="backtest/strategies.js"></script><script src="backtest/metrics.js"></script><script src="backtest/synthetic.js"></script><script src="backtest/engine.js"></script><script src="backtest/providers.js"></script><script src="symbols.js"></script><script src="paper.js"></script><script src="app.js"></script><script src="backtest/ui.js"></script><script src="explorer.js"></script><script src="views.js"></script><script src="auth.js"></script>
 </body>

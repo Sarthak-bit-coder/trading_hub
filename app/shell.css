@@ -1,0 +1,65 @@
+/* Redesign layer, loaded last: warm tokens, rounded shapes, icon-rail sidebar, phone tab bar.
+   One accent (--green keeps its old name so existing rules pick it up). Green/red appear only as --up / --red for gains and losses. */
+:root{--bg:#faf6ef;--paper:#fffdf9;--ink:#2a2622;--muted:#6b6258;--line:#e9e0d2;--green:#3b5ba9;--green-soft:#e8edf8;--gold:#d9a84a;--red:#b4372f;--up:#1f7a4d;
+  --radius:16px;--shadow:0 1px 2px rgba(60,45,25,.05),0 6px 20px rgba(60,45,25,.05);--side:248px;--rail:72px}
+[data-theme=dark]{--bg:#1c1916;--paper:#25211d;--ink:#f2ede5;--muted:#b4aa9d;--line:#39332c;--green:#9db4ee;--green-soft:#272d44;--gold:#c79a46;--red:#f0958c;--up:#72d09f;--shadow:none}
+@media(max-width:1000px){:root{--side:220px}}
+
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Shapes */
+.card,.lesson-body,.table-wrap,.toc,.notice,.hero-card{border-radius:var(--radius)}
+.card{border-color:var(--line);box-shadow:var(--shadow)}
+.result,.formula,.empty,.lesson-row,.sidebar-note{border-radius:12px}
+.button,.icon-button,input,select,textarea,.search{border-radius:12px}
+.status,.pill{border-radius:999px}
+.button{background:var(--green);color:#fff;padding:10px 16px;font-size:13px}
+.button.secondary{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.button.danger{background:var(--red);color:#fff}
+[data-theme=dark] .button:not(.secondary){color:#16182a}
+.brand-mark{background:var(--green);color:#fff;border-radius:10px}
+[data-theme=dark] .brand-mark{color:#16182a}
+.hero-card{background:var(--green-soft);color:var(--ink)}
+.hero-card small,.hero-card span{color:var(--muted)}
+
+/* Sidebar */
+.sidebar{width:var(--side);padding:16px 12px;overflow-x:hidden;transition:width .22s ease}
+.main{margin-left:var(--side);transition:margin-left .22s ease}
+.brand{padding:2px 8px 12px}
+#navigation{flex:1;display:flex;flex-direction:column;gap:0;min-height:0}
+.nav-section{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.nav-title{font:600 12px var(--font-sans);color:var(--muted);padding:0 12px 4px}
+#navigation a,.more-tools summary{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none}
+.more-tools summary::-webkit-details-marker{display:none}
+#navigation a:hover,.more-tools summary:hover{background:var(--green-soft);color:var(--ink)}
+#navigation a.active{background:var(--green-soft);color:var(--green);font-weight:600}
+.ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.more-tools[open]>summary{color:var(--ink)}
+.more-tools a{padding-left:44px;font-size:13px}
+
+/* Collapsed to an icon rail (desktop) */
+@media(min-width:701px){
+  body.sidebar-collapsed .sidebar{transform:none;width:var(--rail);padding:16px 10px}
+  body.sidebar-collapsed .main{margin-left:var(--rail)}
+  body.sidebar-collapsed .brand{justify-content:center;padding-left:0;padding-right:0}
+  body.sidebar-collapsed .brand>span:last-child,body.sidebar-collapsed .nav-title,body.sidebar-collapsed #navigation a span,body.sidebar-collapsed .more-tools summary span,body.sidebar-collapsed .more-tools a{display:none}
+  body.sidebar-collapsed #navigation a,body.sidebar-collapsed .more-tools summary{justify-content:center;padding:10px}
+  body.sidebar-collapsed .nav-section{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  body.sidebar-collapsed .nav-section:first-of-type{border-top:0}
+  body.sidebar-collapsed .more-tools[open]{display:block}
+}
+
+/* Phone: bottom tab bar; the full list slides over from the Menu tab */
+.tabbar{display:none}
+@media(max-width:700px){
+  #menuButton{display:none}
+  .main{margin-left:0}
+  .sidebar{width:min(300px,86vw);transition:transform .22s ease}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0 0;z-index:3;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;background:none;border-radius:12px;color:var(--muted);font:500 12px var(--font-sans);text-decoration:none;cursor:pointer;min-height:48px}
+  .tabbar a.active{color:var(--green);background:var(--green-soft);font-weight:600}
+  #app{padding-bottom:84px}
+  footer{padding-bottom:84px}
+  #toast{bottom:88px}
+}
