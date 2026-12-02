@@ -1,7 +1,7 @@
 // Price chart on TradingView Lightweight Charts (Apache-2.0, vendored). Same input as AcademyChart.create,
 // and falls back to it if the library did not load. The library shows its own TradingView attribution logo.
 (function (root) {
-  function create(el, { bars, overlays = [], markers = [] }) {
+  function create(el, { bars, overlays = [], markers = [], rangeDays = 0 }) {
     const L = root.LightweightCharts;
     if (!L || !el) return root.AcademyChart.create(el, { bars, overlays, markers });
     let host = el;
@@ -33,6 +33,7 @@
       ? { time: sec(m.time), position: 'belowBar', color: up, shape: 'arrowUp', text: label ? m.label || 'Buy' : '' }
       : { time: sec(m.time), position: 'aboveBar', color: down, shape: 'arrowDown', text: label ? m.label || 'Sell' : '' }).sort((a, b) => a.time - b.time));
     chart.timeScale().fitContent();
+    if (rangeDays && bars.length) chart.timeScale().setVisibleRange({ from: sec(bars.at(-1).time - rangeDays * 864e5), to: sec(bars.at(-1).time) });
     return { destroy: () => chart.remove() };
   }
   root.PriceChart = { create };

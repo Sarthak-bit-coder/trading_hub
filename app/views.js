@@ -208,7 +208,7 @@ calcSizing=function(){_calcSizing();const s=state.lastSizing;if(!s||$('#sizeResu
 function sendSizingToPaper(){const s=state.lastSizing;state.ticketDraft={qty:s.quantity,sl:s.stop,entry:s.entry};save();location.hash='#paper'}
 function sendSizingToJournal(){const s=state.lastSizing;location.hash='#journal';setTimeout(()=>journalForm(-1,{paper_or_live:'paper',equity_before:s.equity,planned_loss_budget:s.budget,entry_planned:s.entry,stop_planned:s.stop,quantity:s.quantity}),0)}
 
-const NEEDS_CHARTS=new Set(['backtest']);// the price-chart library loads only for this view
+const NEEDS_CHARTS=new Set(['backtest','paper']);// the price-chart library loads only for this view
 function render(v,arg){const views={home,course,lesson,assessment,exposure,sizing,orders,paper,pretrade,journal,passport,testing,friend,backtest,explorer,assistant,inbox,misconceptions,'research-journal':researchJournal,resources:resourcePage,glossary,study,settings,custom:customLessonPage,...(window.AuthViews||{})};const view=Object.hasOwn(views,v)?views[v]:home;if(!NEEDS_CHARTS.has(v))return view(arg);loadScripts('vendor/lightweight-charts/lightweight-charts.standalone.production.js','charts/lwc.js').catch(()=>{}).then(()=>{if((location.hash.slice(1).split('/')[0]||'home')===v)view(arg)})}
 
 init();

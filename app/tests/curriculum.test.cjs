@@ -6,7 +6,7 @@ const path = require('node:path');
 const app = path.resolve(__dirname, '..');
 const STAGES = require('../stages.js');
 const content = fs.readdirSync(path.join(app, 'content')).filter(f => /^part-\d/.test(f));
-const lessons = content.flatMap(f => fs.readFileSync(path.join(app, 'content', f), 'utf8').split(/(?=^## Lesson \d+ — )/m).filter(c => c.startsWith('## Lesson')).map(c => ({ file: f, n: +c.match(/^## Lesson (\d+)/)[1], src: c })));
+const lessons = content.flatMap(f => fs.readFileSync(path.join(app, 'content', f), 'utf8').split('\r\n').join('\n').split(/(?=^## Lesson \d+ — )/m).filter(c => c.startsWith('## Lesson')).map(c => ({ file: f, n: +c.match(/^## Lesson (\d+)/)[1], src: c })));
 
 test('no lesson is deleted: 1 to 29 each sit in exactly one stage', () => {
   assert.deepEqual(lessons.map(l => l.n).sort((a, b) => a - b), Array.from({ length: 29 }, (_, i) => i + 1));
