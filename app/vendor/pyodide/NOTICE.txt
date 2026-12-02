@@ -1,0 +1,3 @@
+Pyodide 314.0.8 (npm package "pyodide"), license MPL-2.0, https://pyodide.org
+Vendored files: pyodide.js, pyodide.asm.mjs, pyodide.asm.wasm, python_stdlib.zip, pyodide-lock.json (unmodified).
+Only the Python standard library is bundled. No packages are fetched from the network.

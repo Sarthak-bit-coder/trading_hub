@@ -3,10 +3,11 @@
 
 const PARTS=[
   {n:1,file:'content/part-1.md',title:'Exposure, products, orders, margin and basic sizing',math:false},
-  {n:2,file:'content/part-2-quant-strategies.md',title:'Quantitative strategies, risk and overfitting',math:true},
-  {n:3,file:'content/part-3-microstructure.md',title:'Market microstructure and order books',math:false},
-  {n:4,file:'content/part-4-automation.md',title:'How automated trading systems work',math:false},
-  {n:5,file:'content/part-5-discipline.md',title:'Discipline, U.S. safeguards and tax basics',math:false}
+  {n:2,file:'content/part-2-quant-strategies.md',title:'Quantitative strategies, risk and overfitting',math:true,draft:true},
+  {n:3,file:'content/part-3-microstructure.md',title:'Market microstructure and order books',math:false,draft:true},
+  {n:4,file:'content/part-4-automation.md',title:'How automated trading systems work',math:false,draft:true},
+  {n:5,file:'content/part-5-discipline.md',title:'Discipline, U.S. safeguards and tax basics',math:false,draft:true},
+  {n:6,file:'content/part-6-foundations-and-data.md',title:'Foundations, markets, maths and Python',math:false,draft:true}
 ];
 let LESSONS=[];// {n, part, title, src}
 const REVIEW_STEPS=[1,3,7,14,30,60];// days until the next review after each successful review
@@ -24,7 +25,7 @@ const lessonByN=n=>LESSONS.find(l=>l.n===+n);
 function lessonTitle(n){return lessonByN(n)?.title||'Lesson unavailable'}
 function lessonPart(n){return lessonByN(n)?.part||'?'}
 function partLessons(p){return LESSONS.filter(l=>l.part===p)}
-function nextLesson(){return (LESSONS.find(l=>!state.mastered.includes(l.n))||LESSONS[0]||{n:1}).n}
+function nextLesson(){return courseOrder().find(k=>lessonByN(k)&&!state.mastered.includes(k))??LESSONS[0]?.n??1}
 const today=()=>new Date().toISOString().slice(0,10);
 const addDays=d=>new Date(Date.now()+d*86400000).toISOString().slice(0,10);
 
@@ -47,13 +48,9 @@ function misconceptions(){
 }
 
 // ---------- Course map ----------
-function courseStatus(){
-  return `<div class="grid grid-2"><div class="card"><div class="row between"><h2>Core curriculum</h2><span class="status">${PARTS.filter(p=>partLessons(p.n).length).length} of ${PARTS.length} parts available</span></div>${PARTS.map(p=>{const ls=partLessons(p.n);return `<p><b>Part ${p.n} · ${ls.length?'Available':'Awaiting material'}:</b> ${esc(p.title)}${ls.length?` (Lessons ${ls[0].n}–${ls.at(-1).n})`:''}.</p>`}).join('')}</div><div class="card"><div class="row between"><h2>Your progress</h2><span class="status neutral">${state.mastered.length}/${LESSONS.length} mastered</span></div>${PARTS.filter(p=>partLessons(p.n).length).map(p=>{const ls=partLessons(p.n),done=ls.filter(l=>state.mastered.includes(l.n)).length;return `<p class="tiny"><b>Part ${p.n}</b> · ${done}/${ls.length} mastered</p><div class="progress-track"><span style="width:${ls.length?done/ls.length*100:0}%"></span></div>`}).join('')}</div></div>`;
-}
-function lessonRow(l){const n=l.n;return `<a class="lesson-row" href="#lesson/${n}"><span class="lesson-number">${String(n).padStart(2,'0')}</span><span><b>${esc(l.title)}</b><small>${state.read.includes(n)?'Read':'Not read'} · ${state.practiced.includes(n)?'Practiced':'Not practiced'} · Assignment ${state.assignments.includes(n)?'complete':'not complete'} · ${state.passed.includes(n)?'Quiz passed':'Quiz not passed'}</small></span><span class="status ${state.mastered.includes(n)?'':'neutral'}">${state.mastered.includes(n)?'Mastery shown':'Available'}</span></a>`}
+function lessonRow(l){const n=l.n;return `<a class="lesson-row" href="#lesson/${n}"><span class="lesson-number">${String(n).padStart(2,'0')}</span><span><b>${esc(l.title)}</b><small>${state.read.includes(n)?'Read':'Not read'} · ${state.practiced.includes(n)?'Practiced':'Not practiced'} · Assignment ${state.assignments.includes(n)?'complete':'not complete'} · ${state.passed.includes(n)?'Quiz passed':'Quiz not passed'}</small></span><span class="status ${state.mastered.includes(n)?'':'neutral'}">${state.mastered.includes(n)?'Mastery shown':(PARTS.find(p=>p.n===l.part)?.draft?'Draft':'Available')}</span></a>`}
 function course(){
-  app.innerHTML=`<div class="page-head"><div class="eyebrow">Your learning path</div><h1>Course map</h1><p>Progress records reading, practice, assignment, quiz performance and demonstrated mastery separately. Opening a lesson never counts as mastery. You can review any available lesson at any time.</p></div>${courseStatus()}
-  ${PARTS.map(p=>{const ls=partLessons(p.n);return `<h2 class="section-title">Part ${p.n} · ${esc(p.title)}</h2>${ls.length?`<div class="lesson-list">${ls.map(lessonRow).join('')}</div>`:'<div class="card empty">Awaiting material. No progress can be earned on missing parts.</div>'}${p.n===1&&ls.length?`<div class="card" style="margin-top:9px"><div class="row between"><div><h2>Part 1 assessment</h2><p>${state.assessmentPassed?'Assessment passed':'Not yet passed'}</p></div><a class="button secondary small" href="#assessment">Open assessment</a></div></div>`:''}`}).join('')}
+  app.innerHTML=`<div class="page-head"><div class="eyebrow">Your learning path</div><h1>Course map</h1><p>Progress records reading, practice, assignment, quiz performance and demonstrated mastery separately. Opening a lesson never counts as mastery. You can review any available lesson at any time.</p></div>${STAGES.map(s=>{const ls=s.lessons.map(lessonByN).filter(Boolean);return `<h2 class="section-title">Stage ${s.n}: ${s.title}</h2>${ls.length?`<div class="lesson-list">${ls.map(lessonRow).join('')}</div>`:'<div class="card empty">No lessons yet.</div>'}${s.n===2?`<div class="card" style="margin-top:9px"><div class="row between"><div><h2>Part 1 assessment</h2><p>${state.assessmentPassed?'Assessment passed':'Not yet passed'}</p></div><a class="button secondary small" href="#assessment">Open assessment</a></div></div>`:''}`}).join('')}
   ${state.customLessons.length?`<h2 class="section-title">Imported lessons</h2><div class="lesson-list">${state.customLessons.map(x=>`<a class="lesson-row" href="#custom/${encodeURIComponent(x.id)}"><span class="lesson-number">+</span><span><b>${esc(x.title)}</b><small>Part ${esc(x.part||'unspecified')} · Imported content</small></span><span class="status ${x.status==='available'?'':'waiting'}">${esc(x.status)}</span></a>`).join('')}</div>`:''}`;
 }
 
@@ -70,10 +67,11 @@ function lesson(n){
   if(!LESSONS.length){app.innerHTML='<div class="empty">Course content could not be loaded.</div>';return}
   const first=LESSONS[0].n,last=LESSONS.at(-1).n;n=Math.max(first,Math.min(last,+n||first));const L=lessonByN(n)||LESSONS[0];n=L.n;
   state.lesson=n;if(!state.read.includes(n)){state.read.push(n);save()}
-  const full=L.src.split(/(?=^### )/m).filter(x=>!/^### (Quiz|Answers)\b/.test(x.trim())).join('');
-  const heads=[...full.matchAll(/^### (.+)$/gm)].map(m=>m[1]),idx=LESSONS.indexOf(L),prev=LESSONS[idx-1],next=LESSONS[idx+1];
-  const missing=LESSONS.filter(l=>l.n<n&&!state.mastered.includes(l.n)).map(l=>l.n),drill=calcDrills[n],attempts=(state.quizAttempts?.[n]||[]);
+  const pathOrder=courseOrder().filter(k=>lessonByN(k)),full=L.src.split(/(?=^### )/m).filter(x=>!/^### (Quiz|Answers)\b/.test(x.trim())).join('');
+  const heads=[...full.matchAll(/^### (.+)$/gm)].map(m=>m[1]),idx=pathOrder.indexOf(n),prev=lessonByN(pathOrder[idx-1]),next=lessonByN(pathOrder[idx+1]);
+  const missing=pathOrder.slice(0,idx).filter(k=>!state.mastered.includes(k)),drill=calcDrills[n],attempts=(state.quizAttempts?.[n]||[]);
   app.innerHTML=`<div class="page-head"><div class="eyebrow">Part ${L.part} · Lesson ${n} of ${LESSONS.length}</div><h1>${esc(L.title)}</h1><p>Work through the course material below. Numerical price examples are hypothetical.</p><div class="actions"><button class="button secondary small" onclick="bookmark(${n})">${state.bookmarks.includes(n)?'★ Bookmarked':'☆ Bookmark'}</button><button class="button secondary small" onclick="markPractice(${n})">${state.practiced.includes(n)?'✓ Practiced':'Mark practiced'}</button></div></div>
+  ${PARTS.find(p=>p.n===L.part)?.draft?'<div class="notice draft-banner"><b>Draft.</b> The course owner has not reviewed this lesson yet. Check the sources before you rely on it.</div>':''}
   ${missing.length?`<div class="notice">Earlier checkpoint${missing.length>1?'s':''} not yet marked mastered: ${missing.slice(0,6).map(i=>`Lesson ${i}`).join(', ')}${missing.length>6?` and ${missing.length-6} more`:''}. You can continue or review earlier lessons.</div>`:''}
   <div class="lesson-layout"><article class="lesson-body">${md(full)}<hr>
   <h2 id="practice">Practice</h2>
@@ -85,6 +83,7 @@ function lesson(n){
   <div id="quiz"></div><h2>Mastery checkpoint</h2><p>Use the checkpoint in the lesson text. Mastery is a learner attestation, not an automatic score.</p><div class="check-row"><input id="masterCheck" type="checkbox" ${state.mastered.includes(n)?'checked':''}><label for="masterCheck">I completed the checkpoint described above and can demonstrate the requested work.</label></div><button class="button small" onclick="master(${n})">Save mastery status</button></article>
   <aside class="toc"><b class="tiny">On this page</b>${[...heads,'Practice'].map(h=>`<a href="#lesson/${n}" onclick="event.preventDefault();document.getElementById('${slug(h)}')?.scrollIntoView({behavior:'smooth'})">${esc(h)}</a>`).join('')}</aside></div>
   <div class="actions">${prev?`<a class="button secondary" href="#lesson/${prev.n}">← Lesson ${prev.n}</a>`:''}${next?`<a class="button" href="#lesson/${next.n}">Lesson ${next.n} →</a>`:''}</div>`;
+  enhancePython(app.querySelector('.lesson-body'));
   renderMath(app.querySelector('.lesson-body'),PARTS.find(p=>p.n===L.part)?.math?99:0);
 }
 

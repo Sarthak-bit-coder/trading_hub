@@ -8,7 +8,7 @@ const stageOf = n => STAGES.find(s => s.lessons.includes(+n));
 function home() {
   const read = state.read || [], mastered = state.mastered || [], started = read.length > 0;
   const reopened = state.lesson && read.includes(state.lesson) && !mastered.includes(state.lesson) ? lessonByN(state.lesson) : null;
-  const resume = reopened || LESSONS.find(l => !mastered.includes(l.n)) || null;
+  const firstOpen = courseOrder().find(n => lessonByN(n) && !mastered.includes(n)), resume = reopened || (firstOpen ? lessonByN(firstOpen) : null);
   const stage = resume && stageOf(resume.n);
 
   const resumeHtml = !LESSONS.length

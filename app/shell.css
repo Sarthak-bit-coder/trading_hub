@@ -98,3 +98,11 @@ h1,h2,h3{text-wrap:balance}
 [role=tabpanel]{animation:tra-fade .2s ease-out both}
 @media(prefers-reduced-motion:reduce){[role=tabpanel],.chart-reveal{animation:none}}
 .brand-mark{flex:none}
+
+/* Python exercises and draft banner */
+.py-runner{margin:14px 0}
+.py-code{font:13px/1.5 var(--font-mono);white-space:pre;overflow:auto;tab-size:4;min-height:6em}
+.py-out{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:13px/1.5 var(--font-mono);white-space:pre-wrap;overflow:auto}
+.py-out.py-error{border-color:var(--gold)}
+.draft-banner{margin:0 0 16px}
+.lesson-body pre{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:13px/1.5 var(--font-mono);overflow:auto}
