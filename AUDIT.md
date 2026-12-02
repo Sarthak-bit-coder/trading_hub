@@ -165,3 +165,19 @@ Scores are my judgement from the evidence above.
 - **Theming.** Replace the 117 hard-coded colours with tokens, as the old styles are touched.
 - **Not verified:** screen readers, a real keyboard walk-through (focus rings are CSS only), touch gestures, Lighthouse, dark mode on views not listed above.
 - **Noise.** Signed out, the backtesting lab and paper lab request Finnhub quotes that the server refuses (401 locally, 403 on the live site). The screen shows "—" correctly, but the console fills with errors.
+
+## Third pass, 2026-12-01: layout, motion and audit
+
+**Layout (PR 27).** Looked at about 20 views at 800 px and 375 px. Found labels touching inputs (paper lab, exposure, sizing), stacked buttons with no gap, cards left alone in a row at mid widths, chips jammed against titles, and a breadcrumb wrapping beside the buttons on phones. Added one spacing scale (4 / 8 / 12 / 16 / 24 / 32 / 48) with rules in `app/theme.css`, and card grids that reflow by content width.
+
+**Motion (this PR).** Timings and curves were read from the live CSS of linear.app and stripe.com: 120 ms colour and press feedback, about 280 ms ease-out for hover and transform changes, 500 to 800 ms strong ease-out for entrances, only opacity, transform and colour animated, reduced motion respected.
+- Views fade up in a short stagger when you navigate, not when a click re-renders the page (a `data-enter` flag on `#app` is set only when the URL hash changes).
+- Buttons lift 1 px on hover and press in; actionable cards (first steps, resources, lesson rows) lift 2 px with a border tint; progress bars grow in on navigation; charts fade in; switching theme fades colours over 350 ms instead of snapping.
+- Landing page: staggered hero entrance, nav shadow once you scroll, shared easing curve.
+- Everything above is switched off under `prefers-reduced-motion`.
+
+**Audit result.** Detector over the landing page and 24 app views at 1280 px and 375 px: one finding (the toast overlapping a button while it is visible at 375 px). Source files: none. Tests: 83 pass.
+
+Scores stay at **17/20**. The spacing and motion work improves polish but does not move a rubric line: touch gestures, screen readers, a real keyboard walk-through and Lighthouse are still not verified, and 117 hard-coded colours remain.
+
+**Not verified in this pass:** frame rate of the animations on a low-end device, dark mode after the spacing change, the Vercel deployment.

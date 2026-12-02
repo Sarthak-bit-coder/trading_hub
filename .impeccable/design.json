@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T06:18:54.567Z",
+  "title": "Design System: Trading Research Academy",
+  "extensions": {
+    "colorMeta": {
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f6f3",
+        "tonalRamp": [
+          "#141414",
+          "#555554",
+          "#969593",
+          "#d7d6d3",
+          "#f7f7f4",
+          "#f8f8f6",
+          "#f9f9f8",
+          "#fafaf9"
+        ]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#141414",
+          "#575757",
+          "#9a9a9a",
+          "#dddddd",
+          "#fefefe",
+          "#fdfdfd",
+          "#fcfcfc",
+          "#fafafa"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1a17",
+        "tonalRamp": [
+          "#141414",
+          "#161615",
+          "#191716",
+          "#1b1917",
+          "#393735",
+          "#747271",
+          "#aeadac",
+          "#e8e8e8"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#6b655e",
+        "tonalRamp": [
+          "#141414",
+          "#2d2b29",
+          "#46423e",
+          "#5f5953",
+          "#7e7973",
+          "#a3a09c",
+          "#c9c7c5",
+          "#efeeee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e4e1da",
+        "tonalRamp": [
+          "#141414",
+          "#4f4f4d",
+          "#8b8985",
+          "#c6c4be",
+          "#e7e4de",
+          "#edebe7",
+          "#f2f1ef",
+          "#f8f8f7"
+        ]
+      },
+      "deep-teal": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "canonical": "#0d6e6e",
+        "tonalRamp": [
+          "#141414",
+          "#122e2e",
+          "#104747",
+          "#0e6161",
+          "#2c8080",
+          "#6aa5a5",
+          "#a9caca",
+          "#e7efef"
+        ]
+      },
+      "teal-wash": {
+        "role": "primary",
+        "displayName": "Teal Wash",
+        "canonical": "#e3f0ef",
+        "tonalRamp": [
+          "#141414",
+          "#4f5353",
+          "#8a9291",
+          "#c5d1d0",
+          "#e6f1f0",
+          "#ecf4f3",
+          "#f2f7f6",
+          "#f8f9f9"
+        ]
+      },
+      "caution-sand": {
+        "role": "tertiary",
+        "displayName": "Caution Sand",
+        "canonical": "#e9c98f",
+        "tonalRamp": [
+          "#141414",
+          "#514837",
+          "#8e7b5a",
+          "#cbaf7d",
+          "#ebcf9d",
+          "#f0dcb9",
+          "#f4e9d5",
+          "#f9f6f1"
+        ]
+      },
+      "loss-red": {
+        "role": "secondary",
+        "displayName": "Loss Red",
+        "canonical": "#b4372f",
+        "tonalRamp": [
+          "#141414",
+          "#421e1c",
+          "#6f2823",
+          "#9d322b",
+          "#bd514a",
+          "#d0847f",
+          "#e2b7b4",
+          "#f4eaea"
+        ]
+      },
+      "gain-green": {
+        "role": "secondary",
+        "displayName": "Gain Green",
+        "canonical": "#1f7a4d",
+        "tonalRamp": [
+          "#141414",
+          "#173124",
+          "#1a4e35",
+          "#1d6b45",
+          "#3c8b64",
+          "#75ac91",
+          "#afcebf",
+          "#e8f0ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lessons and descriptions, capped at 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, buttons, chips. Never uppercase."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline metrics and every number, in mono."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 8px 24px rgb(0 0 0 / .06)",
+        "purpose": "Hover on actionable cards only."
+      },
+      {
+        "name": "nav-on-scroll",
+        "value": "0 8px 24px -12px rgba(28, 26, 23, .18)",
+        "purpose": "Landing page sticky bar once scrolled."
+      },
+      {
+        "name": "focus-glow",
+        "value": "0 0 0 3px rgba(13, 110, 110, .14)",
+        "purpose": "Input focus, with a teal border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.25, 1, .5, 1)",
+        "purpose": "Hover and transform changes (about 280ms)."
+      },
+      {
+        "name": "ease-enter",
+        "value": "cubic-bezier(.32, .72, 0, 1)",
+        "purpose": "Page and scroll entrances (500 to 800ms)."
+      },
+      {
+        "name": "t-fast",
+        "value": "120ms",
+        "purpose": "Colour and press feedback."
+      },
+      {
+        "name": "t-base",
+        "value": "280ms",
+        "purpose": "Hover lift and border tint."
+      },
+      {
+        "name": "t-slow",
+        "value": "600ms",
+        "purpose": "Entrances."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "375px"
+      },
+      {
+        "name": "sidebar-collapse",
+        "value": "700px"
+      },
+      {
+        "name": "landing-two-column",
+        "value": "860px"
+      },
+      {
+        "name": "content-2-col",
+        "value": "520px (content width, container query)"
+      },
+      {
+        "name": "content-3-col",
+        "value": "760px (content width, container query)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one next action on a panel.",
+      "html": "<button class=\"ds-btn-primary\">Continue learning</button>",
+      "css": ".ds-btn-primary{background:#0d6e6e;color:#fff;border:1px solid #0d6e6e;border-radius:8px;padding:8px 14px;font:600 14px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;cursor:pointer;transition:transform .12s cubic-bezier(.25,1,.5,1),filter .12s}.ds-btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #0d6e6e;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative or lower-priority action.",
+      "html": "<button class=\"ds-btn-secondary\">View course map</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#1c1a17;border:1px solid #e4e1da;border-radius:8px;padding:8px 14px;font:600 14px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;cursor:pointer;transition:transform .12s cubic-bezier(.25,1,.5,1),border-color .12s}.ds-btn-secondary:hover{transform:translateY(-1px);border-color:#0d6e6e}.ds-btn-secondary:focus-visible{outline:2px solid #0d6e6e;outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat white panel with a hairline border; one idea per card.",
+      "html": "<div class=\"ds-card\"><h3>Risk sizing</h3><p>Choose a loss budget first. A planned loss is not a guaranteed maximum.</p></div>",
+      "css": ".ds-card{background:#fff;color:#1c1a17;border:1px solid #e4e1da;border-radius:10px;padding:20px;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif}.ds-card h3{font:700 15px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;margin:0 0 12px}.ds-card p{font-size:14.5px;line-height:1.55;margin:0;color:#6b655e}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label 6px above a full-width field.",
+      "html": "<label class=\"ds-field\">Account equity ($)<input class=\"ds-input\" value=\"1000\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font:600 12px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;color:#1c1a17}.ds-input{width:100%;background:#fff;color:#1c1a17;border:1px solid #e4e1da;border-radius:8px;padding:10px 11px;font:400 13px ui-monospace, Consolas, monospace;outline:none;transition:border-color .12s,box-shadow .28s cubic-bezier(.25,1,.5,1)}.ds-input:focus{border-color:#0d6e6e;box-shadow:0 0 0 3px rgba(13,110,110,.14)}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Single neutral status; mono, hairline, 4px radius.",
+      "html": "<span class=\"ds-pill\">0/3 checked by you</span>",
+      "css": ".ds-pill{display:inline-block;background:#f7f6f3;color:#6b655e;border:1px solid #e4e1da;border-radius:4px;padding:3px 8px;font:500 12px ui-monospace, Consolas, monospace}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Read-this-first message: sand border and tint, never a side stripe.",
+      "html": "<div class=\"ds-notice\"><b>Simulated fills.</b> No broker, no real orders.</div>",
+      "css": ".ds-notice{border:1px solid rgba(233,201,143,.7);background:rgba(233,201,143,.14);border-radius:10px;padding:12px 14px;font:400 14px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;color:#1c1a17}"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "refersTo": "card",
+      "description": "Sidebar link; active item takes a Teal Wash row.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Course map</a><a class=\"ds-nav ds-nav-active\" href=\"#\">Start here</a>",
+      "css": ".ds-nav{display:block;padding:8px 11px;border-radius:6px;color:#1c1a17;text-decoration:none;font:400 14px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;transition:background-color .12s,color .12s}.ds-nav:hover{background:#f7f6f3}.ds-nav-active{background:#e3f0ef;color:#0d6e6e;font-weight:600}"
+    },
+    {
+      "name": "Step Card",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Numbered first-session step; lifts 2px on hover.",
+      "html": "<article class=\"ds-step\"><span class=\"ds-step-n\">01</span><div><h3>Learn one mechanic</h3><p>Read the first lesson on exposure and margin.</p></div></article>",
+      "css": ".ds-step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e4e1da;border-radius:10px;padding:16px;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;transition:transform .28s cubic-bezier(.25,1,.5,1),border-color .28s,box-shadow .28s}.ds-step:hover{transform:translateY(-2px);border-color:rgba(13,110,110,.35);box-shadow:0 8px 24px rgba(0,0,0,.06)}.ds-step-n{min-width:24px;padding-top:2px;font:500 12px ui-monospace, Consolas, monospace;color:#6b655e}.ds-step h3{margin:0 0 4px;font:700 15px Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif}.ds-step p{margin:0;font-size:14.5px;color:#6b655e}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "The interface reads like a careful researcher's notebook: warm paper, ink-dark text, hairline rules, and numbers set in a monospaced face so they can be compared and checked. Nothing is decorative that is not data or structure. The mood is calm and trustworthy: unhurried, never salesy, reassuring to a beginner who is nervous about money and wary of hype.",
+    "keyCharacteristics": [
+      "Warm neutral ground with white panels and 1px hairline borders; flat at rest.",
+      "One accent, a deep teal, used for actions, selection and progress; red and green only for loss and gain.",
+      "Inter for all UI text, JetBrains Mono for numbers and code, right-aligned tabular figures.",
+      "A 4-to-48px spacing scale applied by rule, not by eye.",
+      "Light and dark themes with the same structure; contrast stays at or above 4.5:1 in both.",
+      "Motion only on opacity, transform and colour, and off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Deep Teal marks the next action or the current place. If everything is teal, nothing is.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red-Means-Loss Rule",
+        "body": "Red and green carry money meaning only. Never use them for decoration, status chips or brand colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Panel Ink Rule",
+        "body": "A panel that stays dark in both themes uses fixed colours, not Ink and Surface White, which swap in dark mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The Twelve-Pixel Floor Rule",
+        "body": "No text is smaller than 12px, anywhere, in either theme.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono-For-Numbers Rule",
+        "body": "Prices, quantities, percentages and dates are mono; sentences are Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Panels have no resting shadow. If you reach for a shadow to separate two things, use a border or a tone step instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put numbers in JetBrains Mono, right-aligned in tables, each with its source and time where it is data.",
+      "Do keep panels flat with a 1px Hairline; let hover, press and focus supply the only depth.",
+      "Do use the 4 / 8 / 12 / 16 / 24 / 32 / 48px spacing scale and the label-above-control rule.",
+      "Do keep every text at 12px or larger and at 4.5:1 contrast or better, in light and dark.",
+      "Do animate only opacity, transform and colour, with 120ms feedback, 280ms hover and 500 to 800ms entrances, and let entrances play on navigation only.",
+      "Do switch every animation off under prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't use a coloured side stripe on a notice or card; use a full border and a tint.",
+      "Don't use Caution Sand as a text colour.",
+      "Don't put a badge, pill or uppercase letter-spaced micro-label on every card.",
+      "Don't invent metrics, streaks, XP, fake people or precision the data does not have.",
+      "Don't nest a bordered card inside a card.",
+      "Don't use red or green for anything that is not loss or gain.",
+      "Don't leave a lone card in a row at any width."
+    ]
+  }
+}
