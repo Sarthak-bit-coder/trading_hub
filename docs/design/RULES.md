@@ -34,3 +34,9 @@ The Stitch export reads as AI-made. Every revised screen must fix these problems
 - Check the landing page and app at 375px: no horizontal scroll, nothing clipped, tap targets at least 24px.
 - Headings go in order (h1, h2, h3) with none skipped. Keep the "Skip to content" link first in `app/app.html`.
 - Run the detector before merging UI changes: `impeccable detect --json <file or url>`. Inter is the documented font and is ignored in `.impeccable/config.json`.
+
+## Spacing and motion (added 2026-12-01; tokens live at the end of `app/theme.css`)
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48 px (`--s1` to `--s7`). A label sits 6px above its control; controls and cards are 16px apart; a button row sits 16px below what it acts on.
+- Card grids reflow by content width, never leave one card alone in a row.
+- Motion: 120ms for colour and press feedback, 280ms for hover and transform, 500-800ms for entrances (`--t-fast`, `--t-base`, `--t-slow`). Curves: `--ease-out` for hover, `--ease-enter` for entrances.
+- Animate opacity, transform and colour only. Page-entrance motion plays on navigation, not on re-render. Everything is off under `prefers-reduced-motion`.
