@@ -1,34 +1,37 @@
-# Curriculum map: 9 stages, about 26 weeks at 6 h/week
+# Curriculum map: 10 stages
 
-Status: **DRAFT for owner review.** Nothing in this file is shown in the app yet.
+Status: **DRAFT for owner review.** Updated 2026-12-02 (redesign step 4).
 
-## Why this file and not a new Part 2
+## What changed
 
-The master plan asked for "Part 2 lesson outlines". The app already ships Parts 1–5 as 20 lessons (`app/content/`). Replacing the live Part 2 would delete a feature (rule 6), so this file does two things instead:
+- Nine stages became ten. "Investing vs trading" and "Maths and probability" are separate stages, "Data skills with Python" replaces "Clean data", and "Advanced electives" holds lessons that are not on the main path.
+- The original Part 2 moved: Lesson 7 to Stage 6, Lesson 8 to Stage 7, Lessons 5 and 6 to Stage 10. **No lesson was deleted or renumbered.** Lessons 1 to 20 keep their numbers and files.
+- Nine new DRAFT lessons (21 to 29) are in `app/content/part-6-foundations-and-data.md`. They use the same layout as Parts 1 to 5 and list primary sources. Source links returned HTTP 200 on 2026-12-01, except the BLS CPI page, which blocks automated checks.
+- An in-browser Python runner turns each code block that starts with `# exercise` into an editable, runnable block. It uses Pyodide 314.0.8 in a Web Worker, the Python standard library only, and stops after 10 seconds. The 13 MB of files are in `app/vendor/pyodide` and load only on the first Run.
+- A DRAFT banner shows on every lesson in Parts 2 to 6, which you have not reviewed yet (`AUDIT.md`, fix 4).
 
-1. It maps the 20 existing lessons onto the 9 stages and names the gaps.
-2. It drafts outlines for the **first gap a beginner hits after Part 1**: Stage 1 (money basics) and the missing half of Stage 2 (how markets work). These are proposed as the new beginner "Part 2". The current Part 2 (quant strategies) would move later, to Stages 6–7, once you approve.
+## Stages and lessons, in learning order
 
-## Existing lessons mapped to stages
-
-| Stage | Weeks | Existing lessons that cover it | Gap |
+| Stage | Title | Lessons | Status |
 | --- | --- | --- | --- |
-| 1 Money basics | 2 | None. L18 touches scams. | Compounding, inflation, real vs nominal, fees, risk, scams. **Outlined below.** |
-| 2 How markets work | 3 | L2 products, L3 orders, L9 order book, L10 spreads, L11 routing | Stocks vs ETFs vs bonds, yields, indices, splits and dividends. **Outlined below.** |
-| 3 Statistics for returns | 4 | L6 (VaR, downside risk) assumes this stage | Simple/log returns, volatility, fat tails, correlation, drawdown, confidence intervals |
-| 4 Clean data | 4 | None | Time zones, trading calendars, adjusted prices, missing bars |
-| 5 Investing vs trading evidence | 2 | L5 (momentum) in part | Buy-and-hold, rebalancing, mean reversion, cost evidence, day-trading studies |
-| 6 Backtesting | 4 | L7 execution, L8 optimization, L13 system design | Cash/position reconciliation to the cent |
-| 7 Is it luck? | 3 | L8 overfitting, L16 forward testing | Walk-forward, bootstrap, multiple testing, deflated Sharpe |
-| 8 Paper trading | 2 | L7, L14 paper APIs, L15 controls, L16, L17 psychology | Stale-data handling |
-| 9 Capstone | 2 | L20 review rubric and graduation | Pre-registration template, seed-reproducible write-up |
-| Kept as-is (cross-stage) | — | L1 exposure, L4 sizing, L12 HFT, L18 safeguards, L19 tax | — |
+| 1 | Money foundations | 21, 22, 23, 18, 19 | L21 to L23 new DRAFT. L18 safeguards and scams and L19 tax are existing. |
+| 2 | Markets and asset classes (stocks, ETFs, bonds, commodities, forex, crypto, mining) | 24, 2, 1, 3 | L24 new DRAFT covers commodities, forex, crypto and mining. Stocks and ETFs, bonds, how a trade happens, and splits and dividends are still planned (outlines below). |
+| 3 | Investing vs trading | 25 | New DRAFT. |
+| 4 | Maths and probability | 26, 4 | L26 new DRAFT (returns, expected value, probability). L4 sizing is existing. |
+| 5 | Data skills with Python | 27, 28 | New DRAFT with runnable exercises. |
+| 6 | Backtesting | 7, 13 | Existing. L7 came from the old Part 2. |
+| 7 | Is it luck? | 8 | Existing, from the old Part 2. Walk-forward, bootstrap and multiple-testing lessons are still planned. |
+| 8 | Paper trading | 14, 15, 16, 17 | Existing. |
+| 9 | Capstone | 29, 20 | L29 new DRAFT (pre-register and run one test). L20 rubric and graduation assessment existing. |
+| 10 | Advanced electives | 5, 6, 9, 10, 11, 12 | Existing. L5 and L6 came from the old Part 2; L9 to L12 are market microstructure. |
 
-Week total: 2+3+4+4+2+4+3+2+2 = 26.
+Planning figure, not tested: about 24 weeks for Stages 1 to 9 at 6 hours a week (2, 3, 2, 3, 3, 4, 3, 2, 2), plus electives.
 
-Notes:
-- Stage 4 says "Python". The app is a browser app in JavaScript and runs no Python. The lessons can teach data cleaning without tying it to one language. The Stage 4 project (Historical Data Explorer) is Phase 2 of the plan.
-- Parts 2–5 were written by agents and have not been reviewed by you (see `AUDIT.md`, fix #4).
+The stage order lives in `app/stages.js`. The lesson page, the course map and the dashboard all read it.
+
+## Planned lessons (not yet written)
+
+The outlines below are the earlier proposal. L-A, L-B and L-C are now Lessons 21 to 23. L-D, L-E and the Stage 2 lessons L-F to L-I are still planned.
 
 ## DRAFT outlines: proposed beginner Part 2 (Stages 1–2)
 
@@ -86,5 +89,7 @@ Each lesson follows the Part 1 format: objective, explanation, worked example wi
 
 ## Open questions for the owner
 
-1. Approve moving the current Part 2 (quant strategies) to Stages 6–7, after the beginner material?
-2. Should Parts 2–5 show a DRAFT banner until you review them (`AUDIT.md`, fix #4)?
+1. Is the stage mapping of Lessons 1 to 20 right? Changing it is a one-file edit in `app/stages.js`.
+2. Please review Lessons 21 to 29 and the Part 2 to 5 lessons. A part's DRAFT banner goes away when its `draft` flag is removed in `app/views.js`.
+3. Stage 7 and the rest of Stage 2 still need lessons.
+4. The Python runner adds 13 MB of vendored files and needs `'wasm-unsafe-eval'` and `worker-src 'self'` in the Content Security Policy. Is that acceptable?
