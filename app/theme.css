@@ -104,7 +104,7 @@ input,select,textarea{max-width:100%;min-width:0}
 .nav-group a{min-height:34px;line-height:1.3;align-items:center}
 /* Settings: even cards, actions at the bottom */
 .settings-grid>.card{display:flex;flex-direction:column}
-.settings-grid>.card>.actions,.settings-grid>.card>.field+.actions{margin-top:auto;padding-top:12px}
+.settings-grid>.card>.actions,.settings-grid>.card>.field+.actions{margin-top:var(--s4)}
 .settings-grid .field{margin:4px 0 0}
 .danger-zone{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px}
 .danger-zone p{margin:4px 0 0}
@@ -140,3 +140,66 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 /* Touch screens: 44px minimum targets for the main controls. */
 @media (pointer:coarse){.button,.icon-button,#navigation a,.seg-control button,summary.side-label{min-height:44px}}
 [data-theme=dark] .button:not(.secondary):not(.danger),[data-theme=dark] .brand-mark{color:#0b1f1e} /* white on the dark-theme teal was 2.46:1 */
+
+/* Spacing system (layout pass, 2026-12-01). Scale: 4 8 12 16 24 32 48.
+   Rule: a label sits 6px above its control, controls in a row are 16px apart, a button row sits 16px below
+   what it acts on, and sibling cards are 16px apart. */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px}
+.grid{gap:var(--s4)}
+/* Card grids reflow with the width of the content area, not the window. Stat trios stay three across;
+   text trios go 1, then 2 (third card full width), then 3 columns, so no card is left alone in a row. */
+#app{container-type:inline-size}
+.grid-3{grid-template-columns:1fr}
+@container (min-width:480px){.grid-3:not(:has(.card h2)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:520px){.grid-3:has(.card h2){grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3:has(.card h2)>:last-child:nth-child(odd){grid-column:1/-1}}
+@container (min-width:760px){.grid-3:has(.card h2){grid-template-columns:repeat(3,minmax(0,1fr))}.grid-3:has(.card h2)>:last-child:nth-child(odd){grid-column:auto}}
+.actions{gap:var(--s3);margin-top:var(--s4)}
+.toolbar{gap:var(--s3);margin-bottom:var(--s4)}
+.form-grid{gap:var(--s4);align-items:start}
+.form-grid>label,.field{display:grid;gap:6px;align-content:start;font-size:12px;font-weight:600;line-height:1.4}
+.form-grid>label>:is(input,select,textarea){width:100%;font-weight:400}
+.form-grid+.actions,.form-grid+.notice,form>.notice,form>.form-grid+*{margin-top:var(--s4)}
+/* Cards that hold a bare label, input and button (paper lab equity card). */
+.card>label{display:block;margin:var(--s3) 0 6px;font-size:12px;font-weight:600}
+.card>input:not([type=checkbox]):not([type=radio]){display:block;width:100%}
+.card>input+.button{margin-top:var(--s3)}
+.card .metric+.metric-label,.card .metric+label{margin-top:var(--s1)}
+/* Title beside a tag or button: wrap instead of squeezing the title. */
+.row.between{flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:flex-start}
+.row.between>:is(.status,.pill,.tag,.button){flex:none}
+/* Numbered steps: number, then a clear gap, then the text. */
+.first-step{gap:var(--s3)}
+.first-step-top{justify-content:flex-start;align-items:flex-start;gap:var(--s3)}
+.step-number{min-width:24px;padding-top:2px}
+.first-session-steps{gap:var(--s4)}
+.first-step .actions{margin-top:auto;padding-top:var(--s1)}
+.first-step .actions .text-button{padding:var(--s1) 0}
+/* Page rhythm: tight inside a group, generous between groups. */
+.page-head{margin:var(--s2) 0 var(--s5)}
+.section-title{margin:var(--s6) 0 var(--s3)}
+.card+.card{margin-top:var(--s4)}
+.grid>.card+.card,.grid-2>.card+.card,.grid-3>.card+.card{margin-top:0}
+.result-grid{gap:var(--s3);margin-top:var(--s4)}
+.card h2,.card h3{margin:0 0 var(--s3)}
+.card p+p{margin-top:var(--s3)}
+.card .notice,form .notice{max-width:none} /* a notice fills the card or form it sits in */
+.card .status{margin:var(--s2) 0}.row .status,.row.between .status{margin:0}
+.status+.button,.status+.actions{margin-top:var(--s3)}
+.card>:is(.row,p,div,h2,h3,dl,ul)+.button{margin-top:var(--s3)} /* a button never touches the block above it */
+/* First-session steps use the same 1 / 2 / 3 column reflow as the card grids. */
+.first-session-steps{grid-template-columns:1fr}
+@container (min-width:520px){.first-session-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.first-session-steps>:last-child:nth-child(odd){grid-column:1/-1}}
+@container (min-width:760px){.first-session-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.first-session-steps>:last-child:nth-child(odd){grid-column:auto}}
+/* Chips, notes and helper text get room. */
+.pill,.tag{margin:0 var(--s1) var(--s1) 0}
+.resource .pill{margin-bottom:0}
+.resource h2,.resource h3{margin:var(--s3) 0 var(--s2)}
+.resource p{margin:var(--s2) 0 0}
+.actions+p,.actions+.muted,.actions+.tiny{margin-top:var(--s3)}
+.card .tiny,.card .muted.small{margin-top:var(--s2)}
+.card>.tag:first-child,.card>.pill:first-child{display:inline-block;margin-bottom:var(--s2)}
+/* Top bar: breadcrumb stays on one line and gives way before the buttons do. */
+.topbar{gap:var(--s3)}
+.crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar>:not(.crumb){flex:none}
+@media(max-width:700px){footer span{display:block;margin-top:var(--s1)}}
