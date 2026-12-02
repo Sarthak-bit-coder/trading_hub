@@ -8,6 +8,15 @@
         "value": "inter",
         "createdAt": "2026-12-01T19:22:09.406Z",
         "reason": "docs/design/RULES.md (project design rules) specifies Inter for all UI text; documented project choice, not decided in this session"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "app/app.html"
+        ],
+        "createdAt": "2026-12-02T23:31:08.722Z",
+        "reason": "Redesign brief asked for a warm, calm, family-friendly colour feel; warm paper ground is the chosen palette"
       }
     ]
   }
