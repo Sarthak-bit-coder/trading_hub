@@ -1,7 +1,7 @@
 /* Redesign layer, loaded last: warm tokens, rounded shapes, icon-rail sidebar, phone tab bar.
    One accent (--green keeps its old name so existing rules pick it up). Green/red appear only as --up / --red for gains and losses. */
 :root{--bg:#faf6ef;--paper:#fffdf9;--ink:#2a2622;--muted:#6b6258;--line:#e9e0d2;--green:#3b5ba9;--green-soft:#e8edf8;--gold:#d9a84a;--red:#b4372f;--up:#1f7a4d;
-  --radius:16px;--shadow:0 1px 2px rgba(60,45,25,.05),0 6px 20px rgba(60,45,25,.05);--side:248px;--rail:72px}
+  --radius:16px;--shadow:none;--side:248px;--rail:72px}
 [data-theme=dark]{--bg:#1c1916;--paper:#25211d;--ink:#f2ede5;--muted:#b4aa9d;--line:#39332c;--green:#9db4ee;--green-soft:#272d44;--gold:#c79a46;--red:#f0958c;--up:#72d09f;--shadow:none}
 @media(max-width:1000px){:root{--side:220px}}
 
@@ -63,3 +63,29 @@
   footer{padding-bottom:84px}
   #toast{bottom:88px}
 }
+
+/* Dashboard, figures, small polish */
+h1,h2,h3{text-wrap:balance}
+.fig{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.gain{color:var(--up)}.loss{color:var(--red)}
+.button.small{min-height:40px}
+.dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px;align-items:start}
+.dash-side{display:grid;gap:16px}
+.resume,.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.resume{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--green-soft);border-color:transparent}
+.resume h2,.panel h2{font:600 15px var(--font-sans);margin:0 0 6px;color:var(--muted)}
+.resume-title{font:600 20px/1.3 var(--font-sans);margin:0;text-wrap:balance}
+.resume p.muted{margin:4px 0 0}
+.panel p{margin:6px 0}.panel .button{margin-top:10px}
+.plain{margin:6px 0 4px;padding-left:18px}.plain li{margin:2px 0}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stage a,.stage>div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-decoration:none;color:inherit}
+.stage>div{border-style:dashed;color:var(--muted)}
+.stage a:hover{background:var(--green-soft)}
+.stage.is-current a{border-color:var(--green);background:var(--green-soft)}
+.stage-n{flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--bg);font-size:13px}
+.stage.is-current .stage-n{background:var(--green);color:#fff}
+[data-theme=dark] .stage.is-current .stage-n{color:#16182a}
+.stage-main{flex:1;min-width:0}.stage-main b{display:block;font-weight:600}.stage-main small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.stage .progress-track{display:block;margin:8px 0 0}
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
