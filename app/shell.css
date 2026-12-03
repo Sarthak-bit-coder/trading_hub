@@ -135,3 +135,10 @@ button.watch-row.is-selected b{color:var(--green)}
 .lab-right .input-with-button input{min-width:120px}
 #btResultPanel{order:-1}
 .lab-center .chart-card{min-width:0;overflow:hidden}
+
+/* Lab columns may shrink below their content; wide tables and chart blocks scroll inside their own box. */
+.lab-center>*,.lab-tabs,[role=tabpanel]>*{min-width:0;max-width:100%}
+[role=tabpanel] .table-wrap,[role=tabpanel] .card{overflow-x:auto}
+.lab-right .bt-mode{width:100%;max-width:100%;flex-wrap:wrap}
+.lab-right .bt-mode .button{flex:1 1 110px}
+.lab-right .bt-toolbar{flex-wrap:nowrap}
