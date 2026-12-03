@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { guard, _reset } = require('../../server/guard.js');
+const { guard, _reset, LIMITS } = require('../../server/guard.js');
 const { publicConfig } = require('../../server/config.js');
 
 const env = { SUPABASE_URL: 'https://abcdefgh.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'pk_test_publishable_key_value_123', DATA_USER_EMAILS: 'Owner@Example.com' };
@@ -43,7 +43,7 @@ test('signed-in users not on the owner allowlist get 403', async () => {
 
 test('keyless routes stay open but are rate-limited per IP', async () => {
   _reset(); let last;
-  for (let i = 0; i < 121; i++) { last = res(); await guard(req(undefined, '9.9.9.9'), last, url('/api/market/fx'), { env, now: () => 1000 }); }
+  for (let i = 0; i <= LIMITS.open; i++) { last = res(); await guard(req(undefined, '9.9.9.9'), last, url('/api/market/fx'), { env, now: () => 1000 }); }
   assert.equal(last.status, 429);
   assert.ok(Number(last.headers['Retry-After']) > 0);
   assert.equal(await guard(req(undefined, '8.8.8.8'), res(), url('/api/market/fx'), { env, now: () => 1000 }), true);

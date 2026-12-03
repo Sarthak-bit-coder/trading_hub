@@ -1,7 +1,7 @@
 // Price chart on TradingView Lightweight Charts (Apache-2.0, vendored). Same input as AcademyChart.create,
 // and falls back to it if the library did not load. The library shows its own TradingView attribution logo.
 (function (root) {
-  function create(el, { bars, overlays = [], markers = [], rangeDays = 0 }) {
+  function create(el, { bars, overlays = [], markers = [], rangeDays = 0, onHover = null }) {
     const L = root.LightweightCharts;
     if (!L || !el) return root.AcademyChart.create(el, { bars, overlays, markers });
     let host = el;
@@ -34,7 +34,15 @@
       : { time: sec(m.time), position: 'aboveBar', color: down, shape: 'arrowDown', text: label ? m.label || 'Sell' : '' }).sort((a, b) => a.time - b.time));
     chart.timeScale().fitContent();
     if (rangeDays && bars.length) chart.timeScale().setVisibleRange({ from: sec(bars.at(-1).time - rangeDays * 864e5), to: sec(bars.at(-1).time) });
-    return { destroy: () => chart.remove() };
+    const toPoint = b => ({ time: sec(b.time), open: b.o, high: b.h, low: b.l, close: b.c });
+    // Live use: setData replaces every candle, update changes the forming candle or adds the next one.
+    if (onHover) chart.subscribeCrosshairMove(p => { const d = p.time && p.seriesData?.get(candles); onHover(d ? { time: p.time * 1000, o: d.open, h: d.high, l: d.low, c: d.close } : null); });
+    return {
+      destroy: () => chart.remove(),
+      setData: next => { candles.setData(next.map(toPoint)); chart.timeScale().fitContent(); },
+      update: b => candles.update(toPoint(b)),
+      fit: () => chart.timeScale().fitContent(),
+    };
   }
   root.PriceChart = { create };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -135,3 +135,45 @@ button.watch-row.is-selected b{color:var(--green)}
 .lab-right .input-with-button input{min-width:120px}
 #btResultPanel{order:-1}
 .lab-center .chart-card{min-width:0;overflow:hidden}
+
+/* ===== Chart bar (TradingView-style): symbol picker, intervals, live badge, OHLC legend ===== */
+.chartbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px 0}
+.sym-wrap{position:relative}
+.sym-btn{display:flex;align-items:baseline;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--ink);min-height:40px;transition:border-color var(--t-fast,.12s),background-color var(--t-fast,.12s)}
+.sym-btn:hover,.sym-btn[aria-expanded=true]{border-color:var(--green)}
+.sym-code{font:700 16px var(--font-sans)}
+.sym-name{color:var(--muted);font-size:13px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sym-caret{color:var(--muted);font-size:12px}
+.sym-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:min(360px,86vw);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 12px 32px rgb(0 0 0/.12)}
+.sym-pop[hidden]{display:none}
+.sym-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:var(--bg);color:var(--ink);font:inherit}
+.sym-input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
+.sym-list{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}
+.sym-list li{display:grid;grid-template-columns:minmax(72px,auto) 1fr auto;gap:12px;align-items:baseline;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px}
+.sym-list li b{font:600 14px var(--font-mono)}
+.sym-list li span{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sym-list li em{font-style:normal;font-size:12px;color:var(--muted)}
+.sym-list li[aria-selected=true],.sym-list li:hover{background:var(--green-soft)}
+.sym-list .sym-none{display:block;cursor:default;color:var(--muted)}
+.sym-hint{margin:8px 2px 0;font-size:12px;color:var(--muted)}
+.iv-group{display:flex;gap:4px;flex-wrap:wrap}
+.iv-btn{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer;font:500 13px var(--font-mono);transition:background-color var(--t-fast,.12s),color var(--t-fast,.12s)}
+.iv-btn:hover{color:var(--ink)}
+.iv-btn[aria-pressed=true]{background:var(--green-soft);color:var(--green);border-color:transparent;font-weight:600}
+.live-badge{margin-left:auto;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.live-badge[data-state=live]{color:var(--up)}
+.live-badge[data-state=stale]{color:var(--red)}
+.chart-legend{padding:8px 20px 0;min-height:30px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px}
+.chart-legend .lg i{font-style:normal;font-weight:600}
+.chart-legend .up{color:var(--up)}.chart-legend .down{color:var(--red)}
+.chart-note{margin:8px 20px 0;font-size:13px;color:var(--muted)}
+.chart-note.warn{color:var(--red)}
+@media (max-width:520px){.chartbar{padding:12px 16px 0}.live-badge{margin-left:0;flex-basis:100%}.chart-legend{padding:8px 16px 0}}
+@media (prefers-reduced-motion:reduce){.sym-btn,.iv-btn{transition:none}}
+
+/* The logo is the brand mark: no text, no coloured box behind it. */
+.brand-mark{background:none!important;padding:0;overflow:hidden;display:block;line-height:0}
+.brand-mark img{display:block;width:100%;height:100%}
+.sym-pop{width:min(360px,calc(100vw - 80px))}
+.lab-center .chart-card:has(.sym-pop:not([hidden])){overflow:visible} /* the open list may extend past the card */
+#paperQuoteStatus{font-size:12px;line-height:1.4}
