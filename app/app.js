@@ -61,7 +61,7 @@ function orders(){app.innerHTML=`<div class="page-head"><div class="eyebrow">Pra
 function revealOrder(i){const s=scenarios[i],a=$('#ore'+i),v=document.querySelector(`input[name=ord${i}]:checked`);a.textContent=(v&&+v.value===s[3]?'Correct. ':'Review: ')+s[4];a.classList.add('show')}
 const pretradeItems=['Paper/live label recorded?','Exact product and venue understood?','Eligibility verified?','Equity, notional, margin and loss budget separated?','Quantity checked?','Entry, stop, invalidation and exit written?','Costs and worse execution calculated?','Minimum size affordable?','Correlated exposure reviewed?','Session and triggers checked?','Order status and cancellation understood?','Emergency status-check method identified?','Unknown critical field means no trade.'];
 const paperLab=PaperLab.create({getState:()=>state,save,toast,esc,cash,fmt,fmtPrice});
-function paper(){app.innerHTML=paperLab.render()}
+function paper(){app.innerHTML=paperLab.render();paperLab.start()}
 function paperPreview(){paperLab.preview()}function paperSymbolChange(){paperLab.symbolChange()}function paperLoadQuote(){return paperLab.loadQuote()}function paperPick(s){paperLab.pick(s)}function paperLoadChart(){return paperLab.loadChart()}
 function paperSubmit(e){paperLab.submit(e)}
 function paperSetEquity(){paperLab.setEquity()}

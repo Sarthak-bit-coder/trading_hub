@@ -78,6 +78,26 @@ test('maps Tiingo daily prices and sends the key in a header, not the URL', asyn
   assert.equal(result.data.adjusted, false);
 });
 
+test('Kraken intraday interval is validated, labelled, and keeps the forming candle', async () => {
+  const rows = [[Date.UTC(2026, 10, 17, 10, 0) / 1000, '1', '3', '1', '2', '2', '9', 4], [Date.UTC(2026, 10, 18, 0, 1) / 1000, '2', '4', '2', '3', '3', '5', 2]];
+  const ok = await call('/api/market/crypto/kraken?pair=XBTUSD&interval=1', { error: [], result: { XXBTZUSD: rows, last: 1 } });
+  assert.equal(ok.status, 200); assert.equal(ok.data.interval, '1m'); assert.equal(ok.data.bars.length, 2);
+  assert.equal((await call('/api/market/crypto/kraken?pair=XBTUSD&interval=7')).status, 400);
+  const daily = await call('/api/market/crypto/kraken?pair=XBTUSD', { error: [], result: { XXBTZUSD: rows, last: 1 } });
+  assert.equal(daily.data.interval, '1d'); assert.equal(daily.data.bars.length, 1); // today's partial daily bar is still dropped
+});
+
+test('Kraken pairs route lists online USD pairs with websocket names', async () => {
+  const body = { error: [], result: {
+    XXBTZUSD: { altname: 'XBTUSD', wsname: 'XBT/USD', status: 'online' }, XDGUSD: { altname: 'XDGUSD', wsname: 'XDG/USD', status: 'online' },
+    SOLUSD: { altname: 'SOLUSD', wsname: 'SOL/USD', status: 'online' }, SOLEUR: { altname: 'SOLEUR', wsname: 'SOL/EUR', status: 'online' }, OLDUSD: { altname: 'OLDUSD', wsname: 'OLD/USD', status: 'cancel_only' } } };
+  const r = await call('/api/market/crypto/kraken/pairs', body);
+  assert.equal(r.status, 200);
+  assert.ok(r.data.pairs.some(p => p.pair === 'XBTUSD' && p.ws === 'BTC/USD' && p.base === 'BTC'));
+  assert.ok(r.data.pairs.some(p => p.pair === 'XDGUSD' && p.base === 'DOGE'));
+  assert.ok(!r.data.pairs.some(p => p.pair === 'SOLEUR' || p.pair === 'OLDUSD'));
+});
+
 test('Tiingo adjusted=1 maps adjusted fields, passes the date range, and labels the response', async () => {
   let seen;
   const row = { date: '2026-11-17T00:00:00.000Z', open: 200, high: 210, low: 190, close: 200, volume: 5, adjOpen: 100, adjHigh: 105, adjLow: 95, adjClose: 100, adjVolume: 10 };

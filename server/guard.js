@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 
 // Routes that spend the owner's API quota. Everything else under /api/market is free to call.
 const KEYED = new Set(['/api/market/stocks', '/api/market/crypto/gecko', '/api/market/finnhub', '/api/market/tiingo', '/api/market/verify']);
-const LIMITS = { keyed: 60, open: 120 }; // requests per window
+const LIMITS = { keyed: 60, open: 600 }; // requests per window
 const WINDOW_MS = 60 * 60 * 1000;
 const SESSION_TTL_MS = 5 * 60 * 1000;
 
