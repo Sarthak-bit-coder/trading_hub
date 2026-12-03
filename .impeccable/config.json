@@ -8,6 +8,24 @@
         "value": "inter",
         "createdAt": "2026-12-01T19:22:09.406Z",
         "reason": "docs/design/RULES.md (project design rules) specifies Inter for all UI text; documented project choice, not decided in this session"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "app/app.html"
+        ],
+        "createdAt": "2026-12-02T22:33:31.719Z",
+        "reason": "Redesign brief asked for a warm, calm, family-friendly colour feel; warm paper background is the chosen palette (not individually confirmed as cream by the user)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "app/home.html"
+        ],
+        "createdAt": "2026-12-03T07:23:22.847Z",
+        "reason": "Cream #faf6ef is the app's own background token (app/shell.css --bg) and the DESIGN.md Warm Paper neutral; the landing page was asked to match the app. Decided from repo evidence, not a separate user confirmation."
       }
     ]
   }

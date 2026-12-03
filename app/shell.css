@@ -177,3 +177,4 @@ button.watch-row.is-selected b{color:var(--green)}
 .sym-pop{width:min(360px,calc(100vw - 80px))}
 .lab-center .chart-card:has(.sym-pop:not([hidden])){overflow:visible} /* the open list may extend past the card */
 #paperQuoteStatus{font-size:12px;line-height:1.4}
+.ico{display:inline-block;vertical-align:-2px;margin-right:4px}
