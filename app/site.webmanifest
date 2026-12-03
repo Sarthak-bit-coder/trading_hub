@@ -1,0 +1,15 @@
+{
+  "name": "Trading Research Academy",
+  "short_name": "Trading Academy",
+  "description": "Learn how markets work. Practise with simulated money. Test ideas honestly.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#3b5ba9",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
