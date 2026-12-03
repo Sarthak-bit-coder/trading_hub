@@ -16,6 +16,7 @@ function render(state, lessons = [{ n: 1, title: 'One' }, { n: 2, title: 'Two' }
     dueItems: () => ({ questions: [], misconceptions: [], total: 0 }), BacktestStrategies: { all: [{ id: 'sma-cross', name: 'SMA crossover' }] },
   });
   vm.runInContext(read('stages.js').replace('if (typeof module', '//'), ctx);
+  vm.runInContext(read('tracks.js').replace('if (typeof module', '//'), ctx);
   vm.runInContext(read('dashboard.js'), ctx);
   ctx.home();
   return out.innerHTML;
