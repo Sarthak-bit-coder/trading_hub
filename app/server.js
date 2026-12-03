@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
   fs.stat(file, (err, stat) => {
     const target = !err && stat.isDirectory() ? path.join(file, 'index.html') : file;
     fs.readFile(target, (error, data) => {
-      if (error) return deny(res, 404, 'Not found');
+      if (error) return fs.readFile(path.join(root, '404.html'), (e, page) => { if (e) return deny(res, 404, 'Not found'); res.writeHead(404, { 'Content-Type': types['.html'], ...security }); res.end(req.method === 'HEAD' ? undefined : page); });
       res.writeHead(200, { 'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream', ...security });
       res.end(req.method === 'HEAD' ? undefined : data);
     });
