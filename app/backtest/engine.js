@@ -1,13 +1,14 @@
 (function(root){
   const finite=x=>Number.isFinite(Number(x));
-  function parseCSV(text){
+  function parseCSV(text,options={}){
     if(typeof text!=='string'||text.length>15_000_000)throw new Error('CSV is empty or exceeds the 15 MB limit.');
+    if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);const head=text.split('\n',1)[0],count=d=>head.split(d).length-1,delim=[';','\t'].find(d=>count(d)>count(','))||',';
     const rows=[];let row=[],cell='',quoted=false;
     for(let i=0;i<text.length;i++){
       const c=text[i];
       if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c;continue}
       if(c==='"'&&cell===''){quoted=true;continue}
-      if(c===','){row.push(cell);cell='';continue}
+      if(c===delim){row.push(cell);cell='';continue}
       if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';continue}
       cell+=c;
     }
@@ -15,16 +16,18 @@
     if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}
     const nonempty=rows.filter(r=>r.some(c=>String(c).trim()!==''));if(nonempty.length<2)throw new Error('CSV needs a header and at least two data rows.');
     const headers=nonempty.shift().map(x=>x.trim().toLowerCase());
-    const index={time:headers.findIndex(x=>['timestamp','datetime','date','time'].includes(x)),open:headers.indexOf('open'),high:headers.indexOf('high'),low:headers.indexOf('low'),close:headers.indexOf('close'),volume:headers.indexOf('volume')};
-    if(Object.entries(index).some(([k,v])=>k!=='volume'&&v<0))throw new Error('Required columns: timestamp (or date), open, high, low, close. Volume is optional.');
-    const bars=nonempty.map((r,j)=>{
+    const index={time:headers.findIndex(x=>['timestamp','datetime','date','time'].includes(x)),open:headers.indexOf('open'),high:headers.indexOf('high'),low:headers.indexOf('low'),close:headers.indexOf('close'),volume:headers.indexOf('volume'),adj:headers.findIndex(x=>['adj close','adj_close','adjclose','adjusted close','adjusted_close'].includes(x))};
+    if(Object.entries(index).some(([k,v])=>k!=='volume'&&k!=='adj'&&v<0))throw new Error('Required columns: timestamp (or date), open, high, low, close. Volume is optional.');
+    const useAdj=options.useAdjClose===true&&index.adj>=0;
+    const bars=nonempty.map((r,j)=>{while(r.length>headers.length&&String(r[r.length-1]).trim()==='')r.pop();if(r.length!==headers.length)throw new Error(`Data row ${j+2} has ${r.length} column${r.length===1?'':'s'} but the header has ${headers.length}. Check the delimiter and quotes.`);
       const stamp=String(r[index.time]??'').trim();if(!/^\d{4}-\d\d-\d\d$/.test(stamp)&&!/(Z|[+-]\d\d:\d\d)$/i.test(stamp))throw new Error(`Timestamp on data row ${j+2} needs an explicit timezone (Z or ±HH:MM); date-only daily bars are treated as UTC.`);
-      const time=Date.parse(stamp),o=Number(r[index.open]),h=Number(r[index.high]),l=Number(r[index.low]),c=Number(r[index.close]),v=index.volume<0?null:Number(r[index.volume]);
+      const time=Date.parse(stamp);let o=Number(r[index.open]),h=Number(r[index.high]),l=Number(r[index.low]),c=Number(r[index.close]),v=index.volume<0?null:Number(r[index.volume]);if(useAdj){const a=Number(r[index.adj]);if(!(a>0))throw new Error(`Invalid Adj Close on data row ${j+2}.`);if(Number.isFinite(c)&&c>0){const k=a/c;o*=k;h*=k;l*=k;c=a}}
       if(!Number.isFinite(time)||[o,h,l,c].some(x=>!Number.isFinite(x))||!(l<=Math.min(o,c)&&h>=Math.max(o,c)&&h>=l))throw new Error(`Invalid timestamp or OHLC values on data row ${j+2}. Check timezone and candle integrity.`);
       if(index.volume>=0&&(!Number.isFinite(v)||v<0))throw new Error(`Invalid volume on data row ${j+2}.`);
       return {time,o,h,l,c,v,sourceRow:j+2};
     }).sort((a,b)=>a.time-b.time);
     for(let i=1;i<bars.length;i++)if(bars[i].time===bars[i-1].time)throw new Error(`Duplicate timestamp: ${new Date(bars[i].time).toISOString()}`);
+    Object.defineProperty(bars,'meta',{value:{delimiter:delim,hasAdjClose:index.adj>=0,usedAdjClose:useAdj}});
     return bars;
   }
   function smaAt(bars,i,n){if(i<n-1)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=bars[j].c;return s/n}
