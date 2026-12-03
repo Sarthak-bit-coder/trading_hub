@@ -23,7 +23,8 @@
       const w=state.watchlist.find(x=>x.symbol===sym());if(w)w.price=t.last;
       const row=document.querySelector(`.watch-row[data-sym="${CSS.escape(sym())}"] .fig`);if(row)row.textContent=fmtPrice(t.last);
       if(follow&&$('#paperPrice')){$('#paperPrice').value=t.last;preview()}
-      const st=$('#paperQuoteStatus');if(st)st.textContent=(follow?'Following the live price: ':'Latest price (not used, you typed your own): ')+fmtPrice(t.last)+' · '+source+' · '+new Date(t.time||Date.now()).toISOString().slice(11,19)+' UTC';
+      const st=$('#paperQuoteStatus'),stock=source!=='Kraken live';if(st&&stock)st.innerHTML=(follow?'Following the last price: ':'Latest price (not used, you typed your own): ')+fmtPrice(t.last)+' · '+root.labQuoteNote({provider:source,time:t.time}); // names the source, the time, and warns when the quote is old
+      else if(st)st.textContent=(follow?'Following the live price: ':'Latest price (not used, you typed your own): ')+fmtPrice(t.last)+' · '+source+' · '+new Date(t.time||Date.now()).toISOString().slice(11,19)+' UTC';
       if(Date.now()-lastSave>10000){lastSave=Date.now();save()}
     }
     function start(){
@@ -61,7 +62,7 @@
         }else{
           ctl?.setLive('history');
           // The server caches a stock quote for 5 minutes and allows 60 keyed requests an hour, so polling faster would only lock the owner out.
-          const tick=async()=>{try{const q=await S.quote(s);onTick({last:q.price,time:q.time},q.provider);ctl?.setLive('live','· refreshed about every 5 minutes')}catch(e){ctl?.setLive('failed');note.className='chart-note warn';note.textContent='No live quote: '+e.message;if(/too many/i.test(e.message)){clearInterval(poll);poll=null}}};
+          const tick=async()=>{try{const q=await S.quote(s);onTick({last:q.price,time:q.time},q.provider);const age=Date.now()-q.time,old=!(age<20*60000);ctl?.setLive(old?'closed':'live',old?'':'· refreshed about every 5 minutes');note.className=old?'chart-note warn':'chart-note';if(old)note.textContent='The market looks closed or the quote is delayed. The price below is the last trade, about '+(age>=36e5*2?Math.round(age/36e5)+' hours':Math.max(1,Math.round(age/6e4))+' minutes')+' ago.'}catch(e){ctl?.setLive('failed');note.className='chart-note warn';note.textContent='No live quote: '+e.message;if(/too many/i.test(e.message)){clearInterval(poll);poll=null}}};
           tick();poll=setInterval(tick,300000);
         }
       }catch(e){box.className='chart-empty';box.textContent='Could not load '+s+': '+e.message+(crypto?'':'. Stock data is limited to the site owner; crypto works for everyone.');ctl?.setLive('history')}

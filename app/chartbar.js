@@ -25,7 +25,7 @@
     return { parts: [['O', fmtPrice(bar.o)], ['H', fmtPrice(bar.h)], ['L', fmtPrice(bar.l)], ['C', fmtPrice(bar.c)]], text: `O ${fmtPrice(bar.o)}  H ${fmtPrice(bar.h)}  L ${fmtPrice(bar.l)}  C ${fmtPrice(bar.c)}`, change: `${ch >= 0 ? '+' : '−'}${Math.abs(ch).toFixed(2)}%`, up: ch >= 0 };
   }
 
-  const LIVE = { live: ['live', 'Live'], connecting: ['wait', 'Connecting…'], reconnecting: ['wait', 'Reconnecting…'], stale: ['stale', 'No update for a while. The price may be old.'], failed: ['off', 'Live feed unavailable. Showing the last loaded candles.'], history: ['off', 'Historical data'] };
+  const LIVE = { live: ['live', 'Live'], connecting: ['wait', 'Connecting…'], reconnecting: ['wait', 'Reconnecting…'], stale: ['stale', 'No update for a while. The price may be old.'], closed: ['stale', 'Market closed or quote delayed'], failed: ['off', 'Live feed unavailable. Showing the last loaded candles.'], history: ['off', 'Historical data'] };
   const liveLabel = state => LIVE[state] || LIVE.history;
 
   let uid = 0;

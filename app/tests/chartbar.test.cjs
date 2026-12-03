@@ -42,5 +42,6 @@ test('each feed state has a plain-words badge, and an unknown state falls back t
   assert.deepEqual(liveLabel('live'), ['live', 'Live']);
   assert.match(liveLabel('stale')[1], /may be old/);
   assert.match(liveLabel('failed')[1], /unavailable/);
+  assert.deepEqual(liveLabel('closed'), ['stale', 'Market closed or quote delayed']);
   assert.deepEqual(liveLabel('nonsense'), liveLabel('history'));
 });
