@@ -50,6 +50,7 @@
       };
       sock.onmessage = ev => {
         let m; try { m = JSON.parse(ev.data); } catch { return; }
+        if (m?.method === 'subscribe' && m.success === false) { status('failed'); return; } // Kraken refused a subscription: do not claim to be live
         const t = parseTicker(m), bars = parseOhlc(m);
         if (!t && !bars.length) return; // heartbeats, acks and status messages
         lastAt = Date.now(); status('live');

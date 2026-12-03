@@ -17,7 +17,7 @@
     let paperChart=null,ctl=null,feed=null,poll=null,bars=[],follow=true,lastSave=0,curIv='5m';
     const $=q=>document.querySelector(q),enc=encodeURIComponent,IV={'1m':1,'5m':5,'15m':15,'1h':60,'1d':1440},sym=()=>($('#paperSymbol')?.value||'').trim().toUpperCase();
     const stopFeed=()=>{feed?.close();feed=null;clearInterval(poll);poll=null};
-    root.addEventListener('hashchange',()=>{if(!/^#paper/.test(root.location.hash)){stopFeed();paperChart=null;ctl=null}});
+    root.addEventListener('hashchange',()=>{if(!/^#paper/.test(root.location.hash)){stopFeed();paperChart?.destroy();paperChart=null;ctl?.destroy();ctl=null}});
     const legendFor=b=>{const i=bars.findIndex(x=>x.time===b.time);ctl?.setLegend(b,i>0?bars[i-1].c:null)};
     function onTick(t,source){
       const w=state.watchlist.find(x=>x.symbol===sym());if(w)w.price=t.last;
@@ -60,8 +60,9 @@
             onStatus:st=>{ctl?.setLive(st);if(st==='stale'||st==='failed'){note.className='chart-note warn';note.textContent=root.LiveFeed.isStale(feed?.lastAt?.())&&st==='stale'?'No live update for over 45 seconds. The price in the ticket may be old.':'The live feed is not connected, so the price below is not updating.'}else{note.className='chart-note';note.innerHTML=root.labBarsNote(j.provider||'Market data',j.fetchedAt,bars.at(-1).time)}}});
         }else{
           ctl?.setLive('history');
-          const tick=async()=>{try{const q=await S.quote(s);onTick({last:q.price,time:q.time},q.provider);ctl?.setLive('live','· quote every 15 s')}catch(e){ctl?.setLive('failed');note.className='chart-note warn';note.textContent='No live quote: '+e.message}};
-          tick();poll=setInterval(tick,15000);
+          // The server caches a stock quote for 5 minutes and allows 60 keyed requests an hour, so polling faster would only lock the owner out.
+          const tick=async()=>{try{const q=await S.quote(s);onTick({last:q.price,time:q.time},q.provider);ctl?.setLive('live','· refreshed about every 5 minutes')}catch(e){ctl?.setLive('failed');note.className='chart-note warn';note.textContent='No live quote: '+e.message;if(/too many/i.test(e.message)){clearInterval(poll);poll=null}}};
+          tick();poll=setInterval(tick,300000);
         }
       }catch(e){box.className='chart-empty';box.textContent='Could not load '+s+': '+e.message+(crypto?'':'. Stock data is limited to the site owner; crypto works for everyone.');ctl?.setLive('history')}
     }

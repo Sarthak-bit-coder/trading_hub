@@ -80,3 +80,13 @@ test('subscribe reconnects, then gives up and says failed instead of pretending 
     feed.close();
   } finally { global.setTimeout = realSetTimeout; }
 });
+
+test('a subscription Kraken refuses is reported as failed, never as live', () => {
+  FakeSocket.all = [];
+  const states = [];
+  const feed = subscribe({ ws: 'BTC/USD', interval: '1m' }, { onStatus: s => states.push(s) }, FakeSocket);
+  const s = FakeSocket.all[0]; s.onopen();
+  s.onmessage({ data: JSON.stringify({ method: 'subscribe', success: false, error: 'Currency pair not supported', req_id: 1 }) });
+  assert.deepEqual(states, ['connecting', 'failed']);
+  feed.close(); // stop the watchdog timer so the test process can exit
+});
