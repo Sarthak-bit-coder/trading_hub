@@ -28,7 +28,7 @@
   }
   function scoreQuiz(correctIndexes,answers){let score=0;correctIndexes.forEach((correct,i)=>{if(answers[i]===correct)score++});return {score,total:correctIndexes.length,passed:correctIndexes.length>0&&score===correctIndexes.length};}
   function shuffleChoices(options,correct,random=Math.random){const shuffled=options.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}return {options:shuffled,correct:shuffled.findIndex(option=>option.index===correct)}}
-  const BACKUP_VERSION=2,LESSON_COUNT=20;
+  const BACKUP_VERSION=2,LESSON_COUNT=200;// upper bound for a lesson number, not the lesson count: lessons are added over time
   const clone=value=>typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value));
   const plainObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
   function saveState(storage,key,value){storage.setItem(key,JSON.stringify(value));}

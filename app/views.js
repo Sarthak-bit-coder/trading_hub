@@ -50,12 +50,27 @@ function misconceptions(){
 }
 
 // ---------- Course map ----------
-function lessonRow(l){const n=l.n;return `<a class="lesson-row" href="#lesson/${n}"><span class="lesson-number">${String(n).padStart(2,'0')}</span><span><b>${esc(l.title)}</b><small>${state.read.includes(n)?'Read':'Not read'} · ${state.practiced.includes(n)?'Practiced':'Not practiced'} · Assignment ${state.assignments.includes(n)?'complete':'not complete'} · ${state.passed.includes(n)?'Quiz passed':'Quiz not passed'}</small></span><span class="status ${state.mastered.includes(n)?'':'neutral'}">${state.mastered.includes(n)?'Mastery shown':(PARTS.find(p=>p.n===l.part)?.draft?'Draft':'Available')}</span></a>`}
+function lessonRow(l,ctx){const n=l.n;return `<a class="lesson-row" href="#lesson/${n}${ctx?'/'+ctx:''}"><span class="lesson-number">${String(n).padStart(2,'0')}</span><span><b>${esc(l.title)}</b><small>${state.read.includes(n)?'Read':'Not read'} · ${state.practiced.includes(n)?'Practiced':'Not practiced'} · Assignment ${state.assignments.includes(n)?'complete':'not complete'} · ${state.passed.includes(n)?'Quiz passed':'Quiz not passed'}</small></span><span class="status ${state.mastered.includes(n)?'':'neutral'}">${state.mastered.includes(n)?'Mastery shown':(PARTS.find(p=>p.n===l.part)?.draft?'Draft':'Available')}</span></a>`}
 function course(){
-  app.innerHTML=`<div class="page-head"><div class="eyebrow">Your learning path</div><h1>Course map</h1><p>Progress records reading, practice, assignment, quiz performance and demonstrated mastery separately. Opening a lesson never counts as mastery. You can review any available lesson at any time.</p></div>${STAGES.map(s=>{const ls=s.lessons.map(lessonByN).filter(Boolean);return `<h2 class="section-title">Stage ${s.n}: ${s.title}</h2>${ls.length?`<div class="lesson-list">${ls.map(lessonRow).join('')}</div>`:'<div class="card empty">No lessons yet.</div>'}${s.n===2?`<div class="card" style="margin-top:9px"><div class="row between"><div><h2>Part 1 assessment</h2><p>${state.assessmentPassed?'Assessment passed':'Not yet passed'}</p></div><a class="button secondary small" href="#assessment">Open assessment</a></div></div>`:''}`}).join('')}
+  app.innerHTML=`<div class="page-head"><div class="eyebrow">Your learning path</div><h1>Course map</h1><p>Do the shared basics first, then choose a track for your goal. Progress records reading, practice, assignment, quiz performance and demonstrated mastery separately. Opening a lesson never counts as mastery.</p></div><div class="track-grid">${TRACKS.map(trackCard).join('')}</div><h2 class="section-title">All lessons by stage</h2><p class="muted">The same lessons in one ordered path of ten stages.</p>${STAGES.map(s=>{const ls=s.lessons.map(lessonByN).filter(Boolean);return `<h2 class="section-title">Stage ${s.n}: ${s.title}</h2>${ls.length?`<div class="lesson-list">${ls.map(lessonRow).join('')}</div>`:'<div class="card empty">No lessons yet.</div>'}${s.n===2?`<div class="card" style="margin-top:9px"><div class="row between"><div><h2>Part 1 assessment</h2><p>${state.assessmentPassed?'Assessment passed':'Not yet passed'}</p></div><a class="button secondary small" href="#assessment">Open assessment</a></div></div>`:''}`}).join('')}
   ${state.customLessons.length?`<h2 class="section-title">Imported lessons</h2><div class="lesson-list">${state.customLessons.map(x=>`<a class="lesson-row" href="#custom/${encodeURIComponent(x.id)}"><span class="lesson-number">+</span><span><b>${esc(x.title)}</b><small>Part ${esc(x.part||'unspecified')} · Imported content</small></span><span class="status ${x.status==='available'?'':'waiting'}">${esc(x.status)}</span></a>`).join('')}</div>`:''}`;
 }
 
+// ---------- Course tracks (Start here, Stocks, Quant, Trading bots, Crypto) ----------
+const trackStats=t=>trackProgress(t,state.mastered,lessonByN);
+function trackCard(t){const p=trackStats(t);return `<a class="track-card${t.shared?' is-start':''}" href="#track/${t.id}"><span class="track-top"><b>${esc(t.title)}</b>${t.shared?'<span class="status">Do first</span>':''}</span><span class="track-blurb">${esc(t.blurb)}</span><span class="track-meta">${p.total?`<span class="fig">${p.done}</span> of <span class="fig">${p.total}</span> lessons mastered`:'No lessons yet'}${t.more?' · '+esc(t.more):''}</span>${p.total?`<span class="progress-track" aria-hidden="true"><span style="width:${Math.round(p.done/p.total*100)}%"></span></span>`:''}</a>`}
+const trackChips=(n,tk)=>{const t=tracksOf(n);return t.length?`<p class="track-chips" aria-label="Tracks that include this lesson">${tk?`<a class="chip" href="#track/${tk.id}">← ${esc(tk.title)}</a>`:''}${t.filter(x=>!tk||x.id!==tk.id).map(x=>`<a class="chip" href="#track/${x.id}">${esc(x.title)}</a>`).join('')}</p>`:''};
+function trackPage(id){
+  const t=trackById(id);if(!t){location.hash='#course';return}
+  const p=trackStats(t),start=trackById('start'),sp=trackStats(start),ls=t.lessons.map(lessonByN).filter(Boolean),others=[start,...TRACKS.filter(x=>!x.shared)].filter(x=>x.id!==t.id);
+  app.innerHTML=`<div class="page-head"><div class="eyebrow">Course track</div><h1>${esc(t.title)}</h1><p>${esc(t.blurb)}</p></div>
+  ${!t.shared&&sp.next!=null?`<div class="notice">Do <a href="#track/start">Start here</a> first: <span class="fig">${sp.total-sp.done}</span> of its <span class="fig">${sp.total}</span> lessons are not mastered yet.</div>`:''}
+  <div class="card"><div class="row between"><div><h2>Your progress</h2><p>${p.total?`<span class="fig">${p.done}</span> of <span class="fig">${p.total}</span> lessons mastered`:'No lessons yet'}</p></div>${p.next!=null?`<a class="button" href="#lesson/${p.next}/${t.id}">${p.done?'Continue with':'Start with'} lesson ${p.next}</a>`:''}</div>${p.total?`<span class="progress-track" aria-hidden="true"><span style="width:${Math.round(p.done/p.total*100)}%"></span></span>`:''}</div>
+  <h2 class="section-title">Lessons in this track</h2><div class="lesson-list">${ls.map(l=>lessonRow(l,t.id)).join('')}</div>
+  ${t.more?`<div class="notice">${esc(t.more)}</div>`:''}
+  <h2 class="section-title">Other tracks</h2><div class="track-grid">${others.map(trackCard).join('')}</div>`;
+}
+
 // ---------- Lesson page ----------
 const calcDrills={
   1:{q:'A $1,000 linear position falls 2%. What is the price loss before costs, in dollars?',a:20,tol:.01,why:'2% × $1,000 = $20.'},
@@ -65,14 +80,14 @@ const calcDrills={
 };
 function gradeCalculation(n){const d=calcDrills[n],x=+$('#calcAnswer').value;$('#calcFeedback').textContent=Number.isFinite(x)&&Math.abs(x-d.a)<=d.tol?`Correct. ${d.why}`:`Not yet. ${d.why}`}
 function saveTeachback(n){state.notes[`teachback_${n}`]=$('#teachback').value.slice(0,100000);save();toast('Teach-back saved locally')}
-function lesson(n){
+function lesson(n,ctx){
   if(!LESSONS.length){app.innerHTML='<div class="empty">Course content could not be loaded.</div>';return}
   const first=LESSONS[0].n,last=LESSONS.at(-1).n;n=Math.max(first,Math.min(last,+n||first));const L=lessonByN(n)||LESSONS[0];n=L.n;
   state.lesson=n;if(!state.read.includes(n)){state.read.push(n);save()}
-  const pathOrder=courseOrder().filter(k=>lessonByN(k)),full=L.src.split(/(?=^### )/m).filter(x=>!/^### (Quiz|Answers)\b/.test(x.trim())).join('');
+  const tk=trackById(ctx),pathOrder=(tk?tk.lessons:courseOrder()).filter(k=>lessonByN(k)),full=L.src.split(/(?=^### )/m).filter(x=>!/^### (Quiz|Answers)\b/.test(x.trim())).join('');
   const heads=[...full.matchAll(/^### (.+)$/gm)].map(m=>m[1]),idx=pathOrder.indexOf(n),prev=lessonByN(pathOrder[idx-1]),next=lessonByN(pathOrder[idx+1]);
-  const missing=pathOrder.slice(0,idx).filter(k=>!state.mastered.includes(k)),drill=calcDrills[n],attempts=(state.quizAttempts?.[n]||[]);
-  app.innerHTML=`<div class="page-head"><div class="eyebrow">Part ${L.part} · Lesson ${n} of ${LESSONS.length}</div><h1>${esc(L.title)}</h1><p>Work through the course material below. Numerical price examples are hypothetical.</p><div class="actions"><button class="button secondary small" onclick="bookmark(${n})">${state.bookmarks.includes(n)?ICON.star(1)+' Bookmarked':ICON.star(0)+' Bookmark'}</button><button class="button secondary small" onclick="markPractice(${n})">${state.practiced.includes(n)?ICON.check()+' Practiced':'Mark practiced'}</button></div></div>
+  const prior=tk&&!tk.shared?[...trackById('start').lessons.filter(k=>lessonByN(k)&&!tk.lessons.includes(k)),...pathOrder.slice(0,idx)]:pathOrder.slice(0,idx),missing=prior.filter(k=>!state.mastered.includes(k)),drill=calcDrills[n],attempts=(state.quizAttempts?.[n]||[]);
+  app.innerHTML=`<div class="page-head"><div class="eyebrow">Part ${L.part} · Lesson ${n} of ${LESSONS.length}</div><h1>${esc(L.title)}</h1><p>Work through the course material below. Numerical price examples are hypothetical.</p>${trackChips(n,tk)}<div class="actions"><button class="button secondary small" onclick="bookmark(${n})">${state.bookmarks.includes(n)?ICON.star(1)+' Bookmarked':ICON.star(0)+' Bookmark'}</button><button class="button secondary small" onclick="markPractice(${n})">${state.practiced.includes(n)?ICON.check()+' Practiced':'Mark practiced'}</button></div></div>
   ${PARTS.find(p=>p.n===L.part)?.draft?'<div class="notice draft-banner"><b>Draft.</b> The course owner has not reviewed this lesson yet. Check the sources before you rely on it.</div>':''}
   ${missing.length?`<div class="notice">Earlier checkpoint${missing.length>1?'s':''} not yet marked mastered: ${missing.slice(0,6).map(i=>`Lesson ${i}`).join(', ')}${missing.length>6?` and ${missing.length-6} more`:''}. You can continue or review earlier lessons.</div>`:''}
   <div class="lesson-layout"><article class="lesson-body">${md(full)}<hr>
@@ -84,7 +99,7 @@ function lesson(n){
   ${attempts.length?`<p class="tiny muted">Quiz attempts: ${attempts.length} · best ${Math.max(...attempts.map(a=>a.score))}/${attempts[0].total}</p>`:''}
   <div id="quiz"></div><h2>Mastery checkpoint</h2><p>Use the checkpoint in the lesson text. Mastery is a learner attestation, not an automatic score.</p><div class="check-row"><input id="masterCheck" type="checkbox" ${state.mastered.includes(n)?'checked':''}><label for="masterCheck">I completed the checkpoint described above and can demonstrate the requested work.</label></div><button class="button small" onclick="master(${n})">Save mastery status</button></article>
   <aside class="toc"><b class="tiny">On this page</b>${[...heads,'Practice'].map(h=>`<a href="#lesson/${n}" onclick="event.preventDefault();document.getElementById('${slug(h)}')?.scrollIntoView({behavior:'smooth'})">${esc(h)}</a>`).join('')}</aside></div>
-  <div class="actions">${prev?`<a class="button secondary" href="#lesson/${prev.n}">← Lesson ${prev.n}</a>`:''}${next?`<a class="button" href="#lesson/${next.n}">Lesson ${next.n} →</a>`:''}</div>`;
+  <div class="actions">${prev?`<a class="button secondary" href="#lesson/${prev.n}${tk?'/'+tk.id:''}">← Lesson ${prev.n}</a>`:''}${next?`<a class="button" href="#lesson/${next.n}${tk?'/'+tk.id:''}">Lesson ${next.n} →</a>`:''}</div>`;
   enhancePython(app.querySelector('.lesson-body'));
   renderMath(app.querySelector('.lesson-body'),PARTS.find(p=>p.n===L.part)?.math?99:0);
 }
@@ -211,6 +226,6 @@ function sendSizingToPaper(){const s=state.lastSizing;state.ticketDraft={qty:s.q
 function sendSizingToJournal(){const s=state.lastSizing;location.hash='#journal';setTimeout(()=>journalForm(-1,{paper_or_live:'paper',equity_before:s.equity,planned_loss_budget:s.budget,entry_planned:s.entry,stop_planned:s.stop,quantity:s.quantity}),0)}
 
 const NEEDS_CHARTS=new Set(['backtest','paper']);// the price-chart library loads only for this view
-function render(v,arg){const views={home,course,lesson,assessment,exposure,sizing,orders,paper,pretrade,journal,passport,testing,friend,backtest,explorer,assistant,inbox,misconceptions,'research-journal':researchJournal,resources:resourcePage,glossary,study,settings,custom:customLessonPage,...(window.AuthViews||{})};const view=Object.hasOwn(views,v)?views[v]:home;if(!NEEDS_CHARTS.has(v))return view(arg);loadScripts('vendor/lightweight-charts/lightweight-charts.standalone.production.js','charts/lwc.js').catch(()=>{}).then(()=>{if((location.hash.slice(1).split('/')[0]||'home')===v)view(arg)})}
+function render(v,arg,ctx){const views={home,course,track:trackPage,lesson,assessment,exposure,sizing,orders,paper,pretrade,journal,passport,testing,friend,backtest,explorer,assistant,inbox,misconceptions,'research-journal':researchJournal,resources:resourcePage,glossary,study,settings,custom:customLessonPage,...(window.AuthViews||{})};const view=Object.hasOwn(views,v)?views[v]:home;if(!NEEDS_CHARTS.has(v))return view(arg,ctx);loadScripts('vendor/lightweight-charts/lightweight-charts.standalone.production.js','charts/lwc.js').catch(()=>{}).then(()=>{if((location.hash.slice(1).split('/')[0]||'home')===v)view(arg,ctx)})}
 
 init();

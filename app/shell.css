@@ -178,3 +178,19 @@ button.watch-row.is-selected b{color:var(--green)}
 .lab-center .chart-card:has(.sym-pop:not([hidden])){overflow:visible} /* the open list may extend past the card */
 #paperQuoteStatus{font-size:12px;line-height:1.4}
 .ico{display:inline-block;vertical-align:-2px;margin-right:4px}
+
+/* ===== Course tracks ===== */
+.track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0 0}
+.track-card{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .28s cubic-bezier(.25,1,.5,1),border-color .28s,box-shadow .28s}
+.track-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--green) 40%,var(--line));box-shadow:0 14px 30px -22px rgb(0 0 0/.3)}
+.track-card.is-start{background:var(--green-soft);border-color:transparent}
+.track-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.track-top b{font:700 16px var(--font-sans)}
+.track-blurb{color:var(--ink);font-size:14px;line-height:1.5}
+.track-meta{color:var(--muted);font-size:13px;margin-top:auto}
+.track-card .progress-track{display:block;margin-top:4px}
+.track-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.track-chips .chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;transition:border-color .12s,background-color .12s}
+.track-chips .chip:hover{border-color:var(--green);background:var(--green-soft)}
+@media (prefers-reduced-motion:reduce){.track-card{transition:none}.track-card:hover{transform:none}}
+.track-card,.track-card:hover{text-decoration:none;color:var(--ink)}
