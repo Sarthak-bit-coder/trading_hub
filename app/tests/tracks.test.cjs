@@ -39,7 +39,7 @@ test('a lesson can sit in several tracks and tracksOf finds them in track order'
 test('progress counts only lessons that exist and points at the next open lesson', () => {
   const bots = trackById('bots');
   const p = trackProgress(bots, [27, 28], n => n !== 16);
-  assert.deepEqual([p.total, p.done, p.next], [bots.lessons.length - 1, 2, 7]);
+  assert.deepEqual([p.total, p.done, p.next], [bots.lessons.length - 1, 2, 37]);
   assert.equal(trackProgress(bots, bots.lessons, () => true).next, null);
   assert.deepEqual(trackProgress(bots, [], () => false), { total: 0, done: 0, next: null });
 });
@@ -83,4 +83,12 @@ test('a backup with progress on lessons 21 to 29 is accepted, and a nonsense les
   assert.equal(validateBackup({ version: 1, data }), true);
   assert.equal(validateBackup({ version: 1, data: { ...data, read: [0] } }), false);
   assert.equal(validateBackup({ version: 1, data: { ...data, read: [201] } }), false);
+});
+
+test('lessons 30 to 41 are in their tracks, and Crypto has five lessons and no "more coming" note', () => {
+  assert.deepEqual(trackById('crypto').lessons, [24, 30, 31, 32, 33]);
+  assert.equal(trackById('crypto').more, undefined);
+  for (const n of [34, 35, 36]) assert.ok(trackById('stocks').lessons.includes(n), `stocks lacks ${n}`);
+  for (const n of [37, 38, 39]) assert.ok(trackById('bots').lessons.includes(n), `bots lacks ${n}`);
+  for (const n of [40, 41]) assert.ok(trackById('quant').lessons.includes(n), `quant lacks ${n}`);
 });

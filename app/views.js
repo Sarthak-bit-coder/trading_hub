@@ -9,7 +9,8 @@ const PARTS=[
   {n:3,file:'content/part-3-microstructure.md',title:'Market microstructure and order books',math:false,draft:true},
   {n:4,file:'content/part-4-automation.md',title:'How automated trading systems work',math:false,draft:true},
   {n:5,file:'content/part-5-discipline.md',title:'Discipline, U.S. safeguards and tax basics',math:false,draft:true},
-  {n:6,file:'content/part-6-foundations-and-data.md',title:'Foundations, markets, maths and Python',math:false,draft:true}
+  {n:6,file:'content/part-6-foundations-and-data.md',title:'Foundations, markets, maths and Python',math:false,draft:true},
+  {n:7,file:'content/part-7-track-lessons.md',title:'Track lessons: crypto, ETFs and bonds, bots and risk',math:false,draft:true}
 ];
 let LESSONS=[];// {n, part, title, src}
 const REVIEW_STEPS=[1,3,7,14,30,60];// days until the next review after each successful review
