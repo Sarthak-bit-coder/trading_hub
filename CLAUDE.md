@@ -1,0 +1,5 @@
+- Only the Supabase URL and publishable key may be sent to the browser.
+- Run tests with `node --test app/tests/*.cjs app/backtest/*.test.cjs`.
+- After editing design screens, run `node docs/design/build.cjs` to re-render them.
+- Treat the app code, not the PNGs in `docs/design`, as the source of truth.
+- Strategy `signal` functions return `'buy'`, `'sell'`, or `null`.
