@@ -57,21 +57,21 @@ function course(){
   ${state.customLessons.length?`<h2 class="section-title">Imported lessons</h2><div class="lesson-list">${state.customLessons.map(x=>`<a class="lesson-row" href="#custom/${encodeURIComponent(x.id)}"><span class="lesson-number">+</span><span><b>${esc(x.title)}</b><small>Part ${esc(x.part||'unspecified')} · Imported content</small></span><span class="status ${x.status==='available'?'':'waiting'}">${esc(x.status)}</span></a>`).join('')}</div>`:''}`;
 }
 
-// ---------- Course tracks (Start here, Stocks, Quant, Trading bots, Crypto) ----------
-const trackStats=t=>trackProgress(t,state.mastered,lessonByN);
-function trackCard(t){const p=trackStats(t);return `<a class="track-card${t.shared?' is-start':''}" href="#track/${t.id}"><span class="track-top"><b>${esc(t.title)}</b>${t.shared?'<span class="status">Do first</span>':''}</span><span class="track-blurb">${esc(t.blurb)}</span><span class="track-meta">${p.total?`<span class="fig">${p.done}</span> of <span class="fig">${p.total}</span> lessons mastered`:'No lessons yet'}${t.more?' · '+esc(t.more):''}</span>${p.total?`<span class="progress-track" aria-hidden="true"><span style="width:${Math.round(p.done/p.total*100)}%"></span></span>`:''}</a>`}
-const trackChips=(n,tk)=>{const t=tracksOf(n);return t.length?`<p class="track-chips" aria-label="Tracks that include this lesson">${tk?`<a class="chip" href="#track/${tk.id}">← ${esc(tk.title)}</a>`:''}${t.filter(x=>!tk||x.id!==tk.id).map(x=>`<a class="chip" href="#track/${x.id}">${esc(x.title)}</a>`).join('')}</p>`:''};
-function trackPage(id){
-  const t=trackById(id);if(!t){location.hash='#course';return}
-  const p=trackStats(t),start=trackById('start'),sp=trackStats(start),ls=t.lessons.map(lessonByN).filter(Boolean),others=[start,...TRACKS.filter(x=>!x.shared)].filter(x=>x.id!==t.id);
-  app.innerHTML=`<div class="page-head"><div class="eyebrow">Course track</div><h1>${esc(t.title)}</h1><p>${esc(t.blurb)}</p></div>
-  ${!t.shared&&sp.next!=null?`<div class="notice">Do <a href="#track/start">Start here</a> first: <span class="fig">${sp.total-sp.done}</span> of its <span class="fig">${sp.total}</span> lessons are not mastered yet.</div>`:''}
-  <div class="card"><div class="row between"><div><h2>Your progress</h2><p>${p.total?`<span class="fig">${p.done}</span> of <span class="fig">${p.total}</span> lessons mastered`:'No lessons yet'}</p></div>${p.next!=null?`<a class="button" href="#lesson/${p.next}/${t.id}">${p.done?'Continue with':'Start with'} lesson ${p.next}</a>`:''}</div>${p.total?`<span class="progress-track" aria-hidden="true"><span style="width:${Math.round(p.done/p.total*100)}%"></span></span>`:''}</div>
-  <h2 class="section-title">Lessons in this track</h2><div class="lesson-list">${ls.map(l=>lessonRow(l,t.id)).join('')}</div>
-  ${t.more?`<div class="notice">${esc(t.more)}</div>`:''}
-  <h2 class="section-title">Other tracks</h2><div class="track-grid">${others.map(trackCard).join('')}</div>`;
-}
-
+// ---------- Course tracks (Start here, Stocks, Quant, Trading bots, Crypto) ----------
+const trackStats=t=>trackProgress(t,state.mastered,lessonByN);
+function trackCard(t){const p=trackStats(t);return `<a class="track-card${t.shared?' is-start':''}" href="#track/${t.id}"><span class="track-top"><b>${esc(t.title)}</b>${t.shared?'<span class="status">Do first</span>':''}</span><span class="track-blurb">${esc(t.blurb)}</span><span class="track-meta">${p.total?`<span class="fig">${p.done}</span> of <span class="fig">${p.total}</span> lessons mastered`:'No lessons yet'}${t.more?' · '+esc(t.more):''}</span>${p.total?`<span class="progress-track" aria-hidden="true"><span style="width:${Math.round(p.done/p.total*100)}%"></span></span>`:''}</a>`}
+const trackChips=(n,tk)=>{const t=tracksOf(n);return t.length?`<p class="track-chips" aria-label="Tracks that include this lesson">${tk?`<a class="chip" href="#track/${tk.id}">← ${esc(tk.title)}</a>`:''}${t.filter(x=>!tk||x.id!==tk.id).map(x=>`<a class="chip" href="#track/${x.id}">${esc(x.title)}</a>`).join('')}</p>`:''};
+function trackPage(id){
+  const t=trackById(id);if(!t){location.hash='#course';return}
+  const p=trackStats(t),start=trackById('start'),sp=trackStats(start),ls=t.lessons.map(lessonByN).filter(Boolean),others=[start,...TRACKS.filter(x=>!x.shared)].filter(x=>x.id!==t.id);
+  app.innerHTML=`<div class="page-head"><div class="eyebrow">Course track</div><h1>${esc(t.title)}</h1><p>${esc(t.blurb)}</p></div>
+  ${!t.shared&&sp.next!=null?`<div class="notice">Do <a href="#track/start">Start here</a> first: <span class="fig">${sp.total-sp.done}</span> of its <span class="fig">${sp.total}</span> lessons are not mastered yet.</div>`:''}
+  <div class="card"><div class="row between"><div><h2>Your progress</h2><p>${p.total?`<span class="fig">${p.done}</span> of <span class="fig">${p.total}</span> lessons mastered`:'No lessons yet'}</p></div>${p.next!=null?`<a class="button" href="#lesson/${p.next}/${t.id}">${p.done?'Continue with':'Start with'} lesson ${p.next}</a>`:''}</div>${p.total?`<span class="progress-track" aria-hidden="true"><span style="width:${Math.round(p.done/p.total*100)}%"></span></span>`:''}</div>
+  <h2 class="section-title">Lessons in this track</h2><div class="lesson-list">${ls.map(l=>lessonRow(l,t.id)).join('')}</div>
+  ${t.more?`<div class="notice">${esc(t.more)}</div>`:''}
+  <h2 class="section-title">Other tracks</h2><div class="track-grid">${others.map(trackCard).join('')}</div>`;
+}
+
 // ---------- Lesson page ----------
 const calcDrills={
   1:{q:'A $1,000 linear position falls 2%. What is the price loss before costs, in dollars?',a:20,tol:.01,why:'2% × $1,000 = $20.'},
@@ -81,6 +81,12 @@ const calcDrills={
 };
 function gradeCalculation(n){const d=calcDrills[n],x=+$('#calcAnswer').value;$('#calcFeedback').textContent=Number.isFinite(x)&&Math.abs(x-d.a)<=d.tol?`Correct. ${d.why}`:`Not yet. ${d.why}`}
 function saveTeachback(n){state.notes[`teachback_${n}`]=$('#teachback').value.slice(0,100000);save();toast('Teach-back saved locally')}
+// Outside videos, free courses and papers for a lesson. Link-out only (nothing is embedded); each was opened and checked on its `checked` date.
+function resourceBlock(n){
+  const rs=resourcesFor(n);if(!rs.length)return '';
+  return `<h2 id="watch-and-learn">Watch and learn</h2><p class="tiny muted">Optional outside material. We did not make it and have not reviewed it for accuracy. It opens in a new tab on another site. It is education, not advice.</p><ul class="resource-list">${rs.map(r=>`<li><span class="status neutral">${esc(KIND_LABEL[r.kind]||'Link')}</span> <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><small>${esc(r.by)} · opened and checked ${esc(r.checked)}. ${esc(r.note)}</small></li>`).join('')}</ul>`;
+}
+
 function lesson(n,ctx){
   if(!LESSONS.length){app.innerHTML='<div class="empty">Course content could not be loaded.</div>';return}
   const first=LESSONS[0].n,last=LESSONS.at(-1).n;n=Math.max(first,Math.min(last,+n||first));const L=lessonByN(n)||LESSONS[0];n=L.n;
@@ -91,7 +97,7 @@ function lesson(n,ctx){
   app.innerHTML=`<div class="page-head"><div class="eyebrow">Part ${L.part} · Lesson ${n} of ${LESSONS.length}</div><h1>${esc(L.title)}</h1><p>Work through the course material below. Numerical price examples are hypothetical.</p>${trackChips(n,tk)}<div class="actions"><button class="button secondary small" onclick="bookmark(${n})">${state.bookmarks.includes(n)?ICON.star(1)+' Bookmarked':ICON.star(0)+' Bookmark'}</button><button class="button secondary small" onclick="markPractice(${n})">${state.practiced.includes(n)?ICON.check()+' Practiced':'Mark practiced'}</button></div></div>
   ${PARTS.find(p=>p.n===L.part)?.draft?'<div class="notice draft-banner"><b>Draft.</b> The course owner has not reviewed this lesson yet. Check the sources before you rely on it.</div>':''}
   ${missing.length?`<div class="notice">Earlier checkpoint${missing.length>1?'s':''} not yet marked mastered: ${missing.slice(0,6).map(i=>`Lesson ${i}`).join(', ')}${missing.length>6?` and ${missing.length-6} more`:''}. You can continue or review earlier lessons.</div>`:''}
-  <div class="lesson-layout"><article class="lesson-body">${md(full)}<hr>
+  <div class="lesson-layout"><article class="lesson-body">${md(full)}${resourceBlock(n)}<hr>
   <h2 id="practice">Practice</h2>
   ${drill?`<h3>Calculation drill</h3><p>${esc(drill.q)}</p><div class="actions"><input id="calcAnswer" class="search" style="max-width:200px" type="number" step="any" aria-label="Your answer"><button class="button small" onclick="gradeCalculation(${n})">Check</button></div><p id="calcFeedback" class="tiny" role="status"></p>`:''}
   <h3>Teach-back</h3><p>Explain the main idea of this lesson in your own words, then write one sentence on what could make its worked example misleading in real trading.</p><textarea id="teachback" class="search" rows="5">${esc(state.notes[`teachback_${n}`]||'')}</textarea><div class="actions"><button class="button secondary small" onclick="saveTeachback(${n})">Save teach-back</button></div>
