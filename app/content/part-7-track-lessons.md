@@ -1,5 +1,5 @@
 # Trading Research Academy — Part 7 (DRAFT)
-Track lessons for Crypto, Stocks and investing, Trading bots and Quant. DRAFT: written for review, not yet checked by the course owner. All price, fee, return and order examples are hypothetical; every figure in a worked example and quiz was computed with a script. Source links were opened and returned HTTP 200 on 2026-12-03 unless marked "verify"; the page content still needs a human read. Some Investor.gov glossary pages load their text with scripts, so the automatic check confirmed only that the page exists.
+Track lessons for Crypto, Stocks and investing, Trading bots and Quant. DRAFT: written for review, not yet checked by the course owner. All price, fee, return and order examples are hypothetical; every figure in a worked example and quiz was computed with a script. Source links were opened on 2026-12-07 and each page title was checked against its topic (Investor.gov returns HTTP 200 for any glossary slug, so a status code alone proves nothing). Links marked "verify" could not be checked by a script. The page content still needs a human read.
 
 ## Lesson 30 — How crypto exchanges and order books work
 ### Objective and prerequisites
@@ -11,7 +11,7 @@ Hypothetical book for a coin priced in dollars. Bids: 2 units at 99.90, 5 at 99.
 ### Common mistakes
 Judging cost by the fee alone and ignoring the spread and depth. Sending a large market order into a thin book. Assuming the last traded price is the price you will get. Assuming every venue has the same fees or the same prices. Forgetting that a resting order can sit unfilled while the price moves away.
 ### Resources
-[Investor.gov: bid-ask spread](https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-ask-spread) · [Investor.gov: limit order](https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-order) · [Investor.gov: market order](https://www.investor.gov/introduction-investing/investing-basics/glossary/market-order) · [Kraken API documentation: order book endpoint](https://docs.kraken.com/api/docs/rest-api/get-order-book) · [FINRA: crypto assets](https://www.finra.org/investors/investing/investment-products/crypto-assets)
+[Investor.gov: types of orders (market, limit, bid and ask)](https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders) · [Investor.gov: market order](https://www.investor.gov/introduction-investing/investing-basics/glossary/market-order) · [Kraken API documentation: order book endpoint](https://docs.kraken.com/api/docs/rest-api/get-order-book) · [FINRA: crypto assets](https://www.finra.org/investors/investing/investment-products/crypto-assets)
 ### Assignment
 Open the Markets view and, for one crypto pair, write down the best bid and ask if the page shows them, or the last price if it does not. Then invent a three-level book around that price and compute the spread in basis points and the average fill of a market buy that takes two levels. Say which fee schedule you would need to look up on the real venue.
 ### Quiz
@@ -177,7 +177,7 @@ print("adjusted returns", [round(adjusted[i] / adjusted[i-1] - 1, 4) for i in ra
 ### Common mistakes
 Backtesting on raw prices. Adjusting for splits but not dividends, or the other way round. Assuming a split makes a stock "cheaper". Mixing adjusted and unadjusted data in one file.
 ### Resources
-[Investor.gov: stock split](https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-split) · [Investor.gov: dividend](https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend) · [Investor.gov: ex-dividend date](https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-date)
+[Investor.gov: stock split](https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-split) · [Investor.gov: dividend](https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend)
 ### Assignment
 Change the exercise to a 3-for-1 split and a different price path. Predict the adjusted returns before you run it, then write one sentence on why raw prices would have fooled a backtest.
 ### Quiz
@@ -372,7 +372,7 @@ The made-up series have a correlation near −0.97, so the 50/50 mix is far less
 ### Common mistakes
 Treating past volatility as a fixed number. Annualizing a short sample without saying so. Using only the average return and ignoring drawdown. Assuming low correlation in calm periods holds in a crisis. Mixing arithmetic and compounded returns.
 ### Resources
-[Investor.gov: standard deviation](https://www.investor.gov/introduction-investing/investing-basics/glossary/standard-deviation) · [Investor.gov: volatility](https://www.investor.gov/introduction-investing/investing-basics/glossary/volatility) · [Investor.gov: diversification](https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification) · [Investor.gov: correlation](https://www.investor.gov/introduction-investing/investing-basics/glossary/correlation) · [Investor.gov: maximum drawdown](https://www.investor.gov/introduction-investing/investing-basics/glossary/maximum-drawdown)
+[Investor.gov: risk](https://www.investor.gov/introduction-investing/investing-basics/glossary/risk) · [Investor.gov: diversification](https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification)
 ### Assignment
 Change series B so it moves with A, not against it, and predict whether the mix's standard deviation will rise or fall before you run it. Then compute the gain needed to recover from a 10%, 30% and 60% loss.
 ### Quiz

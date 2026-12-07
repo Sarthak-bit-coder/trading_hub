@@ -1,5 +1,5 @@
 # Trading Research Academy — Part 6 (DRAFT)
-Foundations, markets, maths and Python. DRAFT: written for review, not yet checked by the course owner. All price and return examples are hypothetical. Source links returned HTTP 200 on 2026-12-01 unless marked; the page content still needs a human read.
+Foundations, markets, maths and Python. DRAFT: written for review, not yet checked by the course owner. All price and return examples are hypothetical. Source links were opened on 2026-12-07 and each page title was checked against its topic (Investor.gov returns HTTP 200 for any glossary slug, so a status code alone proves nothing). The page content still needs a human read.
 
 ## Lesson 21 — Compounding and time
 ### Objective and prerequisites
@@ -37,7 +37,7 @@ Hypothetical: a 6% nominal return with 3% inflation. Real return = 1.06 ÷ 1.03 
 ### Common mistakes
 Quoting only nominal returns. Treating one year's inflation as permanent. Forgetting that cash earning less than inflation loses purchasing power.
 ### Resources
-[Investor.gov: inflation](https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation) · [Investor.gov: real rate of return](https://www.investor.gov/introduction-investing/investing-basics/glossary/real-rate-return) · U.S. Bureau of Labor Statistics CPI page, https://www.bls.gov/cpi/ (blocked an automated check; open it by hand)
+[Federal Reserve: what is inflation](https://www.federalreserve.gov/faqs/economy_14419.htm) · [Investor.gov: real return](https://www.investor.gov/introduction-investing/investing-basics/glossary/real-return) · U.S. Bureau of Labor Statistics CPI page, https://www.bls.gov/cpi/ (blocked an automated check; open it by hand)
 ### Assignment
 Take a nominal return of 2%, 6% and 10% and inflation of 3%. Compute each real return exactly and by subtraction. Note where the gap is largest.
 ### Quiz
