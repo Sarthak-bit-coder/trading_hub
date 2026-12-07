@@ -6,7 +6,7 @@ Status: **DRAFT for owner review.** Updated 2026-12-02 (redesign step 4).
 
 - Nine stages became ten. "Investing vs trading" and "Maths and probability" are separate stages, "Data skills with Python" replaces "Clean data", and "Advanced electives" holds lessons that are not on the main path.
 - The original Part 2 moved: Lesson 7 to Stage 6, Lesson 8 to Stage 7, Lessons 5 and 6 to Stage 10. **No lesson was deleted or renumbered.** Lessons 1 to 20 keep their numbers and files.
-- Nine new DRAFT lessons (21 to 29) are in `app/content/part-6-foundations-and-data.md`. They use the same layout as Parts 1 to 5 and list primary sources. Source links returned HTTP 200 on 2026-12-01, except the BLS CPI page, which blocks automated checks.
+- Nine new DRAFT lessons (21 to 29) are in `app/content/part-6-foundations-and-data.md`. They use the same layout as Parts 1 to 5 and list primary sources. Source links were opened on 2026-12-07 and checked by page title (Investor.gov returns HTTP 200 for any glossary slug); the BLS CPI page blocks automated checks.
 - An in-browser Python runner turns each code block that starts with `# exercise` into an editable, runnable block. It uses Pyodide 314.0.8 in a Web Worker, the Python standard library only, and stops after 10 seconds. The 13 MB of files are in `app/vendor/pyodide` and load only on the first Run.
 - A DRAFT banner shows on every lesson in Parts 2 to 6, which you have not reviewed yet (`AUDIT.md`, fix 4).
 
@@ -35,7 +35,7 @@ The outlines below are the earlier proposal. L-A, L-B and L-C are now Lessons 21
 
 ## DRAFT outlines: proposed beginner Part 2 (Stages 1–2)
 
-Each lesson follows the Part 1 format: objective, explanation, worked example with hypothetical numbers, quiz, mastery check. All numbers in examples must be labelled hypothetical. Every source link below returned HTTP 200 on 2026-12-01 unless marked otherwise. The page content still needs your review.
+Each lesson follows the Part 1 format: objective, explanation, worked example with hypothetical numbers, quiz, mastery check. All numbers in examples must be labelled hypothetical. Every source link below was checked by page title on 2026-12-07 unless marked otherwise (a 200 status alone is not proof: Investor.gov answers 200 for any glossary slug). The page content still needs your review.
 
 ### Stage 1: Money basics (2 weeks)
 
@@ -47,7 +47,7 @@ Each lesson follows the Part 1 format: objective, explanation, worked example wi
 **L-B Inflation, real vs nominal** (DRAFT)
 - What CPI measures. Real return ≈ (1 + nominal) / (1 + inflation) − 1, and why simple subtraction is only an approximation.
 - Worked example: a hypothetical 6% nominal return with 3% inflation.
-- Sources: Investor.gov inflation glossary https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation · Investor.gov real rate of return https://www.investor.gov/introduction-investing/investing-basics/glossary/real-rate-return · FRED CPIAUCSL series https://fred.stlouisfed.org/series/CPIAUCSL (did not respond to an automated check; verify by hand)
+- Sources: Federal Reserve: what is inflation https://www.federalreserve.gov/faqs/economy_14419.htm · Investor.gov real return https://www.investor.gov/introduction-investing/investing-basics/glossary/real-return · FRED CPIAUCSL series https://fred.stlouisfed.org/series/CPIAUCSL (did not respond to an automated check; verify by hand)
 
 **L-C Fees compound too** (DRAFT)
 - Expense ratios, commissions, spreads, advisory fees. A 1% annual fee over 30 years, computed against the L-A example.
@@ -77,7 +77,7 @@ Each lesson follows the Part 1 format: objective, explanation, worked example wi
 
 **L-H How a trade happens** (DRAFT; bridges into L3 and L9–L11)
 - Bid, ask, spread. Order to broker to venue to settlement. Why the price you see is not always the price you get.
-- Sources: Investor.gov how stock markets work https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work · Investor.gov types of orders https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders · Investor.gov bid-ask spread https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-ask-spread
+- Sources: Investor.gov how stock markets work https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work · Investor.gov types of orders https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
 
 **L-I Splits and dividends** (DRAFT)
 - A 2-for-1 split halves the price and doubles the shares, so the value does not change. A cash dividend lowers the price on the ex-date. Why charts need adjusted prices. This sets up Stage 4 and the Phase 2 split test.

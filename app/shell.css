@@ -194,3 +194,8 @@ button.watch-row.is-selected b{color:var(--green)}
 .track-chips .chip:hover{border-color:var(--green);background:var(--green-soft)}
 @media (prefers-reduced-motion:reduce){.track-card{transition:none}.track-card:hover{transform:none}}
 .track-card,.track-card:hover{text-decoration:none;color:var(--ink)}
+
+/* Outside resources under a lesson (link-out only) */
+.resource-list{list-style:none;padding:0;margin:var(--space-3,12px) 0 var(--space-5,24px);display:grid;gap:var(--space-3,12px)}
+.resource-list li{display:grid;gap:4px;padding:var(--space-3,12px) var(--space-4,16px);border:1px solid var(--line,#e5dfd3);border-radius:var(--radius,10px)}
+.resource-list small{color:var(--muted,#5f6b7a);line-height:1.5}

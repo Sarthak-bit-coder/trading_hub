@@ -3,10 +3,10 @@
 // track counts in every track and nothing about saved progress changes. Order inside a track is learning order.
 const TRACKS = [
   { id: 'start', title: 'Start here', shared: true, blurb: 'Money, risk and scams: the basics every other track assumes. Do these first.', lessons: [21, 22, 23, 18, 25, 1] },
-  { id: 'stocks', title: 'Stocks and investing', blurb: 'How stock and ETF markets work: products, orders, order books, venues, tax, and the habits that protect you.', lessons: [2, 3, 24, 4, 9, 10, 11, 19, 17] },
-  { id: 'quant', title: 'Quant', blurb: 'Returns, probability and Python, then strategies, risk models, backtesting, and why most results are luck.', lessons: [26, 4, 27, 28, 5, 6, 7, 8, 12, 29, 20] },
-  { id: 'bots', title: 'Trading bots', blurb: 'How automated trading systems work: from rules to code, broker APIs, safety controls, and testing before any real money.', lessons: [27, 28, 7, 13, 14, 15, 16, 29, 20] },
-  { id: 'crypto', title: 'Crypto', blurb: 'How crypto markets differ from stock markets: trading around the clock, custody, scams and rules.', lessons: [24], more: 'More crypto lessons are being drafted.' },
+  { id: 'stocks', title: 'Stocks and investing', blurb: 'How stock and ETF markets work: products, orders, order books, venues, tax, and the habits that protect you.', lessons: [2, 3, 34, 35, 36, 24, 4, 9, 10, 11, 19, 17] },
+  { id: 'quant', title: 'Quant', blurb: 'Returns, probability and Python, then strategies, risk models, backtesting, and why most results are luck.', lessons: [26, 4, 27, 28, 40, 5, 6, 7, 8, 41, 12, 29, 20] },
+  { id: 'bots', title: 'Trading bots', blurb: 'How automated trading systems work: from rules to code, broker APIs, safety controls, and testing before any real money.', lessons: [27, 28, 37, 7, 13, 38, 14, 15, 16, 39, 29, 20] },
+  { id: 'crypto', title: 'Crypto', blurb: 'How crypto markets differ from stock markets: trading around the clock, custody, scams and rules.', lessons: [24, 30, 31, 32, 33] },
 ];
 
 const trackById = id => TRACKS.find(t => t.id === id);
