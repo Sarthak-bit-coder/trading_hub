@@ -11,7 +11,7 @@ try{var t=JSON.parse(localStorage.getItem('tra-v1')||'{}').theme||(matchMedia('(
 <style>
 /* Same tokens as the app (app/shell.css): warm cream, one blue accent, 16px shapes. */
 :root{--bg:#faf6ef;--panel:#fffdf9;--line:#e9e0d2;--ink:#2a2622;--ink2:#4a423b;--muted:#6b6258;--accent:#3b5ba9;--on-accent:#fff;--soft:#e8edf8;--gold:#d9a84a;--note-bg:#fbf1dc;--note-line:#e6cf9c;--note-ink:#6b4400;--final-bg:#3b5ba9;--final-ink:#fff;--shadow:rgba(42,38,34,.22);--radius:16px;--radius-btn:12px}
-[data-theme=dark]{--bg:#1c1916;--panel:#25211d;--line:#39332c;--ink:#f2ede5;--ink2:#d9d1c6;--muted:#b4aa9d;--accent:#9db4ee;--on-accent:#16182a;--soft:#272d44;--gold:#c79a46;--note-bg:#2e2616;--note-line:#5b4a22;--note-ink:#f0d9a8;--final-bg:#232b4a;--final-ink:#f2ede5;--shadow:rgba(0,0,0,.5)}
+[data-theme=dark]{--bg:#1c1916;--panel:#25211d;--line:#39332c;--ink:#f2ede5;--ink2:#d9d1c6;--muted:#b4aa9d;--accent:#9db4ee;--on-accent:#16182a;--soft:#272d44;--gold:#c79a46;--note-bg:#2e2616;--note-line:#5b4a22;--note-ink:#f0d9a8;--final-bg:#2b3764;--final-ink:#f2ede5;--shadow:rgba(0,0,0,.5)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -65,12 +65,12 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .stat b{display:block;font:500 34px 'JetBrains Mono';letter-spacing:-.02em}
 .stat span{color:var(--muted);font-size:14px}
 .honest{background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink);border-radius:var(--radius);padding:22px 24px;margin-top:40px;font-size:15px;max-width:78ch}
-.final{text-align:center;background:var(--final-bg);color:var(--final-ink);border-radius:24px;padding:64px 24px}
+.final{text-align:center;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.12),transparent 62%),var(--final-bg);color:var(--final-ink);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:64px 24px}
 .final h2{margin:0 auto;color:inherit}.final p{color:inherit;opacity:.88;margin:12px auto 0;max-width:52ch}
 .final .btn.primary{background:#fffdf9;border-color:transparent;color:#2c4685}
 .final .btn:not(.primary){background:transparent;color:inherit;border-color:rgba(255,255,255,.45)}
 .final .btn:not(.primary):hover{border-color:#fff}
-.final .run{font:500 14px 'JetBrains Mono';margin-top:20px;opacity:.9}
+.final .run{font:500 13px/1.5 'JetBrains Mono';margin:28px auto 0;opacity:1;display:inline-block;padding:6px 14px;border-radius:10px;background:rgba(0,0,0,.24)}.final .run b{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.8;margin-right:8px}
 h1,h2,h3,li{text-wrap:balance}p{text-wrap:pretty}
 footer{padding:40px 24px 60px;color:var(--muted);font-size:14px;text-align:center}
 /* Entrance: the hero rises in once; sections rise as they scroll into view. */
@@ -131,7 +131,7 @@ footer{padding:40px 24px 60px;color:var(--muted);font-size:14px;text-align:cente
 <section id="start" style="padding-top:0"><div class="wrap"><div class="final reveal zoom">
   <h2>Start with the first lesson.</h2><p>Open it in your browser, no install. Your progress stays on your device.</p>
   <div class="cta"><a class="btn primary" href="/app#lesson/21">Open the app</a> <a class="btn" href="/app#signup">Create a free account</a></div>
-  <p class="run">Or run it yourself: node app/server.js</p>
+  <p class="run"><b>Developers</b>node app/server.js</p>
 </div></div></section>
 
 <footer>Trading Research Academy · learning, not trading advice</footer>
