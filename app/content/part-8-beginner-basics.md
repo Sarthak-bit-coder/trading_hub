@@ -1,5 +1,5 @@
 # Trading Research Academy — Part 8 (DRAFT)
-Beginner basics added after a first-time-learner review: what a stock and a broker are, how to spread risk, Python lists and dictionaries, short selling, the normal curve and forex. DRAFT: written for review, not yet checked by the course owner. All price and return examples are hypothetical. Source links point to Investor.gov, FINRA, CFTC and Python.org pages. Most Investor.gov and FINRA links are used elsewhere in this course; the others were not opened while writing this part, so check them before you rely on them.
+Beginner basics added after a first-time-learner review: what a stock and a broker are, how to spread risk, Python lists and dictionaries, short selling, the normal curve, forex, futures and options. DRAFT: written for review, not yet checked by the course owner. All price and return examples are hypothetical. Source links point to Investor.gov, FINRA, CFTC and Python.org pages. Most Investor.gov and FINRA links are used elsewhere in this course; the others were not opened while writing this part, so check them before you rely on them.
 
 ## Lesson 42 — What a stock, a broker and an account are
 ### Objective and prerequisites
@@ -201,3 +201,66 @@ Use a made-up quote of your own. Compute the spread in pips, the pip value of a 
 Without notes, take a made-up pair and quote, and explain which currency you are buying, how many pips a move is, what it is worth in dollars for a mini lot, and how leverage changes the share of your account at risk.
 ### Limitations
 Leverage limits, lot sizes and carry rules differ by country and broker, and quotes here are made up. This lesson is education, not advice, and it does not suggest you trade forex. Most leveraged retail forex accounts lose money.
+
+## Lesson 48 — Futures basics: contracts, multipliers and daily settlement
+### Objective and prerequisites
+Say what a futures contract is, compute the value of a price move using the multiplier and tick size, and explain margin and daily mark-to-market. Prerequisites: Lessons 1, 2 and 3.
+### Explanation and vocabulary
+A futures contract is a standard agreement to buy or sell something at a set price on a set future date. The thing it refers to is the underlying, such as a stock index, oil or gold. Each contract has a multiplier: dollars gained or lost for each one-point move in the price. The tick is the smallest allowed price move, and the tick value is what one tick is worth in dollars. The notional value of a contract is the price times the multiplier. Lesson 2 shows how to read a product before you trade it.
+You do not pay the notional value to open a futures position. You post margin, a deposit that backs the position (Lesson 1). Each day the exchange marks your position to the day's settlement price: gains are added to your account and losses are taken out. This is mark-to-market or daily settlement. If your account falls below the maintenance margin, you get a margin call and must add money or the position is closed.
+Contracts expire. At expiry some settle in cash (the difference in price is paid) and some by physical delivery of the underlying; most traders close or roll their position, which means closing the near contract and opening the next one, before expiry. A long position gains when the price rises; a short position gains when it falls, with no need to borrow shares as in Lesson 45.
+### Worked example
+Hypothetical index future. Price 5,000 points, multiplier $50 per point, tick 0.25 points. Notional value = 5,000 × $50 = $250,000. One tick = 0.25 × $50 = $12.50. Suppose the initial margin is $12,500 (made up; the exchange and your broker set the real figure).
+You buy 1 contract at 5,000. Day 1: the settlement price is 4,970, a fall of 30 points: 30 × $50 = $1,500 is taken from your account. Day 2: the settlement price is 5,020, a rise of 50 points from yesterday: +$2,500. After two days the price is 20 points above your entry, so you are up 20 × $50 = $1,000 in total ( −$1,500 + $2,500 ). A move of 20 points is only 0.4% of the price but 8% of the $12,500 margin ($1,000 ÷ $12,500 = 8%). Leverage works both ways.
+### Common mistakes
+Confusing margin with the cost of the contract. Forgetting the multiplier, so a move looks much smaller than it is. Holding a contract into expiry without knowing whether it settles in cash or by delivery. Using the notional value as the amount at risk without a plan for the loss.
+### Resources
+[CFTC: futures basics](https://www.cftc.gov/LearnAndProtect/EducationCenter/index.htm) · [FINRA: purchasing on margin](https://www.finra.org/investors/investing/investment-products/stocks/purchasing-on-margin)
+### Assignment
+Use a made-up futures price and multiplier of your own. Compute the notional value, the value of one tick, and the dollar result of a 10-point fall. Then say what share of a margin of your choosing that fall would use up.
+### Quiz
+1. A future has a multiplier of $50 per point. The price rises 12 points. What is the gain per contract? A) $12 B) $60 C) $600 D) $6,000
+2. What is the notional value at price 4,000 with a $50 multiplier? A) $4,000 B) $50,000 C) $200,000 D) $2,000,000
+3. What is margin on a futures contract? A) The full price of the contract B) A deposit that backs the position C) The fee paid to the exchange D) Interest earned on the position
+4. What does mark-to-market mean? A) Gains and losses are added to or taken from your account each day B) You can only sell on Fridays C) The price never changes D) The contract is cash only
+### Answers
+1. C — 12 × $50 = $600.
+2. C — 4,000 × $50 = $200,000.
+3. B — Margin is a deposit, not the price.
+4. A — The account is adjusted daily to the settlement price.
+### Mastery checkpoint
+Explain to someone else why a 0.4% price move can change a futures account by 8%, using the numbers in the worked example, and say what happens if the account falls below maintenance margin.
+### Limitations
+Margin amounts, multipliers, tick sizes and settlement rules differ by contract and change over time. Check the contract specification before any trade. This lesson is education, not advice.
+
+## Lesson 49 — Options basics: calls, puts, premium and break-even
+### Objective and prerequisites
+Say what a call and a put are, compute profit and loss and break-even at expiry for a buyer, and explain why selling options can carry much larger risk. Prerequisites: Lessons 1, 3 and 42.
+### Explanation and vocabulary
+An option is a contract that gives its buyer the right, but not the obligation, to trade a stock at a fixed price. A call gives the right to buy; a put gives the right to sell. The fixed price is the strike. The option ends on its expiry date. The price paid for the option is the premium. In U.S. stock options one contract covers 100 shares, so the premium is quoted per share and you pay it times 100.
+At expiry a call is worth the stock price minus the strike if that is positive, and zero otherwise. A put is worth the strike minus the stock price if that is positive, and zero otherwise. That value is the intrinsic value. Before expiry an option also has time value, which shrinks as expiry gets closer: this is time decay. The buyer can lose at most the premium. The seller (or writer) takes in the premium but is obliged to trade if the buyer chooses to; a seller of a call on a stock they do not own can lose without limit if the stock keeps rising, which is why selling options needs special approval and care.
+### Worked example
+Hypothetical stock at $50.00. You buy 1 call contract with strike $52.00 for a premium of $1.50 per share: cost = $1.50 × 100 = $150. Break-even at expiry = strike + premium = $53.50.
+If the stock is $56.00 at expiry: value = ($56.00 − $52.00) × 100 = $400; profit = $400 − $150 = $250. If the stock is $53.50: value $150, profit $0. If the stock is $50.00 or any price at or below $52.00: the call is worthless and you lose the $150 premium, the most you can lose.
+Now a put with strike $48.00 bought for $1.00 ($100 for 1 contract). Break-even = $48.00 − $1.00 = $47.00. If the stock falls to $40.00: value = ($48.00 − $40.00) × 100 = $800; profit = $800 − $100 = $700. If the stock stays above $48.00, you lose the $100.
+The seller of the $52.00 call received $150. If the stock reaches $70.00, the seller owes ($70.00 − $52.00) × 100 = $1,800 and nets $1,800 − $150 = $1,650 loss, and the loss grows if the price keeps rising.
+### Common mistakes
+Forgetting the factor of 100. Ignoring the premium when working out break-even. Thinking a cheap option is a good deal: it is cheap because it usually expires worthless. Selling options for small, steady income without planning for the rare large loss.
+### Resources
+[Investor.gov: options](https://www.investor.gov/introduction-investing/investing-basics/investment-products/options) · [FINRA: options](https://www.finra.org/investors/investing/investment-products/options)
+### Assignment
+Using a made-up stock price, pick a call strike above it and a premium. Compute the cost of one contract, the break-even, and the profit or loss at three expiry prices. Then do the same for a put.
+### Quiz
+1. You buy one call with strike $52.00 for a $1.50 premium per share. What is the most you can lose? A) $1.50 B) $150 C) $5,200 D) Unlimited
+2. What is the break-even at expiry for that call? A) $52.00 B) $50.50 C) $53.50 D) $150
+3. A put has strike $48.00 and the stock ends at $40.00. What is its value per contract? A) $8 B) $80 C) $800 D) $4,800
+4. Why can selling a call on a stock you do not own be very risky? A) The premium is too small B) The stock price can rise without a fixed limit C) You must pay tax twice D) The contract expires early
+### Answers
+1. B — The premium: $1.50 × 100 = $150.
+2. C — $52.00 + $1.50 = $53.50.
+3. C — ($48.00 − $40.00) × 100 = $800.
+4. B — Your loss grows as the price rises, with no fixed cap.
+### Mastery checkpoint
+Without notes, draw the profit and loss of a bought call at expiry as a table of five stock prices, mark the break-even, and say why the buyer's loss is capped and the seller's is not.
+### Limitations
+This lesson covers options at expiry only. Real option prices also depend on volatility, time left and interest rates, and trading options requires broker approval. This is education, not advice, and it does not suggest you trade options.
