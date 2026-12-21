@@ -17,7 +17,7 @@ Available: Part 5 — discipline, U.S./California safeguards, tax introduction, 
 ### Objective and prerequisites
 Describe the six components of an automated trading system (data, signal, sizing, execution, accounting, and monitoring), explain the role of a scheduler, and identify three failure modes — data-feed interruption, state-persistence loss, and duplicate orders — along with mitigations.
 
-Prerequisites: Lessons 5–8 (strategy logic, risk sizing, backtesting). Lesson 7 (order lifecycle). Lesson 12 (what a retail setup can observe).
+Prerequisites: Lessons 7 and 8 (order lifecycle, backtesting) and Lesson 4 (risk sizing). Optional background: Lessons 5, 6 and 12.
 
 ### Explanation and vocabulary
 An automated trading system is software that replaces manual decision-making with a repeatable process. At minimum, every system contains these six components. They must work correctly together, not just individually.
@@ -141,7 +141,7 @@ Real automated systems also deal with corporate actions (splits, dividends), cha
 ### Objective and prerequisites
 Explain what a paper-trading API endpoint provides, what it does not model, and how to configure a development environment so that code cannot accidentally submit live orders.
 
-Prerequisites: Lesson 13 (automated system components). Lesson 11 (order routing basics).
+Prerequisites: Lesson 13 (automated system components). Optional background: Lesson 11 (order routing).
 
 ### Explanation and vocabulary
 A paper-trading API is a broker-provided endpoint that processes order requests and returns simulated fills, without submitting anything to a real market. It lets a developer test automation code — connection logic, order state handling, error handling, reconciliation — before connecting to live markets.
@@ -414,7 +414,7 @@ Kill switches stop order submission but cannot reverse fills that have already o
 ### Objective and prerequisites
 Explain the difference between a backtest, a paper run (forward test in paper mode), and a live forward test; set minimum criteria for a paper run to be informative; and state the conditions under which a paper result supports — or does not support — a decision to trade live.
 
-Prerequisites: Lessons 5–8 (strategy design and backtesting). Lesson 13 (automated system). Lesson 14 (paper APIs). Lesson 15 (controls).
+Prerequisites: Lessons 7 and 8 (backtesting). Lesson 13 (automated system). Lesson 14 (paper APIs). Lesson 15 (controls).
 
 ### Explanation and vocabulary
 **Backtest.** A backtest applies strategy logic to historical data. The result describes how the strategy would have performed if the data, fills, and parameters had all been known in advance and the code had been correct. Backtests suffer from look-ahead bias (using future information accidentally), survivorship bias (testing only assets that survived to be in the dataset), and overfitting (parameters that explain past data but not future data). Part 2 (Lessons 5–8) covers these risks in detail.
@@ -480,7 +480,7 @@ Hypothetical evaluation sequence. All results are illustrative.
 Strategy: SMA crossover on hypothetical ticker AAA. In-sample period: Jan 2020 – Dec 2024. Net return: +18% annualized. Maximum drawdown: -14%. Sharpe ratio: 0.9 (annualized, before costs). Note: this result used parameters optimized on that period; Deflated Sharpe Ratio and walk-forward analysis (Bailey & López de Prado) were applied and suggested the edge is modest but statistically plausible. Out-of-sample period reserved: Jan–Jun 2026.
 
 **Step 2 — paper run design.**
-Duration: Jan 1 – Mar 31, 2026 (63 trading days).
+Duration: Jan 1 – Mar 31, 2026 (61 trading days).
 Strategy frequency: daily bars. Required: at least one volatility event, all controls tested.
 Data feed: broker paper API.
 Comparison: backtest result for Jan–Mar 2026 (computed after the period using the same data).
@@ -489,7 +489,7 @@ Comparison: backtest result for Jan–Mar 2026 (computed after the period using 
 Paper P&L (Jan–Mar 2026): +3.2% (hypothetical).
 Backtest P&L (Jan–Mar 2026): +4.8% (hypothetical, computed ex-post from same data).
 Divergence: -1.6 percentage points. Hypothetical cause: the paper API modeled a 2-tick delay; the backtest assumed immediate fills at close.
-Control firings: MDLL triggered once on a hypothetical bad day (Feb 15, -$510 mark-to-market, limit $500); kill switch tested manually on day 10; reconciliation passed all 63 days.
+Control firings: MDLL triggered once on a hypothetical bad day (Feb 12, -$510 mark-to-market, limit $500); kill switch tested manually on day 10; reconciliation passed all 61 days.
 
 **Step 4 — evaluation decision tree.**
 - Was the system stable for the full run? Yes.
@@ -499,7 +499,7 @@ Control firings: MDLL triggered once on a hypothetical bad day (Feb 15, -$510 ma
 - Decision: proceed to a live forward test at minimum size (1 share of AAA per signal, real commissions, same controls) for 30 trading days. If that result is consistent, then and only then discuss scaling.
 
 **Step 5 — what this result does NOT mean.**
-The paper run does not prove the strategy will profit in the future. The 3.2% paper result came from 63 trading days with hypothetical fills; this is not a track record. Presenting this result to any other person as evidence of live performance would be misleading.
+The paper run does not prove the strategy will profit in the future. The 3.2% paper result came from 61 trading days with hypothetical fills; this is not a track record. Presenting this result to any other person as evidence of live performance would be misleading.
 
 ### Common mistakes
 1. Ending the paper run after a good week. A paper run must span enough time to include both favorable and unfavorable conditions; a short lucky run proves nothing.

@@ -17,12 +17,12 @@ Available: Part 5 — discipline, U.S./California safeguards, tax introduction, 
 ### Objective and prerequisites
 Identify five cognitive biases that affect retail traders, describe how a written trading process counteracts them, and explain how a trading journal functions as a discipline tool — not a performance diary.
 
-Prerequisites: Lessons 1–4 (products, sizing, orders). Lessons 5–8 (strategy design, backtesting). Recommended: Lesson 15 (controls) for the connection between process discipline and system controls.
+Prerequisites: Lessons 1–4 (products, sizing, orders). Lessons 7–8 (backtesting). Recommended: Lesson 15 (controls) for the connection between process discipline and system controls.
 
 ### Explanation and vocabulary
 Research on individual investor behavior consistently documents that retail traders underperform passive benchmarks by a margin large enough to exceed plausible transaction costs — a gap the academic literature attributes substantially to behavioral patterns rather than to information disadvantage alone.
 
-Barber and Odean (2000) analyzed 66,465 households with brokerage accounts from 1991 to 1996. Households that traded the most earned an annualized return of 11.4%, versus 18.5% for the market; trading costs explained only part of the gap. The authors concluded that overconfidence — in particular, overconfidence about the precision of private information — led to excessive trading. (Source: Barber, B.M. and Odean, T., "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors," *Journal of Finance*, 55(2), 2000. See resources-notes.md: `barber-odean-hazardous`.)
+Barber and Odean (2000) analyzed 66,465 households with brokerage accounts from 1991 to 1996. Households that traded the most earned an annualized return of 11.4%, versus 17.9% for the market; trading costs explained only part of the gap. The authors concluded that overconfidence — in particular, overconfidence about the precision of private information — led to excessive trading. (Source: Barber, B.M. and Odean, T., "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors," *Journal of Finance*, 55(2), 2000. See resources-notes.md: `barber-odean-hazardous`.)
 
 Barber and Odean (2013) surveyed the broader behavioral-finance literature on individual investors, covering disposition effect, attention-driven buying, local bias, and trend chasing. (Source: Barber, B.M. and Odean, T., "The Behavior of Individual Investors," in *Handbook of the Economics of Finance*, 2013. See resources-notes.md: `barber-odean-behavior`.)
 
@@ -100,14 +100,14 @@ The process document says: "Do not modify universe or parameters during a drawdo
 4. In your Strategy testing record, add a "behavioral risk" field: for each bias, rate your own susceptibility as Low / Medium / High and explain one personal mitigation. This field is for your own reflection and is not graded.
 
 ### Quiz
-1. Barber and Odean (2000) found that households that traded the most earned approximately what annualized return, versus 18.5% for the market? A) 15.0% B) 11.4% C) 18.0% D) 8.0%
+1. Barber and Odean (2000) found that households that traded the most earned approximately what annualized return, versus 17.9% for the market? A) 15.0% B) 11.4% C) 17.0% D) 8.0%
 2. Which bias causes a trader to hold losing positions past any rational threshold to avoid realizing a loss? A) Overconfidence B) Recency bias C) Disposition effect D) Attention bias
 3. What is the primary purpose of a trading journal in a systematic trading context? A) To record daily P&L B) To track process compliance and document whether rules were followed C) To identify new trade ideas from the news D) To satisfy tax record-keeping requirements
 4. A trader modifies their signal parameters during a four-week drawdown without a pre-specified trigger. Which bias is most likely driving this action? A) Loss aversion and recency bias B) Attention bias C) Overconfidence alone D) Disposition effect alone
 5. According to the lesson, when should the maximum drawdown threshold for a review be set? A) After experiencing a drawdown, once its magnitude is clear B) Before trading starts, in the process document C) When the account falls below 50% of its peak D) At the end of each calendar quarter
 
 ### Answers
-1. B — Barber and Odean (2000) reported 11.4% annualized for the highest-turnover quintile versus 18.5% for the market. (Source: `barber-odean-hazardous`.)
+1. B — Barber and Odean (2000) reported 11.4% annualized for the highest-turnover quintile versus 17.9% for the market. (Source: `barber-odean-hazardous`.)
 2. C — The disposition effect describes holding losers too long and selling winners too early.
 3. B — The journal tracks whether the trader followed the written process; P&L is already in the audit log.
 4. A — Modifying parameters after a losing streak reflects recency bias (over-weighting recent losses) combined with loss aversion (the discomfort of the drawdown overrides the pre-specified rule).
@@ -125,7 +125,7 @@ The behavioral-finance research cited here covers retail equity investors, prima
 ### Objective and prerequisites
 Identify the four U.S. regulators most relevant to retail traders (FINRA, SEC, CFPB, California DFPI), describe the protections each provides, explain the status of amended FINRA Rule 4210 day-trading margin provisions, and use official lookup tools to verify registration and check complaint records.
 
-Prerequisites: Lessons 1–4 (products, margin, orders). Lesson 15 (controls). No legal background required.
+Prerequisites: Lessons 1–4 (products, margin, orders). Lesson 15 (controls) is optional background. No legal background required.
 
 ### Explanation and vocabulary
 **Regulatory landscape overview.** No single U.S. regulator covers all retail trading. Products, broker-dealers, and conduct each fall under different statutory frameworks. Retail traders benefit from understanding which regulator to contact and which registration to check.
@@ -320,8 +320,8 @@ Hypothetical trades. All prices, gains, and losses are illustrative. This exampl
 
 **Setup.** A hypothetical U.S. retail trader, in a hypothetical tax year, makes the following trades in a taxable brokerage account:
 - Trade 1: Buy 100 shares of hypothetical stock AAA at $50.00 on January 2. Sell at $60.00 on March 15. Holding period: 72 days. Gain: (60 - 50) × 100 = $1,000. Short-term.
-- Trade 2: Buy 100 shares of hypothetical stock BBB at $80.00 on January 5. Sell at $70.00 on March 20 (loss of $1,000). Buy 100 shares of BBB again on April 5 (within 30 days). Wash sale: loss disallowed. Adjusted basis of replacement BBB: $80 + $10 = $90 per share ($70 sale price + $10 disallowed loss per share added to $80 cost basis of replacement = $90 basis of new lot). [Note: adjusted basis calculation — original basis of BBB repurchase at $80 + $10 disallowed loss per share = $90.] Short-term gain on later sale of BBB will use $90 basis.
-- Trade 3: Buy 1 hypothetical futures contract on a broad index at a price equivalent to $5,000. Sell at $5,500 at year-end. Gain: $500 × 1 contract = $500. Section 1256 treatment (hypothetical, 60/40 split): $300 long-term, $200 short-term.
+- Trade 2: Buy 100 shares of hypothetical stock BBB at $80.00 on January 5. Sell at $70.00 on March 20 (loss of $1,000). Buy 100 shares of BBB again on April 5 at $75.00 (within 30 days of the sale). Wash sale: the $10 per share loss is disallowed and added to the new purchase price, so the replacement lot has an adjusted basis of $75 + $10 = $85 per share. A later sale of that lot uses the $85 basis.
+- Trade 3: Buy 1 hypothetical futures contract on a broad index at a price equivalent to $5,000. Sell at $5,500 at year-end. Gain: 500 index points × a hypothetical $1 per point (the contract multiplier from Lesson 2) × 1 contract = $500. Section 1256 treatment (hypothetical, 60/40 split): $300 long-term, $200 short-term.
 
 **Form 8949 entries (abbreviated, hypothetical):**
 ```
@@ -329,7 +329,7 @@ AAA: Acquired 01/02, Sold 03/15, Proceeds $6,000, Basis $5,000, Gain $1,000 (sho
 BBB: Acquired 01/05, Sold 03/20, Proceeds $7,000, Basis $8,000, Loss -$1,000, Wash sale adj. +$1,000, Net $0 (short-term, Part I)
 Futures: Reported on Form 6781, not Form 8949 directly
 ```
-The $1,000 BBB loss is disallowed this year. The adjusted basis of the replacement BBB lot is $90/share; that adjustment will reduce the gain (or increase the loss) when the replacement lot is eventually sold.
+The $1,000 BBB loss is disallowed this year. The adjusted basis of the replacement BBB lot is $85/share; that adjustment will reduce the gain (or increase the loss) when the replacement lot is eventually sold.
 
 **Practical implication.** A systematic trader who frequently trades the same securities can generate wash-sale situations across many positions. Many broker 1099-B forms do not track wash sales across accounts (e.g., a wash sale triggered by a purchase in an IRA after a loss in a taxable account is not reported by the broker but may still apply). This is an area where professional advice is especially important.
 
@@ -378,7 +378,7 @@ This lesson covers only the most basic tax concepts for U.S. retail traders in a
 ### Objective and prerequisites
 Apply a structured rubric to evaluate a strategy presented by a hypothetical peer; identify common oversights in strategy design; and pass a cumulative graduation assessment covering all five parts of the course.
 
-Prerequisites: All prior lessons (1–19). This is the final lesson.
+Prerequisites: every lesson in the track you are following (see the course map). This is the final lesson. Terms used below: "mean reversion" means prices tend to drift back toward their average; "survivorship bias" means testing only on companies that still exist today, which hides the ones that failed.
 
 ### Explanation and vocabulary
 **Why peer review?** A strategy that the designer cannot explain clearly, defend under challenge, or document in writing is not ready. The peer-review rubric is a structured exercise in which a "reviewer" plays the role of a skeptical but constructive reader. It is not about finding reasons to reject — it is about finding gaps that the designer missed because they are too close to their own work.
@@ -437,7 +437,7 @@ Dimension 1 — Hypothesis clarity. The designer says: "stocks revert to their m
 
 Dimension 2 — Data and backtest integrity. The backtest covers 2010–2020. The optimization period is 2010–2018; the out-of-sample test is 2018–2020 (stated). No mention of survivorship-bias correction. Score: 2 (out-of-sample exists; survivorship bias not addressed).
 
-Dimension 3 — Risk sizing and drawdown. Full Kelly sizing is used. Calmar ratio: 0.078 / 0.18 = 0.43. [Note: 0.078 annualized return derived from hypothetical numbers; hypothetical only.] Sharpe 1.4. The reviewer notes that full Kelly has a risk of ruin that is non-trivial; Part 2 recommends half-Kelly or lower for practical use. Score: 2.
+Dimension 3 — Risk sizing and drawdown. Full Kelly sizing is used. (The Kelly criterion is a formula for the bet size that maximises long-run growth; it is very aggressive, which is why traders often use a fraction of it.) Calmar ratio: 0.078 / 0.18 = 0.43. [Note: 0.078 annualized return derived from hypothetical numbers; hypothetical only.] Sharpe 1.4. The reviewer notes that full Kelly has a risk of ruin that is non-trivial; a common practical guideline is half-Kelly (betting half the Kelly fraction) or less. Score: 2.
 
 Dimension 4 — Execution realism. The backtest fills at closing price; no spread or commission modeled. Score: 1.
 

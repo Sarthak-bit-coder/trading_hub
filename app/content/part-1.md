@@ -1,15 +1,19 @@
 # Trading Research Academy — Part 1
-Interim course volume for Sarthak. Educational simulations only. This is not the complete course. All numerical price examples are hypothetical.
+Educational simulations only. All numerical price examples are hypothetical.
 
 ## Start Here
 Your first task is to explain every number on an order ticket, not to find a winning setup. Use paper trading for these assignments. Account equity, exposure, collateral and planned loss are different quantities. Do not treat a simulation as proof of achievable live execution or profitability.
 
 ## Course map
-Available: Part 1 — exposure, products, orders, margin and basic sizing (Lessons 1–4).
-Available: Part 2 — advanced quantitative strategies, risk modeling, systematic execution, and parameter optimization (Lessons 5–8 in `app/content/part-2-quant-strategies.md`).
-Awaiting material: Part 3 — liquidity, market microstructure, and high-frequency order book dynamics.
-Awaiting material: Part 4 — automated live execution bridges, algorithmic routing, and broker API integration.
-Awaiting material: Part 5 — discipline, current U.S./California safeguards, tax introduction, complete friend-strategy rubric and graduation assessment.
+Part 1 — exposure, products, orders, margin and basic sizing (Lessons 1–4).
+Part 2 — quantitative strategies, risk modeling, systematic execution and parameter optimization (Lessons 5–8).
+Part 3 — liquidity, market microstructure and order books (Lessons 9–12).
+Part 4 — how automated trading systems work: broker APIs, controls and forward testing (Lessons 13–16).
+Part 5 — discipline, U.S. safeguards, tax introduction, the strategy-review rubric and graduation assessment (Lessons 17–20).
+Part 6 — money foundations, markets, maths and Python (Lessons 21–29).
+Part 7 — crypto, ETFs, bonds, bots and risk (Lessons 30–41).
+Part 8 — beginner basics: stocks and brokers, diversification, Python lists, short selling (Lessons 42–45).
+The order to follow is on the Course path and in the goal tracks.
 
 ## Part 2 Quantitative Strategy Electives Preview
 Students who have demonstrated mastery of Part 1 mechanics can advance to Part 2 (`app/content/part-2-quant-strategies.md`), which integrates three quantitative research systems located in `materials/external_repos/`:
@@ -21,7 +25,7 @@ To customize or generate personalized lesson extensions, see the prompt artifact
 
 ## Lesson 1 — Exposure is not margin
 ### Objective and prerequisites
-Distinguish account equity, notional exposure, margin and planned dollar loss. Prerequisites: multiplication, subtraction and percentages.
+Distinguish account equity, notional exposure, margin and planned dollar loss. Prerequisites: multiplication, subtraction and percentages. Lesson 42 first, if you do not yet know what a stock, a broker and an account are.
 ### Explanation and vocabulary
 Equity is the account's net value including open profit/loss. Notional is the market exposure represented by a position. Margin is collateral supporting exposure. A loss budget is a planning constraint, not a guaranteed maximum loss. Long means benefiting from a price increase. Unrealized P/L means the position remains open.
 For the simple linear long examples here: notional = quantity × price; price P/L = quantity × (exit − entry). These equations are not universal derivative payoff formulas.

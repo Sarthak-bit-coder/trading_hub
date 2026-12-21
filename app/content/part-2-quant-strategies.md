@@ -20,7 +20,7 @@ Awaiting material: Part 5 — professional portfolio governance, compliance, Cal
 ## Lesson 5 — Multi-Asset Momentum & The Rotation Index
 ### Objective and prerequisites
 Master the construction of multi-asset momentum rotation models across diverse asset classes (Equities, Treasuries, Commodities, Crypto, and Memecoins) and apply ridge-regularized adjusted plus-minus (RAPM) principles from sports handicapping to eliminate factor collinearity and control turnover friction.
-Prerequisites: Lessons 1–4, compound returns, z-score normalization, and basic matrix multiplication.
+Prerequisites: Lessons 1–4 and 21. This is an advanced lesson. A z-score says how many standard deviations a value is from its average; a matrix is a grid of numbers, and multiplying one by a list of weights gives a weighted sum. Both are used as tools here, not derived.
 
 ### Explanation and vocabulary
 Momentum describes the empirical tendency of assets with superior recent performance to continue outperforming over short-to-medium horizons.
@@ -135,7 +135,7 @@ Past momentum does not guarantee trend persistence; momentum strategies are pron
 ## Lesson 6 — The RiskLens Framework: Downside Risk, Cornish-Fisher VaR/CVaR, and Volatility Targeting
 ### Objective and prerequisites
 Analyze non-normal portfolio return distributions, calculate Cornish-Fisher Value-at-Risk (VaR) and Conditional VaR (Expected Shortfall) to capture skewness and fat tails, and construct dynamic volatility-targeting mechanisms to protect capital.
-Prerequisites: Lesson 4 (loss budgeting), probability distributions, sample skewness, sample kurtosis, and rolling standard deviation.
+Prerequisites: Lesson 4 (loss budgeting) and Lesson 26. This is an advanced lesson. Skewness measures whether a return distribution leans toward big gains or big losses; kurtosis measures how heavy its tails are (how often extreme results happen); a rolling standard deviation is the spread of returns over a moving window.
 
 ### Explanation and vocabulary
 The Gaussian Assumption Fallacy: Traditional finance models (Markowitz Mean-Variance, naive Sharpe ratio) assume returns follow a symmetrical normal (Gaussian) distribution. In reality, financial returns across equities, crypto, and derivatives exhibit:
@@ -385,7 +385,7 @@ Historical OHLC bars cannot reveal true intra-bar order book queue priority or s
 ## Lesson 8 — Parameter Optimization & Avoiding Overfitting
 ### Objective and prerequisites
 Master parameter grid optimization, chronological train/test holdouts, and walk-forward analysis; detect statistical overfitting using diagnostic flags from the `vektor` framework (`return_reversal`, `sharpe_decay`, `few_trades`, `edge_of_grid`, `many_candidates`).
-Prerequisites: Lessons 5–7, hypothesis testing, t-statistics, and objective functions (Sharpe, Calmar, Drawdown).
+Prerequisites: Lesson 7 and Lesson 28. Lessons 5 and 6 are optional background. A hypothesis test asks whether a result could easily be luck; a t-statistic is a result divided by its noise, where a bigger number means less likely to be luck; an objective function is the score a search tries to maximise (Sharpe, Calmar or drawdown).
 
 ### Explanation and vocabulary
 The Data-Mining Trap: Given enough parameter combinations (e.g., trying 2,000 combinations of moving average lengths, RSI bands, and exit thresholds on past data), an analyst is mathematically guaranteed to find a parameter set that produced stellar past returns purely by random chance. This is known as p-hacking, data snooping, or curve-fitting.
