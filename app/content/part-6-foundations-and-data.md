@@ -135,7 +135,7 @@ Costs vary widely by product and broker. The 0.1% is an illustration, not a quot
 ### Objective and prerequisites
 Compute simple and log returns, expected value and variance of a bet, and chains of independent events. Prerequisite: Lesson 21.
 ### Explanation and vocabulary
-Simple return = P1 ÷ P0 − 1. Log return = ln(P1 ÷ P0). Gains and losses compound by multiplication: a 20% fall needs a 25% rise to recover. Expected value (EV) is the probability-weighted average outcome. Variance is E[X²] − EV², and the standard deviation is its square root. For independent events, probabilities multiply.
+Simple return = P1 ÷ P0 − 1, where P0 is the starting price and P1 the ending price. Log return = ln(P1 ÷ P0), a version of the same change that adds up across periods (ln is the natural logarithm key on a calculator; you can use simple returns throughout). Gains and losses compound by multiplication: a 20% fall needs a 25% rise to recover. Expected value (EV) is the probability-weighted average outcome. Variance measures how spread out the outcomes are: the average of the squared gaps from EV (equal to E[X²] − EV², where E[X²] is the probability-weighted average of the squared outcomes). The standard deviation is its square root, in the same units as the outcomes. For independent events, probabilities multiply.
 ### Worked example
 Hypothetical: a bet wins $100 with probability 0.6 and loses $100 with probability 0.4. EV = 0.6 × 100 − 0.4 × 100 = +$20. E[X²] = 10,000, so variance = 10,000 − 400 = 9,600 and standard deviation = $97.98. The chance of five losses in a row is 0.4^5 = 1.02%, which still happens about once in a hundred runs of five.
 ### Common mistakes

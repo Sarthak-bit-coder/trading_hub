@@ -29,7 +29,7 @@ Restart the server after editing `.env`. [docs/DEPLOY.md](docs/DEPLOY.md) covers
 ## What is in the app
 
 - **Dashboard:** where you left off, the 10-stage path, items due for review, your last paper trade and your last backtest.
-- **Course:** 49 lessons across 10 stages and six goal tracks, each lesson with a quiz, assignment and mastery checkpoint. Every lesson sits after the lessons it needs (checked by `app/tests/prereqs.test.cjs`). Lessons 1 to 20 are the original course; every lesson in Parts 2 to 8 shows a DRAFT banner until the course owner reviews it. See [docs/CURRICULUM_MAP.md](docs/CURRICULUM_MAP.md).
+- **Course:** 51 lessons across 10 stages and six goal tracks, each lesson with a quiz, assignment and mastery checkpoint. Every lesson sits after the lessons it needs (checked by `app/tests/prereqs.test.cjs`). Lessons 1 to 20 are the original course; every lesson in Parts 2 to 8 shows a DRAFT banner until the course owner reviews it. See [docs/CURRICULUM_MAP.md](docs/CURRICULUM_MAP.md).
 - **Python exercises:** code blocks that start with `# exercise` run in the browser (Pyodide, standard library only, 10 second limit, vendored in `app/vendor/pyodide`).
 - **Glossary, review notebook** with spaced reviews after 1, 3, 7, 14, 30 and 60 days, **study planner**, and **learning assist** (local text matching; no AI model is connected).
 - **Paper trading:** a chart, an order ticket with a plain-English preview, positions, fills and an account tab. Fills are simulated. Every price shows its source and time.
