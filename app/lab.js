@@ -70,12 +70,18 @@
     root.renderBtChart?.();
   };
 
+  // "How much do costs matter?": the same run with costs at 0x, 1x, 2x and 4x, in a small table with a plain sentence.
+  const sweepCard = r => {
+    if (!root.ValidationTools || !r.spec) return '';
+    const rows = root.ValidationTools.costSweep(root.BacktestEngine.run, btBars, r.spec);
+    return `<div class="card"><h2>How much do costs matter?</h2><p>${esc(root.ValidationTools.costSummary(rows))}</p><div class="table-wrap"><table><thead><tr><th>Costs</th><th>Fee and slippage (bps each)</th><th>Closed trades</th><th>Net result</th></tr></thead><tbody>${rows.map(x => `<tr><td>${x.multiplier}×${x.multiplier === 1 ? ' (yours)' : ''}</td><td class="fig">${x.feeBps}, ${x.slippageBps}</td><td class="fig">${x.trades}</td><td>${root.labMoney(x.netPnl)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  };
   const baseResults = root.btResultsPanel;
   if (baseResults) root.btResultsPanel = () => {
     const html = baseResults();
     if (!btResult || btMode === 'replay') return html;
     const r = btResult, summary = backtestSummary({ symbol: btMeta?.symbol || '', source: btSynthetic ? 'SYNTHETIC' : btLive?.provider || 'your file', trades: r.trades.length, netPnl: r.netPnl, maxDrawdown: r.metrics.maxDrawdown, firstClose: btBars[0].c, lastClose: btBars.at(-1).c });
-    return `<div class="card plain-result"><h2>In plain English</h2><p>${esc(summary)}</p></div>` + html + notProven('backtest');
+    return `<div class="card plain-result"><h2>In plain English</h2><p>${esc(summary)}</p></div>` + sweepCard(r) + html + notProven('backtest');
   };
 
   const baseChart = root.renderBtChart;
