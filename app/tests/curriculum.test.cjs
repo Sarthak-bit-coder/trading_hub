@@ -8,9 +8,9 @@ const STAGES = require('../stages.js');
 const content = fs.readdirSync(path.join(app, 'content')).filter(f => /^part-\d/.test(f));
 const lessons = content.flatMap(f => fs.readFileSync(path.join(app, 'content', f), 'utf8').split('\r\n').join('\n').split(/(?=^## Lesson \d+ — )/m).filter(c => c.startsWith('## Lesson')).map(c => ({ file: f, n: +c.match(/^## Lesson (\d+)/)[1], src: c })));
 
-test('no lesson is deleted: 1 to 45 each sit in exactly one stage', () => {
-  assert.deepEqual(lessons.map(l => l.n).sort((a, b) => a - b), Array.from({ length: 45 }, (_, i) => i + 1));
-  assert.deepEqual(STAGES.flatMap(s => s.lessons).sort((a, b) => a - b), Array.from({ length: 45 }, (_, i) => i + 1));
+test('no lesson is deleted: 1 to 51 each sit in exactly one stage', () => {
+  assert.deepEqual(lessons.map(l => l.n).sort((a, b) => a - b), Array.from({ length: 51 }, (_, i) => i + 1));
+  assert.deepEqual(STAGES.flatMap(s => s.lessons).sort((a, b) => a - b), Array.from({ length: 51 }, (_, i) => i + 1));
 });
 
 test('the original Part 2 lessons moved to stages 6, 7 and 10', () => {

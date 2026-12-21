@@ -10,7 +10,7 @@ const content = fs.readdirSync(path.join(app, 'content')).filter(f => /^part-\d/
 const lessonNumbers = content.flatMap(f => [...fs.readFileSync(path.join(app, 'content', f), 'utf8').matchAll(/^## Lesson (\d+) — /gm)].map(m => +m[1])).sort((a, b) => a - b);
 
 test('the tracks are Start here, Stocks, Quant, Trading bots and Crypto', () => {
-  assert.deepEqual(TRACKS.map(t => t.id), ['start', 'stocks', 'quant', 'bots', 'crypto']);
+  assert.deepEqual(TRACKS.map(t => t.id), ['start', 'stocks', 'quant', 'bots', 'crypto', 'derivs']);
   assert.deepEqual(TRACKS.filter(t => t.shared).map(t => t.id), ['start']);
 });
 
@@ -29,7 +29,7 @@ test('no lesson is left out of every track', () => {
 
 test('a lesson can sit in several tracks and tracksOf finds them in track order', () => {
   assert.deepEqual(tracksOf(27).map(t => t.id), ['stocks', 'quant', 'bots']);
-  assert.deepEqual(tracksOf(24).map(t => t.id), ['stocks', 'crypto']);
+  assert.deepEqual(tracksOf(24).map(t => t.id), ['stocks', 'crypto', 'derivs']);
   assert.deepEqual(tracksOf(21).map(t => t.id), ['start']);
   assert.deepEqual(tracksOf(999), []);
   assert.equal(trackById('quant').title, 'Quant');
