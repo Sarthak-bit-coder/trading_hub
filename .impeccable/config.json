@@ -26,6 +26,12 @@
         ],
         "createdAt": "2026-12-03T07:23:22.847Z",
         "reason": "Cream #faf6ef is the app's own background token (app/shell.css --bg) and the DESIGN.md Warm Paper neutral; the landing page was asked to match the app. Decided from repo evidence, not a separate user confirmation."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "mono",
+        "createdAt": "2026-12-21T07:12:56.765Z",
+        "reason": "DESIGN.md declares JetBrains Mono for figures and code (lines 38, 115, 152); home.html uses it as documented, the bare 'mono' token is a false positive"
       }
     ]
   }

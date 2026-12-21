@@ -8,9 +8,9 @@ const STAGES = require('../stages.js');
 const content = fs.readdirSync(path.join(app, 'content')).filter(f => /^part-\d/.test(f));
 const lessons = content.flatMap(f => fs.readFileSync(path.join(app, 'content', f), 'utf8').split('\r\n').join('\n').split(/(?=^## Lesson \d+ — )/m).filter(c => c.startsWith('## Lesson')).map(c => ({ file: f, n: +c.match(/^## Lesson (\d+)/)[1], src: c })));
 
-test('no lesson is deleted: 1 to 41 each sit in exactly one stage', () => {
-  assert.deepEqual(lessons.map(l => l.n).sort((a, b) => a - b), Array.from({ length: 41 }, (_, i) => i + 1));
-  assert.deepEqual(STAGES.flatMap(s => s.lessons).sort((a, b) => a - b), Array.from({ length: 41 }, (_, i) => i + 1));
+test('no lesson is deleted: 1 to 45 each sit in exactly one stage', () => {
+  assert.deepEqual(lessons.map(l => l.n).sort((a, b) => a - b), Array.from({ length: 45 }, (_, i) => i + 1));
+  assert.deepEqual(STAGES.flatMap(s => s.lessons).sort((a, b) => a - b), Array.from({ length: 45 }, (_, i) => i + 1));
 });
 
 test('the original Part 2 lessons moved to stages 6, 7 and 10', () => {
@@ -20,7 +20,7 @@ test('the original Part 2 lessons moved to stages 6, 7 and 10', () => {
 
 test('new lessons share one layout, carry a quiz with answers and a primary source', () => {
   const needed = ['Objective and prerequisites', 'Explanation and vocabulary', 'Worked example', 'Common mistakes', 'Resources', 'Assignment', 'Quiz', 'Answers', 'Mastery checkpoint', 'Limitations'];
-  for (const l of lessons.filter(x => /^part-[67]/.test(x.file))) {
+  for (const l of lessons.filter(x => /^part-[678]/.test(x.file))) {
     for (const h of needed) assert.match(l.src, new RegExp(`^### ${h}$`, 'm'), `lesson ${l.n} lacks ${h}`);
     assert.match(l.src, /https:\/\//, `lesson ${l.n} lists no source`);
     const q = (l.src.match(/^### Quiz\n([\s\S]*?)^### /m) || [])[1] || '', a = (l.src.match(/^### Answers\n([\s\S]*?)^### /m) || [])[1] || '';
@@ -62,8 +62,9 @@ test('part 7 python exercises run and print the figures the lessons quote', { ti
 
 test('lessons 30 to 41 sit in the stages the plan names', () => {
   const stageOf = n => STAGES.find(s => s.lessons.includes(n)).n;
-  assert.deepEqual([30, 31, 32, 33, 34, 35, 36].map(stageOf), [2, 2, 2, 2, 2, 2, 2]);
+  assert.deepEqual([30, 31, 32, 33, 34, 35].map(stageOf), [2, 2, 2, 2, 2, 2]);
+  assert.equal(stageOf(36), 5); // needs Python, so it follows the Python stage's first lessons
   assert.deepEqual([37, 38, 39].map(stageOf), [8, 8, 8]);
-  assert.equal(stageOf(40), 4);
-  assert.equal(stageOf(41), 7);
+  assert.equal(stageOf(40), 5);
+  assert.equal(stageOf(41), 9); // needs Lesson 29, in the Capstone stage
 });

@@ -3,9 +3,9 @@ Foundations, markets, maths and Python. DRAFT: written for review, not yet check
 
 ## Lesson 21 — Compounding and time
 ### Objective and prerequisites
-Compute simple and compound growth and explain why time matters more than it feels. Prerequisites: percentages and exponents.
+Compute simple and compound growth and explain why time matters more than it feels. Prerequisite: percentages (5% is 0.05). An exponent such as 1.05^3 just means 1.05 × 1.05 × 1.05; the lesson shows each one.
 ### Explanation and vocabulary
-Simple growth adds the same amount each year. Compound growth earns a return on earlier returns. With present value PV, yearly rate r and n years: future value FV = PV × (1 + r)^n. The time to double is ln 2 ÷ ln(1 + r), which the "rule of 72" (72 ÷ rate in percent) approximates.
+Simple growth adds the same amount each year. Compound growth earns a return on earlier returns. With present value PV, yearly rate r and n years: future value FV = PV × (1 + r)^n. The time to double is ln 2 ÷ ln(1 + r), which the "rule of 72" (72 ÷ rate in percent) approximates. (ln is the natural logarithm, the "ln" key on a calculator. If it is unfamiliar, skip it and use the rule of 72.)
 ### Worked example
 Hypothetical: $1,000 grows 5% a year. Simple growth for 30 years: $1,000 × (1 + 0.05 × 30) = $2,500. Compound: $1,000 × 1.05^10 = $1,628.89 after 10 years and $1,000 × 1.05^30 = $4,321.94 after 30. Doubling takes ln 2 ÷ ln 1.05 = 14.2 years; the rule of 72 gives 14.4.
 ### Common mistakes
@@ -57,7 +57,7 @@ Your own inflation depends on what you buy. CPI is an average.
 ### Objective and prerequisites
 Show how small recurring costs change long-run results. Prerequisites: Lessons 21 and 22.
 ### Explanation and vocabulary
-Costs include expense ratios, commissions, bid-ask spreads and advisory fees. A yearly percentage fee lowers the rate that compounds: a 5% gross return with a 1% fee compounds at about 4%.
+Costs include expense ratios, commissions, bid-ask spreads and advisory fees. Fees are often quoted in basis points: one basis point (bp) is one hundredth of a percentage point, so 1 bp = 0.01% and 25 bp = 0.25%. A yearly percentage fee lowers the rate that compounds: a 5% gross return with a 1% fee compounds at about 4%.
 ### Worked example
 Hypothetical: $1,000 for 30 years. At 5%: $4,321.94. At 4% net of a 1% fee: 1.04^30 = 3.2434, so $3,243.40. The fee takes $1,078.54, about 25% of the end value, though it looks like "1%".
 ### Common mistakes
@@ -201,7 +201,7 @@ Only the Python standard library is available here, with a time limit per run. N
 
 ## Lesson 28 — From prices to returns in Python
 ### Objective and prerequisites
-Turn a list of prices into returns, summary statistics and a drawdown. Prerequisites: Lessons 26 and 27.
+Turn a list of prices into returns, summary statistics and a drawdown. Prerequisites: Lessons 26, 27 and 44 (lists and dictionaries).
 ### Explanation and vocabulary
 Returns come from prices: each day's return is today's close ÷ yesterday's close − 1. The `statistics` module gives the mean and standard deviation. Drawdown is the fall from the highest value so far; the maximum drawdown is the worst such fall.
 ### Worked example
