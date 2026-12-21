@@ -1,0 +1,28 @@
+{
+  "normalMotion": {
+    "enterAnimation": "tra-fade-up",
+    "enterDuration": "0.26s",
+    "sidebarTransition": "0.22s, 0.22s",
+    "matchesReduce": false,
+    "chartRevealSeen": 11,
+    "chartAnimationNames": [
+      "tra-wipe"
+    ],
+    "bars": 2000,
+    "lightweightCharts": "object",
+    "lwcCharts": 1,
+    "revealOnce": "function"
+  },
+  "reducedMotion": {
+    "enterAnimation": "none",
+    "enterDuration": "0s",
+    "sidebarTransition": "0s",
+    "matchesReduce": true,
+    "chartRevealSeen": 0,
+    "chartAnimationNames": [],
+    "bars": 2000,
+    "lightweightCharts": "object",
+    "lwcCharts": 1,
+    "revealOnce": "function"
+  }
+}
