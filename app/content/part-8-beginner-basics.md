@@ -1,5 +1,5 @@
 # Trading Research Academy — Part 8 (DRAFT)
-Beginner basics added after a first-time-learner review: what a stock and a broker are, how to spread risk, Python lists and dictionaries, and short selling. DRAFT: written for review, not yet checked by the course owner. All price and return examples are hypothetical. Source links point to Investor.gov and FINRA pages already used elsewhere in this course; read the pages yourself before you rely on them.
+Beginner basics added after a first-time-learner review: what a stock and a broker are, how to spread risk, Python lists and dictionaries, short selling, the normal curve and forex. DRAFT: written for review, not yet checked by the course owner. All price and return examples are hypothetical. Source links point to Investor.gov, FINRA, CFTC and Python.org pages. Most Investor.gov and FINRA links are used elsewhere in this course; the others were not opened while writing this part, so check them before you rely on them.
 
 ## Lesson 42 — What a stock, a broker and an account are
 ### Objective and prerequisites
@@ -135,3 +135,69 @@ Compute the profit or loss of a short at $80.00 that you cover at $65.00 and aga
 Explain, in your own words, why a short seller can lose more than the value of the position, and show it with a made-up price path.
 ### Limitations
 Rules for margin, borrowing and settlement change and differ by country and broker. This lesson is general education, not advice, and it does not suggest you short anything.
+
+## Lesson 46 — The normal curve: averages, spread and surprises
+### Objective and prerequisites
+Read a mean and a standard deviation, use the 68-95-99.7 rule and a z-score, and say why real market returns have more extreme days than the normal curve predicts. Prerequisite: Lesson 26 (returns, expected value and variance). No Python needed.
+### Explanation and vocabulary
+The mean is the average. The standard deviation (sd) says how far values typically sit from the mean; it is the square root of the variance from Lesson 26. A distribution shows how often each value occurs. The normal distribution is the bell-shaped one: most values are near the mean and far-away values are rare. For a normal distribution, about 68% of values fall within 1 sd of the mean, about 95% within 2 sd and about 99.7% within 3 sd.
+A z-score says how many standard deviations a value is from the mean: z = (value − mean) ÷ sd. A z-score of 2 is about as unusual as a normal value gets in everyday life; beyond 3 it should be very rare.
+Real returns are not exactly normal. Extreme days happen far more often than the bell curve says. This is called fat tails: the ends of the distribution hold more weight than the normal curve gives them. Treat a normal model as a rough guide for ordinary days and not as a limit on how bad a day can be.
+### Worked example
+Hypothetical daily returns have a mean of 0.05% and an sd of 1.00%. About 68% of days fall between −0.95% and +1.05% (mean ± 1 sd). About 95% fall between −1.95% and +2.05%. About 99.7% fall between −2.95% and +3.05%.
+With 252 trading days in a year: 5% of days outside ±2 sd is about 252 × 0.05 = 12.6, so around 13 days a year. 0.3% outside ±3 sd is about 252 × 0.003 = 0.76, less than one day a year.
+A day with a return of −2.95% has z = (−2.95% − 0.05%) ÷ 1.00% = −3.0. Under the normal model such a day is rare. Now the real world: on 19 October 1987 the S&P 500 fell roughly 20% in one day. With an sd near 1%, that is about 20 standard deviations, which the normal curve says should essentially never happen. This is why risk limits (Lesson 4) must not rest on a bell curve alone.
+### Common mistakes
+Treating "within 2 sd" as "safe". Using the 68-95-99.7 rule on data that is not roughly bell-shaped. Mixing percent and decimal units when computing a z-score. Believing a model that says an event is almost impossible.
+### Resources
+[Investor.gov: standard deviation](https://www.investor.gov/introduction-investing/investing-basics/glossary/standard-deviation) · [Investor.gov: risk](https://www.investor.gov/introduction-investing/investing-basics/glossary/risk)
+### Assignment
+Take the hypothetical mean 0.05% and sd 1.00%. Write the range that holds about 95% of days. Then find the z-score of a +4% day and say, in one sentence, why a trader should not rely on the normal curve for that day.
+### Quiz
+1. For roughly normal data, about what share of values fall within 1 sd of the mean? A) 50% B) 68% C) 95% D) 99.7%
+2. Mean 0.05% and sd 1.00%. What is the z-score of a −2.95% day? A) −2.9 B) −3.0 C) 3.0 D) −0.03
+3. About how many days a year fall outside ±2 sd when there are 252 trading days and 5% are outside? A) 1 B) 13 C) 50 D) 126
+4. Why is a normal model risky for market returns? A) Returns are always smaller than predicted B) Extreme days happen more often than the bell curve says C) The mean is always zero D) Standard deviation cannot be computed
+### Answers
+1. B — About 68% fall within 1 sd.
+2. B — (−2.95 − 0.05) ÷ 1.00 = −3.0.
+3. B — 252 × 0.05 = 12.6, about 13 days.
+4. B — Fat tails: extreme days are more common than the normal curve predicts.
+### Mastery checkpoint
+Explain to someone else what a standard deviation of 1% means for a daily return, compute the 95% range for your own made-up mean and sd, and say why the 1987 day breaks the model.
+### Limitations
+The 68-95-99.7 rule is exact only for a true normal distribution. Real returns are not normal, and past volatility does not fix future volatility.
+
+## Lesson 47 — Forex basics: pairs, pips, lots and leverage
+### Objective and prerequisites
+Read a currency quote, count pips, work out the profit on a small forex trade, and see how leverage and the spread change the result. Prerequisites: Lessons 1, 3 and 24.
+### Explanation and vocabulary
+Forex (FX, the foreign exchange market) is where one currency is exchanged for another. Currencies trade in pairs. In EUR/USD the first currency, EUR, is the base currency and the second, USD, is the quote currency. A price of 1.1000 means 1 euro costs 1.1000 US dollars. Buying the pair means buying euros and paying dollars; you gain if the euro rises against the dollar.
+A pip is the usual smallest quoted move. For most pairs it is 0.0001, so a move from 1.1000 to 1.1050 is 50 pips. A lot is a standard trade size: a standard lot is 100,000 units of the base currency, a mini lot is 10,000 and a micro lot is 1,000. For EUR/USD the pip value, in dollars, is the lot size times 0.0001: $10 for a standard lot, $1 for a mini lot, $0.10 for a micro lot.
+Quotes have a bid (where you can sell) and an ask (where you can buy). The gap is the spread and is a cost every time you trade; Lesson 3 explains the bid and ask. Leverage lets you control a position larger than your deposit; Lesson 1 explains why it raises risk in both directions. Rules limit leverage differently in each country; in the United States, retail leverage on major pairs is capped at 50 to 1, and check your broker for its own limit. Forex trades around the clock on weekdays. Holding a position overnight can also earn or cost interest, based on the difference between the two currencies' interest rates (called carry or rollover).
+### Worked example
+Hypothetical: EUR/USD is quoted bid 1.1000 and ask 1.1002. You buy 1 mini lot (10,000 EUR) at the ask, 1.1002, which costs $11,002 of exposure. The spread is 2 pips (1.1002 − 1.1000), so the cost to enter is 2 pips × $1 per pip = $2.
+The pair rises and the bid becomes 1.1052. You sell at the bid. Your move is 1.1052 − 1.1002 = 0.0050, which is 50 pips. Profit = 50 pips × $1 = $50 (this is the 10,000 units × 0.0050 = $50, before any overnight interest).
+Leverage: with $2,000 in the account and 30 to 1 leverage you can control up to $60,000. A 1% adverse move on a $60,000 position loses $600, which is 30% of the $2,000 account. A 3.3% adverse move would lose about $2,000, the whole account, if no stop or margin rule closed the position first.
+### Common mistakes
+Counting a pip as 0.01 on pairs where it is 0.0001 (some pairs involving the yen use 0.01). Forgetting the spread when checking a small target. Using maximum leverage. Forgetting that a currency pair has two prices, so a "win" in one currency is a "loss" in the other.
+### Resources
+[CFTC: forex trading basics](https://www.cftc.gov/ConsumerProtection/EducationCenter/FraudAwarenessPrevention/ForeignCurrencyTrading/index.htm) · [FINRA: purchasing on margin](https://www.finra.org/investors/investing/investment-products/stocks/purchasing-on-margin)
+### Assignment
+Use a made-up quote of your own. Compute the spread in pips, the pip value of a mini lot, the profit of a 30-pip move, and the size of a 1% adverse move at 20 to 1 leverage as a share of the account.
+### Quiz
+1. In EUR/USD, which is the base currency? A) USD B) EUR C) Both D) Neither
+2. EUR/USD rises from 1.1000 to 1.1040. How many pips is that? A) 4 B) 40 C) 400 D) 0.004
+3. You hold 1 mini lot (10,000 EUR) of EUR/USD and it moves 40 pips in your favour. What is the profit before costs? A) $4 B) $40 C) $400 D) $4,000
+4. With a $2,000 account and 30 to 1 leverage, how large a position can you control? A) $2,000 B) $30,000 C) $60,000 D) $600,000
+5. Bid 1.1000, ask 1.1002: what is the spread? A) 0.2 pips B) 2 pips C) 20 pips D) 0.0002 pips
+### Answers
+1. B — The first currency in the pair is the base.
+2. B — 0.0040 ÷ 0.0001 = 40 pips.
+3. B — 40 pips × $1 per pip = $40.
+4. C — $2,000 × 30 = $60,000.
+5. B — 1.1002 − 1.1000 = 0.0002, which is 2 pips.
+### Mastery checkpoint
+Without notes, take a made-up pair and quote, and explain which currency you are buying, how many pips a move is, what it is worth in dollars for a mini lot, and how leverage changes the share of your account at risk.
+### Limitations
+Leverage limits, lot sizes and carry rules differ by country and broker, and quotes here are made up. This lesson is education, not advice, and it does not suggest you trade forex. Most leveraged retail forex accounts lose money.
