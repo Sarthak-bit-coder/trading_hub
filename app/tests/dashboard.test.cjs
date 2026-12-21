@@ -16,6 +16,7 @@ function render(state, lessons = [{ n: 1, title: 'One' }, { n: 2, title: 'Two' }
     dueItems: () => ({ questions: [], misconceptions: [], total: 0 }), BacktestStrategies: { all: [{ id: 'sma-cross', name: 'SMA crossover' }] },
   });
   vm.runInContext(read('stages.js').replace('if (typeof module', '//'), ctx);
+  vm.runInContext(read('tracks.js').replace('if (typeof module', '//'), ctx);
   vm.runInContext(read('dashboard.js'), ctx);
   ctx.home();
   return out.innerHTML;
@@ -26,7 +27,7 @@ test('the path has the ten requested stages in order', () => {
   assert.deepEqual(STAGES.map(s => s.title), ['Money foundations', 'Markets and asset classes', 'Investing vs trading', 'Maths and probability',
     'Data skills with Python', 'Backtesting', 'Is it luck?', 'Paper trading', 'Capstone', 'Advanced electives']);
   const all = STAGES.flatMap(s => s.lessons).sort((a, b) => a - b);
-  assert.deepEqual(all, Array.from({ length: 29 }, (_, i) => i + 1), 'every lesson sits in exactly one stage');
+  assert.deepEqual(all, Array.from({ length: 41 }, (_, i) => i + 1), 'every lesson sits in exactly one stage');
 });
 
 test('a new learner is told to start, with no invented numbers', () => {

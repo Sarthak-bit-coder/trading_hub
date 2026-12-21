@@ -9,7 +9,7 @@ const port = Number(process.env.PORT) || 8000;
 const cacheDir = process.env.MARKET_CACHE_DIR || (process.env.VERCEL ? path.join(require('node:os').tmpdir(), 'market-cache') : path.join(root, '.cache'));
 const memoryCache = new Map();
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm', '.zip': 'application/zip', '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
-const security = { 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+const security = { 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://ws.kraken.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
 
 const envFile = path.resolve(__dirname, '..', '.env');
 try {
@@ -19,6 +19,7 @@ try {
   }
 } catch {}
 const keys = { alpha: process.env.ALPHA_VANTAGE_API_KEY, gecko: process.env.COINGECKO_DEMO_API_KEY, tiingo: process.env.TIINGO_API_KEY, finnhub: process.env.FINNHUB_API_KEY };
+const KRAKEN_INTERVALS = { 1: '1m', 5: '5m', 15: '15m', 60: '1h', 240: '4h', 1440: '1d' };
 const AGREE_PCT = 0.5; // cross-check tolerance between providers' closes
 
 const terms = {
@@ -89,17 +90,31 @@ async function handleMarket(req, res, url, options = {}) {
     endpoint = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}`;
     // Finnhub answers unknown symbols with zeros instead of an error.
     transform = body => Number(body?.c) > 0 ? { quote: { time: Number(body.t) * 1000, o: number(body.o), h: number(body.h), l: number(body.l), c: number(body.c), prevClose: number(body.pc) } } : null;
+  } else if (p === '/api/market/crypto/kraken/pairs') {
+    provider = 'Kraken'; symbol = 'pairs'; ttl = 86400000; attribution = 'Kraken public market data'; cacheParams = {};
+    endpoint = 'https://api.kraken.com/0/public/AssetPairs';
+    // Online USD pairs only. `ws` is the symbol Kraken's websocket expects (it says BTC and DOGE where the REST API says XBT and XDG).
+    transform = body => {
+      if (body.error?.length) throw Object.assign(new Error('Kraken provider error'), { status: 502 });
+      const fix = s => s.replace('XBT', 'BTC').replace('XDG', 'DOGE');
+      const pairs = Object.values(body.result || {}).filter(x => x.status === 'online' && /\/USD$/.test(x.wsname || '') && /^[A-Z0-9]{5,12}$/.test(x.altname || ''))
+        .map(x => ({ pair: x.altname, base: fix(x.wsname.split('/')[0]), ws: fix(x.wsname) }))
+        .sort((a, b) => a.base.localeCompare(b.base));
+      return pairs.length ? { pairs } : null;
+    };
   } else if (p === '/api/market/crypto/kraken') {
     const pair = q.get('pair');
     if (!valid(pair, /^[A-Z0-9]{5,12}$/)) return fail(res, 400, 'Invalid Kraken pair');
-    provider = 'Kraken'; symbol = pair; interval = '1d'; ttl = 43200000; attribution = 'Kraken public market data'; cacheParams = { pair };
-    endpoint = `https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(pair)}&interval=1440`;
+    const mins = Number(q.get('interval') || 1440);
+    if (!KRAKEN_INTERVALS[mins]) return fail(res, 400, 'Invalid Kraken interval');
+    provider = 'Kraken'; symbol = pair; interval = KRAKEN_INTERVALS[mins]; ttl = mins === 1440 ? 43200000 : 5000; attribution = 'Kraken public market data'; cacheParams = { pair, mins };
+    endpoint = `https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(pair)}&interval=${mins}`;
     transform = body => {
       if (body.error?.length) throw Object.assign(new Error('Kraken provider error'), { status: 502 });
       const resultKey = Object.keys(body.result || {}).find(key => key !== 'last');
       const rows = body.result?.[resultKey] || [];
       const today = new Date(now()).toISOString().slice(0, 10);
-      return rows.filter(row => new Date(Number(row[0]) * 1000).toISOString().slice(0, 10) !== today).map(row => bar(Number(row[0]) * 1000, row[1], row[2], row[3], row[4], row[6]));
+      return rows.filter(row => mins !== 1440 || new Date(Number(row[0]) * 1000).toISOString().slice(0, 10) !== today).map(row => bar(Number(row[0]) * 1000, row[1], row[2], row[3], row[4], row[6]));
     };
   } else if (p === '/api/market/crypto/gecko') {
     const id = q.get('id'), vs = q.get('vs'), days = q.get('days');
@@ -140,6 +155,10 @@ async function handleMarket(req, res, url, options = {}) {
     if (provider === 'Alpha Vantage' && (body.Information || body.Note || body['Error Message'])) throw Object.assign(new Error(String(body.Information || body.Note || body['Error Message']).replace(keys.alpha, '[redacted]')), { status: body['Error Message'] ? 400 : 429 });
     const value = transform(body);
     if (value === null) throw Object.assign(new Error('Provider returned no data'), { status: 502 });
+    if (value.pairs) {
+      const data = { provider, source: provider, attribution, fetchedAt: new Date(now()).toISOString(), pairs: value.pairs };
+      store(key, file, data, now(), cache); return send(res, 200, { ...data, cached: false });
+    }
     if (value.fx) {
       const data = { provider, ...value.fx };
       store(key, file, data, now(), cache); return send(res, 200, { ...data, cached: false });
